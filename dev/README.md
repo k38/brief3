@@ -1,0 +1,46 @@
+# 源平合戦 開発用ファイル
+
+公開中のゲーム（リポジトリ直下の `index.html`）の元になるファイル一式です。
+「アレクサンドロス東征記」（k38/brief2）のしくみをコピーし、場面・台本・戦闘データを取りのぞいて作りかえました。
+
+## ファイル
+| ファイル | 内容 |
+|---|---|
+| `src.html` | ゲームの全ソース（1ファイル）。陸地データの所だけ `%%LAND%%` |
+| `build.py` | `geo/land.txt` を埋めこみ、`index.html`（公開用）と `test.html`（テスト用）を作る |
+| `three.local.js` | three.js r149。`test.html` 用（公開用は CDN） |
+| `geo/ext2.js` | 日本の陸地データを作る（`npm install` のあと `node ext2.js`）。範囲は経度127.5〜146.5、緯度30〜43.6。細かい land-10m を使用 |
+| `tests/` | Playwright のテスト |
+
+曲（`../bgm/`）：`ink.mp3`＝物語「源平合戦」（Banners at the Capital Gate）、`shields.mp3`＝戦闘「合戦」（Beneath the Golden Grass）。どちらも終わりの約1秒の無音を切ってある。`marble`（政敵）・`victory`・`defeat` は仮。
+
+## ビルドと確認
+```
+python3 build.py                # index.html と test.html
+node --check /tmp/g.js          # 文法チェック
+python3 -m http.server 8765     # このフォルダで起動
+```
+公開：`index.html` をリポジトリ直下にコピーして push。
+
+### テスト（390×760）
+- `shots.py 場面,変化,ミリ秒 ...` 場面の写真（`/tmp/a_場面_変化.png`）
+- `story.py 章番号 [pre|post]` 物語を通して遊ぶ。1画面ごとに写真（`/tmp/st_…`）。作業はまちがいも選んでから正解へ
+- `bot.py 章番号 [attack|fire]` 戦闘を最後まで自動で遊ぶ。GPUのない環境では描画がおそいので、`window.__nodraw=1` で描画を止めている
+- `rec.py` 記録の写真、`sheet.py 出力.png 写真...` 写真を1枚にならべる
+
+## 東征記から変えた所
+- **人は全員 -z が正面**（貴族・僧・女房も同じ。東征記の「トガは +z」はなくした）。建物は +z が正面、船のへさきは -z。
+- **部品をまとめる `baked(名前, 作る関数)`**：人・馬・建物を1つの形にまとめ、色を頂点に入れる。1人が1回の描画ですむ。同じ名前は使い回すので、形を変えるときは名前も変える。
+- `soldier('種類:姿勢')`：種類は `YK`（大鎧）、`RT`（徒歩の郎党）、`KG`（貴族）、`BZ`（僧）、`HT_`（ふつうの人）、`so` 僧兵、`jo` 女房。姿勢は `:ride` 馬上、`:draw` 馬上で左へ弓を引く、`:sit` すわる。新しい武将は `YK` に色を足す（`od` 縅の色、`dk` こい色、`tp` 上の段、`hk` 直垂、`kw` くわがた）。
+- `horse(毛色)`・`rider(種類, 毛色, {deco, flag, draw})`、`gallop(馬, 時計, 大きさ)` で足が動く。
+- 建物など：`shindenB` 寝殿造、`rokaB` 渡り廊下、`tsuiji` 築地塀、`monB` 門（`userData.open(0〜1)`）、`noka`、`yagura`、`itabei`、`toB(重)` 塔、`soriB` 反り橋、`wabune` 和船、`mikoshi`、`hata('w'|'r')` 旗、`tate` 楯、`kagari` かがり火、`pine`、`sakura`。
+- 場面は `SCN` に登録し、`scRet({g,cams,on(v),update})` を返す。`cams` は `[見る点x,y,z, カメラのずれx,y,z]`。変化が変わるときは暗転する（`same(a,b)` が真なら暗転しない）。
+- 地図は1度＝3（`MK`）。画面が縦長なので、東西に広い所は `PAN` で動かす。
+- セーブは localStorage `genpei_v1`、デバッグは `?debug=1`。
+
+## 戦闘の設定（BATTLES）
+- 部隊：`sk` 種類、`cav:1` 騎馬（`col` 毛色）、`ban` 旗、`ld:1` 大将（となりの味方 攻+2。味方なら退くと負け）、`big:1` 1人で大きく、`ridge` 退けたい相手（オレンジの輪。全員退けると勝ち）、`pila`＋`sling` 矢の数（2マス先、反撃なし）、`shield` 楯（守+2。2部隊でかこむとはずれる）、`mode` wait/hold/atk/snipe。
+- `mode:'snipe', rng, bow`：動かず、毎ターン `rng` マス先まで射る。となりに敵がいればふつうに戦う（為朝）。
+- `burn`：`F.perm` になると、`Y`（屋敷）のとなりから「火をつける」。`onBurn` のあと `burnT` ターンで `F.fall`＝勝ち。
+- `duel:[[id,id,会話]]`：その2人がはじめて戦うときの会話。
+- `capt`・`stakes`・`night`・`holdT`・`lurk` など、東征記のしくみもそのまま使える（brief2 の `dev/README.md`）。
