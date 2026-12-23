@@ -394,6 +394,12 @@ const YK={
  tdn:{od:'#3a4a6a',dk:'#26324a',tp:'#f6eedd',hk:'#c87a9a',kw:1,hc:'#2c2724',hr:'#1c1410'}, /* 平忠度 */
  yad:{od:'#3a8a8a',dk:'#256060',hk:'#c8a060',kw:1,hc:'#2c2724',hr:'#1c1410'},             /* 矢田義清 */
  unn:{od:'#8a7a3a',dk:'#5f5426',hk:'#4a5a8a',kw:1,hc:'#1c1a1c',hr:'#1c1410'},             /* 海野幸広 */
+ ek:{od:'#8a7a3a',dk:'#5f5426',hk:'#6a5a6a'},                                                /* 義仲の騎馬 */
+ nry:{od:'#4a7a3a',dk:'#325426',tp:'#f6eedd',hk:'#8a3a5a',kw:1,hc:'#1c1a1c'},             /* 源範頼 */
+ stk:{od:'#d89a2a',dk:'#a0701a',tp:'#f6eedd',hk:'#4a5a9a',kw:1,hc:'#2c2724'},             /* 佐々木高綱 */
+ kge:{od:'#4a4a8a',dk:'#323262',tp:'#f0a0b0',hk:'#c8b88a',kw:1,hc:'#2c2724'},             /* 梶原景季 */
+ htk:{od:'#3a8a5a',dk:'#26603e',tp:'#f6eedd',hk:'#d8c8a0',kw:1,hc:'#1c1a1c',hr:'#1c1410'}, /* 畠山重忠 */
+ tta:{od:'#8a5a6a',dk:'#5f3c48',hk:'#6a6a4a',kw:1,hc:'#2c2724',hr:'#1c1410'},             /* 楯親忠 */
  sm:{od:'#6a7a8a',dk:'#465462',hk:'#8a7a5a'},                                             /* 上皇を守る武士 */
  wk:{od:'#3a5fa8',dk:'#27437c',hk:'#a8362a',ebo:1}                                        /* けいこの若武者 */
 };
@@ -597,6 +603,8 @@ function buildMap(){
  R.kisoA=grp(route([[137.72,35.9],[137.98,36.3],[138.18,36.58]],wht,.06),route([[138.2,36.64],[138.25,37.05],[137.85,37.02],[137.4,36.8],[137.12,36.72]],wht,.06));R.kisoA.add(hring(137.7,35.84,'#ffffff',.55),hring(138.19,36.61,'#ffd25a',.5));
  R.hokuriku=grp(route([[135.85,35.1],[136.05,35.5],[136.2,35.95],[136.45,36.35],[136.72,36.62]],red,.075),route([[138.25,37.05],[137.75,36.98],[137.3,36.78],[136.95,36.68]],wht,.06));R.hokuriku.add(hring(...KY,'#ff5a3c',.7),hring(136.83,36.66,'#ffd25a',.6));
  R.saigoku=grp(route([[135.7,34.9],[135.4,34.75],[135.18,34.66]],red,.08),route([[135.1,34.6],[134.2,34.45],[133.2,34.15],[132.2,33.95],[131.0,33.95],[130.6,33.6]],red,.08),route([[130.9,33.75],[131.6,33.75],[132.6,33.95],[133.5,34.2],[134.05,34.42]],ym,.08));R.saigoku.add(hring(...KY,'#ff5a3c',.8),hring(135.17,34.67,'#ffffff',.7),hring(130.52,33.5,'#ffffff',.8),hring(134.12,34.36,'#ffd25a',.9));
+ R.ujigawa=grp(route([[136.25,35.08],[136.05,35.03],[135.93,34.98]],wht,.04),route([[136.25,34.76],[136.0,34.8],[135.83,34.87]],ym,.045),route([[135.8,34.9],[135.78,34.95],[135.77,34.99]],ym,.035));R.ujigawa.add(hring(...KY,'#ff5a3c',.45),hring(135.91,34.97,'#ffffff',.35),hring(135.81,34.885,'#ffd25a',.35));
+ R.fukuhara=grp(route([[134.1,34.38],[134.45,34.5],[134.85,34.58],[135.1,34.63]],red,.06));R.fukuhara.add(hring(134.1,34.36,'#ffffff',.5),hring(135.15,34.67,'#ff5a3c',.6));
  R.fuji=grp(route([[138.57,35.66],[138.5,35.52],[138.55,35.38]],wht,.05),route([[138.38,34.98],[138.5,35.1],[138.56,35.27]],red,.05));R.fuji.add(hring(138.57,35.33,'#ffd25a',.5));
  R.fuji2=grp(route([[138.0,34.75],[138.25,34.85],[138.4,34.99],[138.58,35.12]],red,.055),route([[139.55,35.32],[139.2,35.3],[138.95,35.14],[138.7,35.15]],wht,.055),route([[138.56,35.38],[138.6,35.28],[138.62,35.21]],ym,.05));R.fuji2.add(hring(138.64,35.14,'#ffd25a',.5));
  R.noma=grp(route([[136.02,35.05],[136.25,35.18],[136.55,35.36]],wht,.05),route([[136.6,35.34],[136.68,35.1],[136.76,34.92],[136.84,34.79]],ym,.06));R.noma.add(hring(136.57,35.37,'#ffffff',.6),hring(136.86,34.76,'#ffd25a',.7));
@@ -612,8 +620,8 @@ function buildMap(){
   L('関東',139.5,36.25,'big',.4,'kanto'),L('都（平安京）',135.76,35.3,'hl',.4,'kanto'),L('富士山',138.73,35.42,'',1.25,'kanto|japan'),L('太平洋',139.2,34.0,'sea',.1,'kanto|genpei'),
   L('源氏',140.1,36.75,'big',.7,'genpei'),L('東国の武士',139.5,34.95,'',.2,'genpei'),L('平氏',133.0,35.35,'big',.5,'genpei'),L('瀬戸内海',133.2,33.95,'sea',.2,'genpei'),L('伊勢',136.75,34.35,'pv',.3,'genpei'),
   L('東国から',138.4,35.0,'',.45,'muster'),L('伊勢から',136.75,34.5,'pv',.3,'muster'),L('西国から',134.2,34.95,'pv',.3,'muster'),
-  L('都',135.76,35.2,'hl',.35,'exile|kumano|modoru|nige|ochi|uda|izu|ousyu|ryoji'),L('青墓',136.57,35.55,'hl',.3,'noma'),L('野間',137.02,34.68,'big',.3,'noma'),L('伊豆',139.15,34.72,'big',.3,'izu'),L('大和の宇陀',136.12,34.38,'hl',.25,'uda'),L('宋（中国）から',130.1,34.5,'hl',.3,'boueki'),L('平泉',141.6,39.35,'big',.4,'ousyu'),L('奥州',139.9,38.7,'hl',.4,'ousyu'),L('鎌倉',139.75,34.95,'',.2,'ousyu'),L('木曽（源義仲）',137.2,36.35,'hl',.3,'ryoji'),L('甲斐（武田氏）',138.6,36.1,'hl',.3,'ryoji'),L('伊豆（源頼朝）',138.5,34.5,'big',.3,'ryoji'),L('都',135.72,35.08,'hl',.2,'uji'),L('伊豆の北条',138.8,34.92,'hl',.2,'isibasi'),L('石橋山',139.0,35.27,'big',.2,'isibasi'),L('三浦氏',139.62,35.1,'hl',.2,'isibasi'),L('酒匂川',139.3,35.42,'',.2,'isibasi'),L('石橋山',138.95,35.28,'hl',.2,'bousou'),L('安房',139.95,34.92,'hl',.2,'bousou'),L('上総',140.3,35.35,'hl',.2,'bousou'),L('下総',140.2,35.78,'hl',.2,'bousou'),L('鎌倉',139.45,35.42,'big',.25,'bousou'),L('甲斐（武田信義）',138.6,35.82,'hl',.2,'fuji'),L('富士山',138.86,35.42,'',.9,'fuji|fuji2'),L('駿河（橘遠茂）',138.55,34.78,'pv',.2,'fuji'),L('平維盛の軍',138.42,34.66,'pv',.2,'fuji2'),L('頼朝の軍',139.28,35.44,'hl',.2,'fuji2'),L('武田信義の軍',138.5,35.52,'hl',.2,'fuji2'),L('富士川',138.72,34.98,'big',.2,'fuji2'),L('都',135.68,35.12,'hl',.2,'nara'),L('奈良',135.95,34.6,'big',.2,'nara'),L('木曽',137.5,35.7,'hl',.2,'kisoA'),L('横田河原',138.4,36.5,'',.2,'kisoA'),L('越後',138.6,37.05,'hl',.2,'kisoA'),L('越中',137.1,36.5,'hl',.2,'kisoA'),L('都',135.66,35.2,'hl',.3,'hokuriku'),L('平維盛の軍',135.95,36.25,'pv',.3,'hokuriku'),L('義仲の軍',137.55,37.2,'hl',.3,'hokuriku'),L('倶利伽羅峠',137.0,36.35,'big',.3,'hokuriku'),L('都',135.76,35.3,'hl',.3,'saigoku'),L('福原',134.85,35.05,'',.3,'saigoku'),L('大宰府',130.4,33.1,'hl',.3,'saigoku'),L('屋島',134.25,33.95,'big',.3,'saigoku'),L('瀬戸内海',132.6,34.75,'sea',.1,'saigoku'),L('三井寺',135.93,35.06,'hl',.2,'uji'),L('宇治',135.72,34.88,'big',.2,'uji'),L('奈良',135.92,34.66,'hl',.2,'uji'),L('博多',130.3,33.3,'hl',.3,'boueki'),L('厳島',132.35,34.6,'hl',.3,'boueki'),L('大輪田泊',134.55,35.15,'hl',.3,'boueki'),L('瀬戸内海',133.4,33.75,'sea',.1,'boueki'),L('東国へ',136.75,35.42,'big',.3,'ochi'),L('熊野',135.95,33.7,'big',.3,'kumano'),L('知らせがとどいた所',135.5,33.5,'pv',.2,'modoru'),L('奈良',135.95,34.62,'',.2,'kumano|modoru|nige'),L('信西がかくれた山',136.1,34.8,'pv',.2,'nige'),L('讃岐（崇徳上皇）',134.0,34.05,'hl',.3,'exile'),L('伊豆大島（為朝）',139.1,34.5,'hl',.2,'exile'),L('瀬戸内海',134.0,34.62,'sea',.1,'exile')];
- const CAM={base:cm(136.8,35.6,26,15),japan:cm(136.7,35.6,46,22),kanto:cm(139.2,35.2,15,10),genpei:cm(133.6,34.0,26,13),muster:cm(136.9,33.9,37,18),exile:cm(136.6,33.6,43,19),kumano:cm(135.75,34.3,12.5,7),modoru:cm(135.75,34.3,12.5,7),nige:cm(135.85,34.75,5.5,3.2),ochi:cm(136.2,35.05,8,4.6),noma:cm(136.65,35.05,7.5,4.2),izu:cm(137.4,34.6,27,14),uda:cm(135.85,34.72,5.5,3.2),boueki:cm(132.2,33.1,32,17),ousyu:cm(138.5,36.2,42,20),ryoji:cm(137.45,34.7,22,12),uji:cm(135.82,34.8,2.7,1.7),isibasi:cm(139.24,35.02,6,3.5),bousou:cm(139.62,35.05,10.4,6),saigoku:cm(133.05,33.6,38,19),nara:cm(135.82,34.8,3.3,2.0),kisoA:cm(137.85,35.95,13,7.5),hokuriku:cm(136.75,35.75,16,9),fuji:cm(138.66,35.1,8.6,5),fuji2:cm(138.78,34.95,10.2,6)};
+  L('都',135.76,35.2,'hl',.35,'exile|kumano|modoru|nige|ochi|uda|izu|ousyu|ryoji'),L('青墓',136.57,35.55,'hl',.3,'noma'),L('野間',137.02,34.68,'big',.3,'noma'),L('伊豆',139.15,34.72,'big',.3,'izu'),L('大和の宇陀',136.12,34.38,'hl',.25,'uda'),L('宋（中国）から',130.1,34.5,'hl',.3,'boueki'),L('平泉',141.6,39.35,'big',.4,'ousyu'),L('奥州',139.9,38.7,'hl',.4,'ousyu'),L('鎌倉',139.75,34.95,'',.2,'ousyu'),L('木曽（源義仲）',137.2,36.35,'hl',.3,'ryoji'),L('甲斐（武田氏）',138.6,36.1,'hl',.3,'ryoji'),L('伊豆（源頼朝）',138.5,34.5,'big',.3,'ryoji'),L('都',135.72,35.08,'hl',.2,'uji'),L('伊豆の北条',138.8,34.92,'hl',.2,'isibasi'),L('石橋山',139.0,35.27,'big',.2,'isibasi'),L('三浦氏',139.62,35.1,'hl',.2,'isibasi'),L('酒匂川',139.3,35.42,'',.2,'isibasi'),L('石橋山',138.95,35.28,'hl',.2,'bousou'),L('安房',139.95,34.92,'hl',.2,'bousou'),L('上総',140.3,35.35,'hl',.2,'bousou'),L('下総',140.2,35.78,'hl',.2,'bousou'),L('鎌倉',139.45,35.42,'big',.25,'bousou'),L('甲斐（武田信義）',138.6,35.82,'hl',.2,'fuji'),L('富士山',138.86,35.42,'',.9,'fuji|fuji2'),L('駿河（橘遠茂）',138.55,34.78,'pv',.2,'fuji'),L('平維盛の軍',138.42,34.66,'pv',.2,'fuji2'),L('頼朝の軍',139.28,35.44,'hl',.2,'fuji2'),L('武田信義の軍',138.5,35.52,'hl',.2,'fuji2'),L('富士川',138.72,34.98,'big',.2,'fuji2'),L('都',135.68,35.12,'hl',.2,'nara'),L('奈良',135.95,34.6,'big',.2,'nara'),L('木曽',137.5,35.7,'hl',.2,'kisoA'),L('横田河原',138.4,36.5,'',.2,'kisoA'),L('越後',138.6,37.05,'hl',.2,'kisoA'),L('越中',137.1,36.5,'hl',.2,'kisoA'),L('都',135.66,35.2,'hl',.3,'hokuriku'),L('平維盛の軍',135.95,36.25,'pv',.3,'hokuriku'),L('義仲の軍',137.55,37.2,'hl',.3,'hokuriku'),L('倶利伽羅峠',137.0,36.35,'big',.3,'hokuriku'),L('都',135.76,35.3,'hl',.3,'saigoku'),L('福原',134.85,35.05,'',.3,'saigoku'),L('大宰府',130.4,33.1,'hl',.3,'saigoku'),L('屋島',134.25,33.95,'big',.3,'saigoku'),L('瀬戸内海',132.6,34.75,'sea',.1,'saigoku'),L('都',135.68,35.09,'hl',.2,'ujigawa'),L('瀬田',135.98,35.05,'hl',.2,'ujigawa'),L('範頼の軍',136.17,35.14,'',.2,'ujigawa'),L('宇治',135.72,34.83,'big',.2,'ujigawa'),L('義経の軍',136.13,34.7,'hl',.2,'ujigawa'),L('都',135.72,35.15,'hl',.2,'fukuhara'),L('福原',135.15,34.85,'big',.2,'fukuhara'),L('一ノ谷',134.95,34.42,'hl',.2,'fukuhara'),L('屋島',134.1,34.15,'hl',.2,'fukuhara'),L('三井寺',135.93,35.06,'hl',.2,'uji'),L('宇治',135.72,34.88,'big',.2,'uji'),L('奈良',135.92,34.66,'hl',.2,'uji'),L('博多',130.3,33.3,'hl',.3,'boueki'),L('厳島',132.35,34.6,'hl',.3,'boueki'),L('大輪田泊',134.55,35.15,'hl',.3,'boueki'),L('瀬戸内海',133.4,33.75,'sea',.1,'boueki'),L('東国へ',136.75,35.42,'big',.3,'ochi'),L('熊野',135.95,33.7,'big',.3,'kumano'),L('知らせがとどいた所',135.5,33.5,'pv',.2,'modoru'),L('奈良',135.95,34.62,'',.2,'kumano|modoru|nige'),L('信西がかくれた山',136.1,34.8,'pv',.2,'nige'),L('讃岐（崇徳上皇）',134.0,34.05,'hl',.3,'exile'),L('伊豆大島（為朝）',139.1,34.5,'hl',.2,'exile'),L('瀬戸内海',134.0,34.62,'sea',.1,'exile')];
+ const CAM={base:cm(136.8,35.6,26,15),japan:cm(136.7,35.6,46,22),kanto:cm(139.2,35.2,15,10),genpei:cm(133.6,34.0,26,13),muster:cm(136.9,33.9,37,18),exile:cm(136.6,33.6,43,19),kumano:cm(135.75,34.3,12.5,7),modoru:cm(135.75,34.3,12.5,7),nige:cm(135.85,34.75,5.5,3.2),ochi:cm(136.2,35.05,8,4.6),noma:cm(136.65,35.05,7.5,4.2),izu:cm(137.4,34.6,27,14),uda:cm(135.85,34.72,5.5,3.2),boueki:cm(132.2,33.1,32,17),ousyu:cm(138.5,36.2,42,20),ryoji:cm(137.45,34.7,22,12),uji:cm(135.82,34.8,2.7,1.7),isibasi:cm(139.24,35.02,6,3.5),bousou:cm(139.62,35.05,10.4,6),ujigawa:cm(135.95,34.75,4.7,2.8),fukuhara:cm(134.9,34.1,12,7),saigoku:cm(133.05,33.6,38,19),nara:cm(135.82,34.8,3.3,2.0),kisoA:cm(137.85,35.95,13,7.5),hokuriku:cm(136.75,35.75,16,9),fuji:cm(138.66,35.1,8.6,5),fuji2:cm(138.78,34.95,10.2,6)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -1034,6 +1042,28 @@ function scMizusima(){seed=641;const g=new THREE.Group();const sD=sky('#5a9ad8',
  const cams={base:[0,.95,-1.2,.6,1.4,6.4],oki:[0,.95,-1.2,.6,1.4,6.4],nis:[.2,2.0,-1.2,-.4,-.45,6.8],kati:[0,.95,-.6,-.4,1.1,5.8]};let mode='oki',t0=null;
  return scRet({g,fog:['#e2e8e4',22,90],cams,on(v){mode=!v||v==='base'?'oki':v;t0=null;const N=mode==='nis';vis(A,mode==='oki');vis(N_,N);vis(K,mode==='kati');vis(sN,N);vis(st,N);vis(sD,!N);sun.intensity=N?.35:.85;hemi.intensity=N?.42:.64;hemi.color.set(N?'#8a90c0':'#f0f8ff');const f=N?'#4a4458':'#e2e8e4';this.fog=[f,22,90];if(scene.fog&&cur===this)scene.fog.color.set(f);},
   update(t){if(t0===null)t0=t;bs.forEach(([b,k])=>{b.position.y=.05+Math.sin(t*1.5+k)*.06;b.rotation.z=Math.sin(t*1.2+k)*.07;});if(mode==='nis'){const k=ease(Math.min(1,(t-t0)/5));N_.userData.m.position.set(6-5.2*k,3-2.6*k,.1);}}});}
+/* 冬の宇治川。uma=鎌倉の名馬 base=雪どけの川岸 wataru=川をわたる高綱と景季 */
+function scUji2(){seed=651;const g=new THREE.Group();const sD=sky('#6aa4dc','#f0ecdc','#8aa060'),sW=sky('#8a9cb4','#e2e4e4','#8a9a9a');g.add(sD,sW);const sun=lights(g,{hs:'#eaf2f8',hg:'#4a5a5a',hi:.64,sc:'#fff2dc',si:.75,sp:[-6,9,6],sr:9});const gm=flatGround(g,'#c8c8b4');const HL=-Math.PI/2,HR=Math.PI/2;
+ const M_=new THREE.Group(),A=new THREE.Group(),B=new THREE.Group(),C=new THREE.Group();g.add(M_,A,B,C);const n=(P,o,x,z,r,s=1.45,y=0)=>P.add(place(typeof o==='string'?soldier(o):o,x,y,z,r,s));
+ /* 鎌倉の屋敷 */ M_.add(place(shindenB(),0,0,-5.4,0,1.3));for(const x of [-4,4])M_.add(place(itabei(2.6),x,0,-3.4,0,1.3));for(let i=0;i<10;i++)M_.add(place(pine(rr(2,2.8)),(i%2?1:-1)*rr(3,8),0,rr(-9,-3.8)));{const h=horse('bay',1);place(h,-.62,0,-.5,HL-.85,1.5);M_.add(h);const h2=horse('black',1);place(h2,.66,0,-.55,HR+.85,1.5);M_.add(h2);}n(M_,'stk',-.85,.75,HL-.6,1.34);n(M_,'kge',.88,.75,HR+.6,1.34);n(M_,'ya',.02,.35,Math.PI,1.4);
+ /* 川 */ const w=water(140,9,'#5a8ea4');w.position.set(0,.04,-5.4);A.add(w);const wv=[];for(let i=0;i<70;i++){const m=mesh(new THREE.PlaneGeometry(rr(.4,1.3),.05).rotateX(-Math.PI/2),BM('#f4fafc',{transparent:true,opacity:.75}),rr(-6,6),.07,rr(-9.6,-1.2),false);A.add(m);wv.push([m,m.position.x,rr(.8,1.6)]);}for(let i=0;i<36;i++){const m=place(rock(rr(.3,.7),i%3?'#8a8a84':'#eef2f4'),(i%2?1:-1)*rr(.6,8),0,(i%4<2?-.75:-10)+rr(-.2,.2));A.add(m);}for(let i=0;i<26;i++)hillAt(A,(i%2?1:-1)*rr(1.6,9),(i%3?-12:0)+rr(-1.4,1),rr(.5,1),rr(.08,.18),'#f2f6fa');for(let i=0;i<26;i++)A.add(place(sakura(rr(1.7,2.6),'#dfe6ea'),(i%2?1:-1)*rr(1.8,14),0,rr(-19,-13)));mtnRow(A,8,-46,-36,-32,32,'#8aa0a4',true);
+ for(const x of [2.3,2.7])A.add(mesh(box(.12,.12,10),M('#8a5e38'),x,.5,-5.4));for(let i=0;i<7;i++){const z=-1-i*1.45;for(const x of [2.05,2.95])A.add(mesh(cyl(.07,.07,1.2,7),M('#6a4630'),x,.1,z));A.add(mesh(box(1.1,.1,.12),M('#7a5030'),2.5,.42,z));}
+ for(let i=0;i<11;i++)A.add(place(tate(1.2),-4+i*.8,0,-10.7));for(let i=0;i<8;i++){A.add(place(soldier('er'),-3.6+i*1.0,0,-11.1,Math.PI,1.3));A.add(place(hata('w'),-3.2+i*1.0,0,-11.7,Math.PI,1.5));}
+ {const y=rider('yn','grey',{deco:1});place(y,-.5,0,.5,HL-.65,1.45);B.add(y);const h=rider('htk','chest',{deco:1});place(h,.75,0,.35,HR+.7,1.42);B.add(h);}n(B,'bk',-1.5,.35,HL-.5,1.5);for(const x of [-1.8,1.9])B.add(place(hata('w'),x,0,-.3,Math.PI,1.6));
+ const rs=[];{const t=rider('stk','bay',{deco:1});place(t,-.3,-.2,-1.1,Math.PI-.55,1.55);C.add(t);const k=rider('kge','black',{deco:1});place(k,1.0,-.2,-2.7,Math.PI-.5,1.5);C.add(k);rs.push(t,k);for(const [c,x,z] of [['grey',-1.6,-4.4],['chest',-.4,-4.7],['dun',.8,-5]]){const q=rider('gk',c,{flag:'w'});place(q,x,-.2,z,Math.PI-.4,1.4);C.add(q);rs.push(q);}}const sp_=[];for(let i=0;i<60;i++){const m=mesh(sph(.022,5,4),BM('#eef8fc'),0,0,0,false);C.add(m);sp_.push([m,rnd(),i%5,rr(-.45,.45),rr(-.3,.3)]);}
+ const cams={base:[0,.95,-1.4,-.4,1.2,6.4],uma:[0,.9,-.3,0,.9,5.9],wataru:[0,.85,-1.7,-1.0,1.0,5.7]};let mode='base';
+ return scRet({g,fog:['#dfe4e4',18,64],cams,on(v){mode=v||'base';const K=mode==='uma';vis(M_,K);vis(A,!K);vis(B,mode==='base');vis(C,mode==='wataru');vis(sD,K);vis(sW,!K);gm.material=M(K?'#b8b088':'#c8c8b4');w.position.z=mode==='wataru'?-3.4:-5.4;w.scale.z=mode==='wataru'?1.75:1;const f=K?'#ece8d8':'#dfe4e4';this.fog=[f,18,64];if(scene.fog&&cur===this)scene.fog.color.set(f);},
+  update(t){if(mode==='uma')return;wv.forEach(([m,x,v],i)=>{m.position.x=((x+t*v+6)%12)-6;if(mode==='wataru'&&i%3===0)m.position.z=-2+(i%30)*.12;});if(mode==='wataru'){rs.forEach((o,i)=>{gallop(o.userData.h,t*7+i,.5);o.position.y=-.2+Math.sin(t*4+i*1.3)*.05;});sp_.forEach(([m,k,j,dx,dz])=>{const o=rs[j],q=(t*1.3+k)%1;m.position.set(o.position.x+dx*(1+q),.08+Math.sin(q*Math.PI)*.5,o.position.z+dz+.25);});}}});}
+/* 粟津。gosyo=御所の門に着いた義経 wakare=湖の岸の別れ kori=うすい氷の田 kara=だれもいない夕ぐれ */
+function scAwazu(){seed=661;const g=new THREE.Group();const sD=sky('#7a9cc4','#e8e6de','#9a9a88'),sE=sky('#4a5a90','#f0b088','#6a6068');g.add(sD,sE);const sun=lights(g,{hs:'#eef2f8',hg:'#5a5a50',hi:.62,sc:'#fff0d8',si:.72,sp:[-6,8,6],sr:9});const gm=flatGround(g,'#b8ae8c');const HL=-Math.PI/2,HR=Math.PI/2;
+ const G=new THREE.Group(),L_=new THREE.Group(),W_=new THREE.Group(),K=new THREE.Group(),K1=new THREE.Group();g.add(G,L_,W_,K,K1);
+ for(const x of [-4.1,4.1])G.add(place(tsuiji(5,.95),x,0,-2.2));const m=monB(2.1);place(m,0,0,-2.2,0,1.35);G.add(m);m.userData.open(0);G.add(place(shindenB(),0,0,-7,0,1.4));for(let i=0;i<10;i++)G.add(place(i%2?pine(rr(2,2.8)):sakura(2,'#dfe6ea'),(i%2?1:-1)*rr(2.6,8),0,rr(-7,-3.2)));{const y=soldier('yn');place(y,.0,0,.75,Math.PI-.5,1.52);G.add(y);for(const [k,x,z,r] of [['stk',-1.0,.25,HL-.7],['kge',1.0,.25,HR+.7],['bk',-1.75,-.4,HL-.8],['htk',1.7,-.45,HR+.8]])G.add(place(soldier(k),x,0,z,r,1.42));for(const [c,x] of [['grey',-.55],['bay',.6]]){const h=horse(c,1);place(h,x,0,-.95,x<0?HL-.6:HR+.6,1.4);G.add(h);}}
+ const w=water(140,40,'#6a94ae');w.position.set(0,.03,-24);L_.add(w);mtnRow(L_,8,-58,-52,-38,38,'#8a9cb0',true);for(let i=0;i<14;i++)L_.add(place(pine(rr(1.9,2.8)),(i%2?1:-1)*rr(2.4,9),0,rr(-3.6,-.8)));
+ for(const [k,c,x,z,r] of [['ysn','grey',-.45,.75,HL-.6],['kan','chest',.1,-1.3,Math.PI-.5]]){const o=rider(k,c,{deco:1});place(o,x,0,z,r,1.45);W_.add(o);}{const h=horse('white',1);const o=new THREE.Group();o.add(h);const t=tomoeM();t.position.set(0,.3,.015);t.scale.setScalar(.95);o.add(t);place(o,.75,0,.6,HR+.6,1.45);W_.add(o);}
+ /* 氷のはった田 */ for(let i=0;i<4;i++)for(let j=0;j<6;j++){const x=-4.8+i*3.2,z=1.4-j*2.3;const q=mesh(box(3,.02,2.1),new THREE.MeshPhongMaterial({color:(i+j)%2?'#c2d4de':'#b4c8d6',shininess:120,specular:'#ffe0c0'}),x,.01,z,false);K.add(q);}for(let i=0;i<5;i++)K.add(mesh(box(.2,.09,14),M('#8a7e5c'),-6.4+i*3.2,.03,-4.3));for(let j=0;j<7;j++)K.add(mesh(box(13,.09,.2),M('#8a7e5c'),0,.03,2.55-j*2.3));for(let i=0;i<60;i++)K.add(mesh(cone(.02,.13,4),M('#a8945a'),rr(-6,6),.07,rr(-10,2.4),false));for(let i=0;i<24;i++)K.add(place(pine(rr(2,3)),rr(-10,10),0,rr(-17,-13.4)));mtnRow(K,7,-54,-46,-34,34,'#7a84a0',true);
+ {const o=rider('ysn','grey',{deco:1});place(o,.15,-.2,.55,HL-.55,1.5);o.rotation.z=.06;K1.add(o);for(let i=0;i<9;i++){const a=i/9*6.28;const s=mesh(box(.22,.02,.13),M('#e6f0f6'),.15+Math.cos(a)*.62,.04,.55+Math.sin(a)*.42,false);s.rotation.y=a+.6;s.rotation.z=.2;K1.add(s);}const k=rider('kan','chest',{deco:1});place(k,-1.6,0,-3.4,HL+.4,1.4);K1.add(k);}
+ const cams={base:[0,1.0,-.9,.3,.95,6.3],gosyo:[0,1.0,-.9,.3,.95,6.3],wakare:[0,.9,-.6,-.3,.95,6.0],kori:[0,.8,-.6,.6,1.0,5.8],kara:[0,.7,-1.8,.4,1.3,6.2]};let mode='gosyo';
+ return scRet({g,fog:['#e2e4e0',18,70],cams,on(v){mode=!v||v==='base'?'gosyo':v;const E=mode==='kori'||mode==='kara';vis(G,mode==='gosyo');vis(L_,mode==='wakare');vis(W_,mode==='wakare');vis(K,E);vis(K1,mode==='kori');vis(sE,E);vis(sD,!E);gm.material=M(E?'#9a8e6c':mode==='wakare'?'#cfc6a4':'#b8ae8c');sun.color.set(E?'#ffb07a':'#fff0d8');sun.intensity=E?.62:.72;const f=E?'#d8a48c':'#e2e4e0';this.fog=[f,18,70];if(scene.fog&&cur===this)scene.fog.color.set(f);},update(){}});}
 /* 布にくるまれた赤ちゃん（牛若） */
 function akago(){const b=new THREE.Group();sp(b,.075,'#f2d8c0',0,.1,0);bx(b,.17,.12,.26,'#e8c0c8',0,.03,.14);sp(b,.05,'#17110f',0,.13,.01,1.1,.8,1);return b;}
 /* 旅すがたの常盤：笠をかぶり、牛若をふところにだく */
@@ -1091,7 +1121,7 @@ function scJin(){seed=381;const g=new THREE.Group();g.add(sky('#070b1c','#1e2650
  const cams={base:[0,.65,-.3,1.2,1.4,5.2]};return scRet({g,fog:['#141a30',10,36],cams,update(t){k.userData.f.scale.y=.62*(1.1+.28*Math.sin(t*11));gl.intensity=1.8+.25*Math.sin(t*9);}});}
 function scVoid(){const g=new THREE.Group();g.add(sky('#000000','#000000','#000000'));return {g,fog:['#000000',5,20],cam:[0,0,0,0,1,5]};}
 /* 場面の名前と、作る関数 */
-const SCN={map:buildMap,hill:scTitle,kyo:scKyo,shinden:scShinden,yakata:scYakata,goso:scGoso,shira:scShira,sanjo:scSanjo,kumano:scKumano,dairi:scDairi,roku:scRoku,yukimiti:scYukimiti,yukimura:scYukimura,noma:scNoma,izu:scIzu,itsuku:scItsuku,owada:scOwada,machi:scMachi,kurama:scKurama,gojo:scGojo,hiraizumi:scHiraizumi,uji:scUji,byodo:scByodo,isibasi:scIsibasi,bousou:scBousou,fujikawa:scFujikawa,kisegawa:scKisegawa,kiso:scKiso,kurikara:scKurikara,miyako:scMiyako,yasima:scYasima,mizusima:scMizusima,fune:scFune,jin:scJin,void:scVoid};
+const SCN={map:buildMap,hill:scTitle,kyo:scKyo,shinden:scShinden,yakata:scYakata,goso:scGoso,shira:scShira,sanjo:scSanjo,kumano:scKumano,dairi:scDairi,roku:scRoku,yukimiti:scYukimiti,yukimura:scYukimura,noma:scNoma,izu:scIzu,itsuku:scItsuku,owada:scOwada,machi:scMachi,kurama:scKurama,gojo:scGojo,hiraizumi:scHiraizumi,uji:scUji,byodo:scByodo,isibasi:scIsibasi,bousou:scBousou,fujikawa:scFujikawa,kisegawa:scKisegawa,kiso:scKiso,kurikara:scKurikara,miyako:scMiyako,yasima:scYasima,mizusima:scMizusima,uji2:scUji2,awazu:scAwazu,fune:scFune,jin:scJin,void:scVoid};
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
@@ -1256,12 +1286,17 @@ const POR={
  syunzei:svgP(jin('#6a6a5a','#c8b8d8')+kao('#dcb890',24,31)+mayu(-1,3,'#c8c4bc')+me(75,.8)+hana()+`<path d="M54 88 l-3 6 M86 88 l3 6" stroke="#a87858" stroke-width="1.4"/>`+kuti(0)+hige('#c8c4bc',2)+ebosi),
  yorimori:svgP(jin('#4a7a8a','#f0e4c0')+kao('#ecc6a0',25,30)+mayu(-2,2.6)+me(75,.85)+hana()+kuti(-1)+hige(INK,1)+ebosi),
  yada:svgP(yoro('#3a8a8a','#256060')+kao('#dcac84',24,30)+mayu(3,3.2)+me(75,1)+hana()+kuti(-1)+hige(INK,1)+kabu('#2c2724',1,'#3a8a8a')),
+ noriyori:svgP(yoro('#4a7a3a','#325426','#f6eedd')+kao('#eccaa4',25,30)+mayu(-1,2.8)+me(75,1)+hana()+kuti(1)+kabu('#1c1a1c',1,'#4a7a3a')),
+ takatuna:svgP(yoro('#d89a2a','#a0701a','#f6eedd')+kao('#e4b48a',24,29)+mayu(3,3)+me(75,1)+hana()+kuti(4)+kabu('#2c2724',1,'#d89a2a')),
+ kagesue:svgP(yoro('#4a4a8a','#323262','#f0a0b0')+kao('#eec8a2',22,28)+mayu(3,2.8)+me(75,1.15)+hana()+kuti(0)+kabu('#2c2724',1,'#4a4a8a')),
+ sigetada:svgP(yoro('#3a8a5a','#26603e','#f6eedd')+kao('#e0b088',26,30)+mayu(2,3.4)+me(75,1)+hana()+kuti(2)+hige(INK,1)+kabu('#1c1a1c',1,'#3a8a5a')),
+ nenoi:svgP(yoro('#6a6a72','#48484e')+kao('#cfa07a',26,31)+mayu(2,3.8,'#8a847a')+me(75,.95)+hana()+kuti(-1)+hige('#8a847a',2)+kabu('#1c1a1c',1,'#6a6a72')),
  ieyosi:svgP(yoro('#4a7ab0','#30527a')+kao('#e0ae84',24,29)+mayu(1,3)+me(75,1)+hana()+kuti(2)+kabu('#2c2724',0,'#4a7ab0')),
  yoritomo_y:svgP(yoro('#6a4a9a','#46306a','#f6eedd')+kao('#eccaa6',24,29)+mayu(1,2.6)+me(75,.95)+hana()+kuti(-1)+hige(INK,1)+kabu('#1c1a1c',1,'#6a4a9a')),
  usiwaka:svgP(`<path d="M22 170 C26 128 48 118 70 118 C92 118 114 128 118 170Z" fill="#e8c0c8"/><path d="M40 126 Q70 154 100 126 L108 170 H32Z" fill="#c8506a" opacity=".5"/><circle cx="70" cy="78" r="33" fill="#f6d8bc"/><path d="M52 52 q18 -14 36 0 q-18 -6 -36 0Z" fill="#2a1c14"/><path d="M52 80 q6 5 12 0 M76 80 q6 5 12 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="92" rx="6" ry="4" fill="#f0a090" opacity=".6"/><ellipse cx="90" cy="92" rx="6" ry="4" fill="#f0a090" opacity=".6"/><path d="M66 95 q4 4 8 0" stroke="#a8504a" stroke-width="2.2" fill="none"/>`),
  genji:mon_(RIND('#f2ece0'),'#24406e','#f2ece0'),heisi:mon_(CHOU('#f2ece0'),'#a8231d','#f0c84a')
 };
-const NAMES={yositune:'源義経',yositomo:'源義朝',yositomo_w:'若武者',yositomo_e:'源義朝',roto:'年老いた家来',kizoku:'貴族',jokou:'上皇',sohei:'僧兵',gosira:'後白河天皇',sutoku:'崇徳上皇',tadamiti:'藤原忠通',yorinaga:'藤原頼長',sinzei:'信西',tameyosi:'源為義',tameyosi_n:'源為義',tametomo:'源為朝',kiyomori:'平清盛',tadamasa:'平忠正',kamada:'鎌田正清',usiwaka:'牛若',toba:'鳥羽法皇',konoe:'近衛天皇',nijo:'二条天皇',gosirai:'後白河上皇',nobuyori:'藤原信頼',tokiwa:'常盤',yosihira:'源義平',yoritomo:'源頼朝',kiyomori_t:'平清盛',iesada:'平家貞',korekata:'藤原惟方',sigemori:'平重盛',yorimasa:'源頼政',osada:'長田忠致',yoritomo_k:'源頼朝',ike:'池禅尼',munekiyo:'平宗清',imawaka:'今若',otowaka:'乙若',kiyomori_n:'平清盛',gohoo:'後白河法皇',sigemori_t:'平重盛',tokitada:'平時忠',tokuko:'平徳子',takakura:'高倉天皇',antoku:'安徳天皇',sunkan:'俊寛',syanao:'牛若',yositune_e:'源義経',benkei:'弁慶',tengu:'天狗',kitiji:'金売り吉次',hidehira:'藤原秀衡',motihito:'以仁王',yorimasa_t:'源頼政',nakatuna:'源仲綱',yukiie:'源行家',joumyou:'浄妙明秀',itirai:'一来法師',tomomori:'平知盛',tadatuna:'足利忠綱',yoritomo_a:'源頼朝',masako:'北条政子',tokimasa:'北条時政',sanehira:'土肥実平',sanada:'佐奈田義忠',ooba:'大庭景親',kagetoki:'梶原景時',hirotune:'上総広常',ieyosi:'飯田家義',yoritomo_y:'源頼朝',nobuyosi:'武田信義',yosisada:'安田義定',toomoti:'橘遠茂',osadan:'長田入道',koremori:'平維盛',sanemori:'斎藤実盛',tunetane:'千葉常胤',tugunobu:'佐藤継信',tadanobu:'佐藤忠信',yosinaka:'源義仲',kanehira:'今井兼平',kanemitu:'樋口兼光',tomoe:'巴',yositaka:'源義高',munemori:'平宗盛',sanemori_k:'斎藤実盛',noritune:'平教経',sigehira:'平重衡',tadanori:'平忠度',syunzei:'藤原俊成',yorimori:'平頼盛',yada:'矢田義清'};
+const NAMES={yositune:'源義経',yositomo:'源義朝',yositomo_w:'若武者',yositomo_e:'源義朝',roto:'年老いた家来',kizoku:'貴族',jokou:'上皇',sohei:'僧兵',gosira:'後白河天皇',sutoku:'崇徳上皇',tadamiti:'藤原忠通',yorinaga:'藤原頼長',sinzei:'信西',tameyosi:'源為義',tameyosi_n:'源為義',tametomo:'源為朝',kiyomori:'平清盛',tadamasa:'平忠正',kamada:'鎌田正清',usiwaka:'牛若',toba:'鳥羽法皇',konoe:'近衛天皇',nijo:'二条天皇',gosirai:'後白河上皇',nobuyori:'藤原信頼',tokiwa:'常盤',yosihira:'源義平',yoritomo:'源頼朝',kiyomori_t:'平清盛',iesada:'平家貞',korekata:'藤原惟方',sigemori:'平重盛',yorimasa:'源頼政',osada:'長田忠致',yoritomo_k:'源頼朝',ike:'池禅尼',munekiyo:'平宗清',imawaka:'今若',otowaka:'乙若',kiyomori_n:'平清盛',gohoo:'後白河法皇',sigemori_t:'平重盛',tokitada:'平時忠',tokuko:'平徳子',takakura:'高倉天皇',antoku:'安徳天皇',sunkan:'俊寛',syanao:'牛若',yositune_e:'源義経',benkei:'弁慶',tengu:'天狗',kitiji:'金売り吉次',hidehira:'藤原秀衡',motihito:'以仁王',yorimasa_t:'源頼政',nakatuna:'源仲綱',yukiie:'源行家',joumyou:'浄妙明秀',itirai:'一来法師',tomomori:'平知盛',tadatuna:'足利忠綱',yoritomo_a:'源頼朝',masako:'北条政子',tokimasa:'北条時政',sanehira:'土肥実平',sanada:'佐奈田義忠',ooba:'大庭景親',kagetoki:'梶原景時',hirotune:'上総広常',ieyosi:'飯田家義',yoritomo_y:'源頼朝',nobuyosi:'武田信義',yosisada:'安田義定',toomoti:'橘遠茂',osadan:'長田入道',koremori:'平維盛',sanemori:'斎藤実盛',tunetane:'千葉常胤',tugunobu:'佐藤継信',tadanobu:'佐藤忠信',yosinaka:'源義仲',kanehira:'今井兼平',kanemitu:'樋口兼光',tomoe:'巴',yositaka:'源義高',munemori:'平宗盛',sanemori_k:'斎藤実盛',noritune:'平教経',sigehira:'平重衡',tadanori:'平忠度',syunzei:'藤原俊成',yorimori:'平頼盛',yada:'矢田義清',noriyori:'源範頼',takatuna:'佐々木高綱',kagesue:'梶原景季',sigetada:'畠山重忠',nenoi:'根井行親'};
 /* ================= 台本 ================= */
 const PRO=[
  {bg:'map:japan',tag:['今から900年ほど前','日本'],t:'海にかこまれた、山の多い島国。そのまん中あたりに、天皇のくらす都があった。'},
@@ -1720,6 +1755,45 @@ const POST11=[
  {bg:'bousou:kama',tag:['1183年の終わり','相模の鎌倉'],t:'その知らせを、鎌倉の頼朝は、待っていた。関東をかためた頼朝は、自分は鎌倉を動かず、2人の弟を大将にして、都へ向かわせる。'},
  {bg:'bousou:kama',sp:'yositune',t:'いよいよだ。兄上の代わりに、この義経が、都へのぼる！'}
 ];
+const CH12=[
+ {bg:'uji2:uma',tag:['1183年の終わり','相模の鎌倉'],ev:'meiba',pp:['kagesue','takatuna'],t:'出発の前、鎌倉では名馬のことが話題になっていた。頼朝の馬の中でも、生食と磨墨は、とびぬけた名馬である。若い梶原景季は、生食がほしいと願い出た。'},
+ {bg:'uji2:uma',right:1,sp:'yoritomo_y',t:'生食は、いざというとき、わたしが乗る馬だ。かわりに、磨墨をやろう。これも、おとらぬ名馬だぞ。'},
+ {bg:'uji2:uma',t:'ところがそのあと、頼朝は、佐々木高綱に生食をあたえてしまう。それを知った景季が、だまっているはずがない。高綱は、とっさに言った。'},
+ {bg:'uji2:uma',sp:'takatuna',t:'じつは……どうしてもほしくて、こっそり、ぬすんで来たのだ！'},
+ {bg:'uji2:uma',right:1,sp:'kagesue',t:'何だ、それなら、わたしもぬすめばよかった！　ははは！'},
+ {bg:'map:ujigawa',tag:['1184年 1月','東国から都へ'],ev:'futate',pp:['noriyori','sigetada'],t:'頼朝の軍は、二手に分かれて都にせまる。兄の範頼は東の瀬田へ。26歳の義経は、南へ回って宇治へ。都をはさみうちにするのだ。'},
+ {bg:'machi:hei2',tag:['1184年 1月','平安京'],bgm:'senate',pp:['nenoi'],t:'義仲は、法皇から大将軍の位をあたえられていた。けれども、数万いた兵は、もう1000騎ほどしかいない。兼平を瀬田へ、根井行親たちを宇治へ送った。'},
+ {bg:'uji2:base',tag:['1184年 1月20日','宇治川'],t:'宇治川に着いた義経の前に、白く波だつ川があった。山の雪がとけて、水かさがましている。橋の板は、はずされていた。'},
+ {bg:'uji2:base',sp:'yositune',t:'川の底には、くいが打たれ、つなが張られているようだ。……さて、みなのうでを見せてもらおう。どうわたる？'},
+ {work:'kawa'},
+ {bg:'uji2:base',ev:'senjin',t:'畠山重忠たちが、馬をならべはじめた、そのときである。2頭の馬が、いっさんに川岸へかけ出した。磨墨の景季と、生食の高綱だ！'},
+ {work:'senjin'},
+ {bg:'uji2:wataru',sp:'takatuna',t:'宇多天皇の子孫、佐々木四郎高綱！ 宇治川の先陣だ！！'},
+ {bg:'uji2:wataru',right:1,sp:'yositune',t:'おくれるな！ みな、つづけ！ 馬をならべて、流れを弱めるのだ！'}
+];
+const B12=[
+ {sp:'nenoi',t:'川の中では、馬も人も動けぬ。ありったけの矢を、射かけろ！'},
+ {sp:'yositune',t:'川の流れは、左から右だ。左がわに味方がいれば、流されぬ。ならんでわたれ！'}
+];
+const T12F=[{sp:'sigetada',t:'流される！ 左どなりに味方がいないと、流れを受けてしまうぞ。となりにならんで、わたれ！'}];
+const T12A=[{t:'川岸の守りがくずれはじめた。都のほうから、のこりの騎馬がかけつけてくる！'}];
+const CAPT12=[{sp:'yositune',t:'道が開いた！ ここは、まかせた。わたしは、法皇さまの御所へ急ぐ！'}];
+const ROUT12=[{t:'根井行親と楯親忠は、さいごまで戦って、たおれた。宇治川の守りは、くずれさった。'}];
+const DUEL12=[{sp:'nenoi',t:'木曽どのを、守ってきた身だ。ここは、とおさぬ！'}];
+const POST12=[
+ {bg:'awazu:gosyo',tag:['1184年 1月20日','後白河法皇の御所'],ev:'gosyo12',t:'義経は、わずか数騎で都をかけぬけ、法皇の御所の前に着いた。義仲が、法皇をつれて行こうとするよりも、ひと足早かった。'},
+ {bg:'awazu:gosyo',sp:'yositune',t:'鎌倉の頼朝の弟、源九郎義経にございます。法皇さまを、お守りにまいりました！'},
+ {bg:'awazu:gosyo',t:'鞍馬の寺にいた牛若が、都を出て10年。大将となって、帰ってきたのである。都の人びとは、はじめて義経の名を知った。'},
+ {bg:'awazu:wakare',tag:['1184年 1月20日','琵琶湖の岸'],bgm:'senate',t:'敗れた義仲は、東へ走った。のこったのは、わずか数騎。瀬田から引いてきた兼平と、湖の岸で、ようやくめぐり会う。'},
+ {bg:'awazu:wakare',bgm:'senate',sp:'yosinaka',t:'兼平、おまえに会いたくて、ここまで来た。……巴。そなたは、どこへでも落ちのびて、生きてくれ。'},
+ {bg:'awazu:wakare',bgm:'senate',ev:'tomoe12',sp:'tomoe',t:'……わかりました。では、さいごの戦いを、お目にかけましょう！'},
+ {bg:'awazu:wakare',bgm:'senate',t:'巴は、名高い敵の武者に馬をならべて組みふせると、よろいをぬぎすて、東のほうへ去っていった。そのあとのことは、だれも知らない。'},
+ {bg:'awazu:kori',tag:['1184年 1月20日 夕方','近江の粟津'],bgm:'senate',right:1,sp:'yosinaka',t:'兼平。いつもは何とも思わぬよろいが、今日は、重く感じるのだ……。'},
+ {bg:'awazu:kori',bgm:'senate',ev:'awazu',t:'夕ぐれの田には、うすい氷がはっていた。義仲の馬は、深い田に足をとられて、動けなくなる。ふり返ったとき、一本の矢が飛んできた。'},
+ {bg:'awazu:kara',bgm:'senate',t:'源義仲、31歳。都に入って、わずか半年のことである。それを知った兼平も、すぐに、あとを追った。'},
+ {bg:'miyako:mon',tag:['1184年 1月','平安京'],t:'義仲がたおれ、都は、頼朝の軍がおさえた。けれども、休んでいるひまはない。西から、平氏がもどって来ていたのである。'},
+ {bg:'map:fukuhara',tag:['1184年 1月','摂津の福原'],t:'屋島を出た平氏は、清盛がきずいた福原に、大きな陣をかまえた。北は山、南は海。西の入り口の名は、一ノ谷という。'}
+];
 const B1=[
  {sp:'kiyomori',t:'見たか、いまの矢を！ よろいをつらぬいて、うしろの者にまでとどいたぞ……。'},
  {sp:'yositomo',t:'門の正面に、かたまるな。左右に分かれて近づくのだ！'}
@@ -1749,7 +1823,7 @@ const POST1=[
 ];
 /* ================= 記録（人物・出来事） ================= */
 /* ふりがな：記録の人物・関係・出来事の説明で、はじめて出た所だけにふる。むずかしい言葉や新しい人物は、ここに足す（漢字:よみ） */
-const YOMI=Object.fromEntries('大宰府:だざいふ 平教経:たいらののりつね 教経:のりつね 重衡:しげひら 忠度:ただのり 俊成:しゅんぜい 頼盛:よりもり 義清:よしきよ 足利義清:あしかがよしきよ 能登殿:のとどの 屋島:やしま 水島:みずしま 四国:しこく 香川県高松市:かがわけんたかまつし 岡山県倉敷市:おかやまけんくらしきし 千載和歌集:せんざいわかしゅう 三種の神器:さんしゅのじんぎ 鏡:かがみ 剣:つるぎ 都落ち:みやこおち 日食:にっしょく 源平盛衰記:げんぺいじょうすいき 後鳥羽天皇:ごとばてんのう 法住寺殿:ほうじゅうじどの 仮の御所:かりのごしょ 歌人:かじん 池禅尼:いけのぜんに 弟子:でし 木曽義仲:きそよしなか 源義仲:みなもとのよしなか 義仲:よしなか 兼平:かねひら 兼光:かねみつ 巴:ともえ 義高:よしたか 大姫:おおひめ 宗盛:むねもり 中原兼遠:なかはらかねとお 斎藤実盛:さいとうさねもり 木曽:きそ 信濃:しなの 越後:えちご 越中:えっちゅう 加賀:かが 北陸:ほくりく 倶利伽羅峠:くりからとうげ 峠:とうげ 砺波山:となみやま 篠原:しのはら 横田河原:よこたがわら 長野市:ながのし 富山県:とやまけん 石川県:いしかわけん 加賀市:かがし 東大寺:とうだいじ 南大門:なんだいもん 大仏:だいぶつ 養和:ようわ 鴨長明:かものちょうめい 方丈記:ほうじょうき 能:のう 人質:ひとじち 恩人:おんじん 幼い:おさない 武田信義:たけだのぶよし 信義:のぶよし 武田信玄:たけだしんげん 遠茂:とおもち 維盛:これもり 実盛:さねもり 常胤:つねたね 継信:つぐのぶ 忠信:ただのぶ 佐藤兄弟:さとうきょうだい 藤原秀衡:ふじわらのひでひら 甲斐:かい 駿河:するが 遠江:とおとうみ 東海道:とうかいどう 山梨県:やまなしけん 富士山:ふじさん 富士川:ふじがわ 黄瀬川:きせがわ 八幡神社:はちまんじんじゃ 対面石:たいめんせき 水鳥:みずとり 羽音:はおと 御恩:ごおん 奉公:ほうこう 封建制度:ほうけんせいど 源氏物語:げんじものがたり 光源氏:ひかるげんじ 舞:まい 貴族:きぞく 上皇:じょうこう 法皇:ほうおう 天皇:てんのう 院政:いんせい 院:いん 僧兵:そうへい 僧:そう 源氏:げんじ 平氏:へいし 武士:ぶし 武将:ぶしょう 義朝:よしとも 義経:よしつね 為義:ためよし 為朝:ためとも 清盛:きよもり 忠正:ただまさ 忠通:ただみち 頼長:よりなが 信西:しんぜい 藤原通憲:ふじわらのみちのり 源義朝:みなもとのよしとも 源義経:みなもとのよしつね 源義康:みなもとのよしやす 牛若:うしわか 後白河天皇:ごしらかわてんのう 後白河:ごしらかわ 崇徳上皇:すとくじょうこう 鳥羽法皇:とばほうおう 白河上皇:しらかわじょうこう 白河北殿:しらかわきたどの 慈円:じえん 愚管抄:ぐかんしょう 武者:むしゃ 藤原氏:ふじわらし 天皇方:てんのうがた 上皇方:じょうこうがた 保元の乱:ほうげんのらん 平安京:へいあんきょう 平安:へいあん 鎮西八郎:ちんぜいはちろう 延暦寺:えんりゃくじ 興福寺:こうふくじ 神輿:みこし 神木:しんぼく 朝廷:ちょうてい 武装:ぶそう 要求:ようきゅう 屋敷:やしき 祖父:そふ 子孫:しそん 名字:みょうじ 東国:とうごく 西国:さいごく 伊勢:いせ 三重県:みえけん 根拠地:こんきょち 関東:かんとう 北条政子:ほうじょうまさこ 政子:まさこ 北条時政:ほうじょうときまさ 時政:ときまさ 土肥実平:どひさねひら 実平:さねひら 佐奈田義忠:さなだよしただ 義忠:よしただ 大庭景親:おおばかげちか 大庭:おおば 梶原景時:かじわらかげとき 景時:かげとき 上総広常:かずさひろつね 広常:ひろつね 上総:かずさ 下総:しもうさ 安房:あわ 相模:さがみ 山木兼隆:やまきかねたか 三島:みしま 石橋山:いしばしやま 真鶴:まなづる 湯河原:ゆがわら 家義:いえよし 吾妻鏡:あずまかがみ 神奈川県:かながわけん 千葉県:ちばけん 岬:みさき 本拠地:ほんきょち 洞くつ:どうくつ 以仁王:もちひとおう 仲綱:なかつな 行家:ゆきいえ 浄妙:じょうみょう 一来法師:いちらいほうし 知盛:とももり 忠綱:ただつな 令旨:りょうじ 山伏:やまぶし 諸国:しょこく 三井寺:みいでら 平等院:びょうどういん 鳳凰堂:ほうおうどう 藤原頼通:ふじわらのよりみち 宇治橋:うじばし 宇治川:うじがわ 宇治:うじ 親王:しんのう 皇族:こうぞく 重臣:じゅうしん 高倉上皇:たかくらじょうこう 扇の芝:おうぎのしば 領地:りょうち 為義:ためよし 為朝:ためとも 僧兵:そうへい 鞍馬寺:くらまでら 鞍馬山:くらまやま 鞍馬:くらま 天狗:てんぐ 武蔵坊弁慶:むさしぼうべんけい 弁慶:べんけい 吉次:きちじ 秀衡:ひでひら 平泉:ひらいずみ 奥州藤原氏:おうしゅうふじわらし 奥州:おうしゅう 遮那王:しゃなおう 義経記:ぎけいき 義経:よしつね 源義経:みなもとのよしつね 元服:げんぷく 中尊寺:ちゅうそんじ 金色堂:こんじきどう 岩手県:いわてけん 滋賀県:しがけん 鏡の宿:かがみのしゅく 五条:ごじょう 天神社:てんじんしゃ 清水寺:きよみずでら 系図:けいず 一条長成:いちじょうながなり 商人:しょうにん 東北地方:とうほくちほう 太政大臣:だいじょうだいじん 厳島神社:いつくしまじんじゃ 厳島:いつくしま 安芸:あき 摂津:せっつ 福原:ふくはら 神戸市:こうべし 神戸:こうべ 大輪田泊:おおわだのとまり 経が島:きょうがしま 博多:はかた 瀬戸内海:せとないかい 宋銭:そうせん 宋:そう 貿易:ぼうえき 陶磁器:とうじき 香料:こうりょう 硫黄:いおう 木材:もくざい 徳子:とくこ 時忠:ときただ 時子:ときこ 高倉天皇:たかくらてんのう 安徳天皇:あんとくてんのう 俊寛:しゅんかん 建礼門院:けんれいもんいん 後白河法皇:ごしらかわほうおう 法皇:ほうおう 平家物語:へいけものがたり 平家納経:へいけのうきょう 鹿ヶ谷:ししがたに 広島県:ひろしまけん 宮島:みやじま 出家:しゅっけ 誕生:たんじょう 鎌田正清:かまたまさきよ 正清:まさきよ 長田忠致:おさだただむね 長田:おさだ 宗清:むねきよ 平宗清:たいらのむねきよ 池禅尼:いけのぜんに 朝長:ともなが 青墓:あおはか 野間:のま 美濃:みの 尾張:おわり 近江:おうみ 大和:やまと 宇陀:うだ 伊豆:いず 宿場:しゅくば 岐阜県:ぎふけん 大垣市:おおがきし 愛知県:あいちけん 美浜町:みはまちょう 静岡県:しずおかけん 伝説:でんせつ 娘:むすめ 墓:はか 惟方:これかた 重盛:しげもり 頼政:よりまさ 仁和寺:にんなじ 女房:にょうぼう 行幸:ぎょうこう 六波羅行幸巻:ろくはらぎょうこうのまき 国宝:こくほう 橘:たちばな 桜:さくら 比叡山:ひえいざん 琵琶湖:びわこ 和歌:わか 名人:めいじん 立場:たちば 連絡:れんらく 京都御所:きょうとごしょ 鴨川:かもがわ 東国:とうごく 近衛天皇:このえてんのう 近衛:このえ 二条天皇:にじょうてんのう 後白河上皇:ごしらかわじょうこう 後白河天皇方:ごしらかわてんのうがた 白河法皇:しらかわほうおう 信頼:のぶより 常盤:ときわ 今若:いまわか 乙若:おとわか 義平:よしひら 頼朝:よりとも 源頼朝:みなもとのよりとも 家貞:いえさだ 悪源太:あくげんた 三条殿:さんじょうどの 六波羅:ろくはら 熊野:くまの 紀伊:きい 和歌山県:わかやまけん 内裏:だいり 御所:ごしょ 牛車:ぎっしゃ 荘園:しょうえん 乳母:めのと 平治物語:へいじものがたり 平治物語絵巻:へいじものがたりえまき 平治の乱:へいじのらん 奈良:なら 崇徳:すとく 最期:さいご 鎌倉:かまくら 関白:かんぱく 左大臣:さだいじん 出家:しゅっけ 処刑:しょけい 死刑:しけい 讃岐:さぬき 香川県:かがわけん 伊豆大島:いずおおしま 百人一首:ひゃくにんいっしゅ 和歌:わか 夜討ち:ようち 都:みやこ 戦:いくさ 館:やかた 堀:ほり 塀:へい 碁盤:ごばん 田畑:たはた 役所:やくしょ 鴨川:かもがわ 大路:おおじ 騎:き 対立:たいりつ 年号:ねんごう 長男:ちょうなん 一族:いちぞく'.split(' ').map(a=>a.split(':')));
+const YOMI=Object.fromEntries('範頼:のりより 佐々木高綱:ささきたかつな 高綱:たかつな 梶原景季:かじわらかげすえ 景季:かげすえ 重忠:しげただ 行親:ゆきちか 生食:いけずき 磨墨:するすみ 墨:すみ 先陣争い:せんじんあらそい 先陣:せんじん 瀬田:せた 粟津:あわづ 大津市:おおつし 義仲寺:ぎちゅうじ 松尾芭蕉:まつおばしょう 俳人:はいじん 江戸時代:えどじだい 石碑:せきひ 武蔵:むさし 義朝の六男:よしとものろくなん 六男:ろくなん 大宰府:だざいふ 平教経:たいらののりつね 教経:のりつね 重衡:しげひら 忠度:ただのり 俊成:しゅんぜい 頼盛:よりもり 義清:よしきよ 足利義清:あしかがよしきよ 能登殿:のとどの 屋島:やしま 水島:みずしま 四国:しこく 香川県高松市:かがわけんたかまつし 岡山県倉敷市:おかやまけんくらしきし 千載和歌集:せんざいわかしゅう 三種の神器:さんしゅのじんぎ 鏡:かがみ 剣:つるぎ 都落ち:みやこおち 日食:にっしょく 源平盛衰記:げんぺいじょうすいき 後鳥羽天皇:ごとばてんのう 法住寺殿:ほうじゅうじどの 仮の御所:かりのごしょ 歌人:かじん 池禅尼:いけのぜんに 弟子:でし 木曽義仲:きそよしなか 源義仲:みなもとのよしなか 義仲:よしなか 兼平:かねひら 兼光:かねみつ 巴:ともえ 義高:よしたか 大姫:おおひめ 宗盛:むねもり 中原兼遠:なかはらかねとお 斎藤実盛:さいとうさねもり 木曽:きそ 信濃:しなの 越後:えちご 越中:えっちゅう 加賀:かが 北陸:ほくりく 倶利伽羅峠:くりからとうげ 峠:とうげ 砺波山:となみやま 篠原:しのはら 横田河原:よこたがわら 長野市:ながのし 富山県:とやまけん 石川県:いしかわけん 加賀市:かがし 東大寺:とうだいじ 南大門:なんだいもん 大仏:だいぶつ 養和:ようわ 鴨長明:かものちょうめい 方丈記:ほうじょうき 能:のう 人質:ひとじち 恩人:おんじん 幼い:おさない 武田信義:たけだのぶよし 信義:のぶよし 武田信玄:たけだしんげん 遠茂:とおもち 維盛:これもり 実盛:さねもり 常胤:つねたね 継信:つぐのぶ 忠信:ただのぶ 佐藤兄弟:さとうきょうだい 藤原秀衡:ふじわらのひでひら 甲斐:かい 駿河:するが 遠江:とおとうみ 東海道:とうかいどう 山梨県:やまなしけん 富士山:ふじさん 富士川:ふじがわ 黄瀬川:きせがわ 八幡神社:はちまんじんじゃ 対面石:たいめんせき 水鳥:みずとり 羽音:はおと 御恩:ごおん 奉公:ほうこう 封建制度:ほうけんせいど 源氏物語:げんじものがたり 光源氏:ひかるげんじ 舞:まい 貴族:きぞく 上皇:じょうこう 法皇:ほうおう 天皇:てんのう 院政:いんせい 院:いん 僧兵:そうへい 僧:そう 源氏:げんじ 平氏:へいし 武士:ぶし 武将:ぶしょう 義朝:よしとも 義経:よしつね 為義:ためよし 為朝:ためとも 清盛:きよもり 忠正:ただまさ 忠通:ただみち 頼長:よりなが 信西:しんぜい 藤原通憲:ふじわらのみちのり 源義朝:みなもとのよしとも 源義経:みなもとのよしつね 源義康:みなもとのよしやす 牛若:うしわか 後白河天皇:ごしらかわてんのう 後白河:ごしらかわ 崇徳上皇:すとくじょうこう 鳥羽法皇:とばほうおう 白河上皇:しらかわじょうこう 白河北殿:しらかわきたどの 慈円:じえん 愚管抄:ぐかんしょう 武者:むしゃ 藤原氏:ふじわらし 天皇方:てんのうがた 上皇方:じょうこうがた 保元の乱:ほうげんのらん 平安京:へいあんきょう 平安:へいあん 鎮西八郎:ちんぜいはちろう 延暦寺:えんりゃくじ 興福寺:こうふくじ 神輿:みこし 神木:しんぼく 朝廷:ちょうてい 武装:ぶそう 要求:ようきゅう 屋敷:やしき 祖父:そふ 子孫:しそん 名字:みょうじ 東国:とうごく 西国:さいごく 伊勢:いせ 三重県:みえけん 根拠地:こんきょち 関東:かんとう 北条政子:ほうじょうまさこ 政子:まさこ 北条時政:ほうじょうときまさ 時政:ときまさ 土肥実平:どひさねひら 実平:さねひら 佐奈田義忠:さなだよしただ 義忠:よしただ 大庭景親:おおばかげちか 大庭:おおば 梶原景時:かじわらかげとき 景時:かげとき 上総広常:かずさひろつね 広常:ひろつね 上総:かずさ 下総:しもうさ 安房:あわ 相模:さがみ 山木兼隆:やまきかねたか 三島:みしま 石橋山:いしばしやま 真鶴:まなづる 湯河原:ゆがわら 家義:いえよし 吾妻鏡:あずまかがみ 神奈川県:かながわけん 千葉県:ちばけん 岬:みさき 本拠地:ほんきょち 洞くつ:どうくつ 以仁王:もちひとおう 仲綱:なかつな 行家:ゆきいえ 浄妙:じょうみょう 一来法師:いちらいほうし 知盛:とももり 忠綱:ただつな 令旨:りょうじ 山伏:やまぶし 諸国:しょこく 三井寺:みいでら 平等院:びょうどういん 鳳凰堂:ほうおうどう 藤原頼通:ふじわらのよりみち 宇治橋:うじばし 宇治川:うじがわ 宇治:うじ 親王:しんのう 皇族:こうぞく 重臣:じゅうしん 高倉上皇:たかくらじょうこう 扇の芝:おうぎのしば 領地:りょうち 為義:ためよし 為朝:ためとも 僧兵:そうへい 鞍馬寺:くらまでら 鞍馬山:くらまやま 鞍馬:くらま 天狗:てんぐ 武蔵坊弁慶:むさしぼうべんけい 弁慶:べんけい 吉次:きちじ 秀衡:ひでひら 平泉:ひらいずみ 奥州藤原氏:おうしゅうふじわらし 奥州:おうしゅう 遮那王:しゃなおう 義経記:ぎけいき 義経:よしつね 源義経:みなもとのよしつね 元服:げんぷく 中尊寺:ちゅうそんじ 金色堂:こんじきどう 岩手県:いわてけん 滋賀県:しがけん 鏡の宿:かがみのしゅく 五条:ごじょう 天神社:てんじんしゃ 清水寺:きよみずでら 系図:けいず 一条長成:いちじょうながなり 商人:しょうにん 東北地方:とうほくちほう 太政大臣:だいじょうだいじん 厳島神社:いつくしまじんじゃ 厳島:いつくしま 安芸:あき 摂津:せっつ 福原:ふくはら 神戸市:こうべし 神戸:こうべ 大輪田泊:おおわだのとまり 経が島:きょうがしま 博多:はかた 瀬戸内海:せとないかい 宋銭:そうせん 宋:そう 貿易:ぼうえき 陶磁器:とうじき 香料:こうりょう 硫黄:いおう 木材:もくざい 徳子:とくこ 時忠:ときただ 時子:ときこ 高倉天皇:たかくらてんのう 安徳天皇:あんとくてんのう 俊寛:しゅんかん 建礼門院:けんれいもんいん 後白河法皇:ごしらかわほうおう 法皇:ほうおう 平家物語:へいけものがたり 平家納経:へいけのうきょう 鹿ヶ谷:ししがたに 広島県:ひろしまけん 宮島:みやじま 出家:しゅっけ 誕生:たんじょう 鎌田正清:かまたまさきよ 正清:まさきよ 長田忠致:おさだただむね 長田:おさだ 宗清:むねきよ 平宗清:たいらのむねきよ 池禅尼:いけのぜんに 朝長:ともなが 青墓:あおはか 野間:のま 美濃:みの 尾張:おわり 近江:おうみ 大和:やまと 宇陀:うだ 伊豆:いず 宿場:しゅくば 岐阜県:ぎふけん 大垣市:おおがきし 愛知県:あいちけん 美浜町:みはまちょう 静岡県:しずおかけん 伝説:でんせつ 娘:むすめ 墓:はか 惟方:これかた 重盛:しげもり 頼政:よりまさ 仁和寺:にんなじ 女房:にょうぼう 行幸:ぎょうこう 六波羅行幸巻:ろくはらぎょうこうのまき 国宝:こくほう 橘:たちばな 桜:さくら 比叡山:ひえいざん 琵琶湖:びわこ 和歌:わか 名人:めいじん 立場:たちば 連絡:れんらく 京都御所:きょうとごしょ 鴨川:かもがわ 東国:とうごく 近衛天皇:このえてんのう 近衛:このえ 二条天皇:にじょうてんのう 後白河上皇:ごしらかわじょうこう 後白河天皇方:ごしらかわてんのうがた 白河法皇:しらかわほうおう 信頼:のぶより 常盤:ときわ 今若:いまわか 乙若:おとわか 義平:よしひら 頼朝:よりとも 源頼朝:みなもとのよりとも 家貞:いえさだ 悪源太:あくげんた 三条殿:さんじょうどの 六波羅:ろくはら 熊野:くまの 紀伊:きい 和歌山県:わかやまけん 内裏:だいり 御所:ごしょ 牛車:ぎっしゃ 荘園:しょうえん 乳母:めのと 平治物語:へいじものがたり 平治物語絵巻:へいじものがたりえまき 平治の乱:へいじのらん 奈良:なら 崇徳:すとく 最期:さいご 鎌倉:かまくら 関白:かんぱく 左大臣:さだいじん 出家:しゅっけ 処刑:しょけい 死刑:しけい 讃岐:さぬき 香川県:かがわけん 伊豆大島:いずおおしま 百人一首:ひゃくにんいっしゅ 和歌:わか 夜討ち:ようち 都:みやこ 戦:いくさ 館:やかた 堀:ほり 塀:へい 碁盤:ごばん 田畑:たはた 役所:やくしょ 鴨川:かもがわ 大路:おおじ 騎:き 対立:たいりつ 年号:ねんごう 長男:ちょうなん 一族:いちぞく'.split(' ').map(a=>a.split(':')));
 const YRE=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).map(k=>k==='戦'?'戦(?=を|が|は)':k==='院'||k==='僧'||k==='都'||k==='館'||k==='堀'||k==='塀'?k+'(?![一-龠])':k).join('|'),'g');
 /* 1枚のシートの中で、同じ言葉は1回だけ */
 const furi=(t,seen={})=>t.replace(YRE,w=>{if(seen[w])return w;seen[w]=1;return `<ruby>${w}<rt>${YOMI[w]}</rt></ruby>`;});
@@ -1829,6 +1903,11 @@ const PEOPLE={
  syunzei:{n:'藤原俊成',y:'ふじわらの しゅんぜい',k:'名高い歌人',t:'天皇や上皇の命令で作られる和歌集『千載和歌集』をまとめた。百人一首にも歌がある。',ch:11,col:'#a07ad0'},
  yorimori:{n:'平頼盛',y:'たいらの よりもり',k:'清盛の弟・池禅尼の息子',t:'一族と別れて、都にのこった。のちに頼朝から、母の恩人として、大切にされた。',ch:11,col:'#ff5a4a'},
  yada:{n:'矢田義清',y:'やた よしきよ',k:'義仲の軍の大将',t:'義仲の命令で平氏を追ったが、水島の海で敗れ、命を落とした。足利義清ともいう。',ch:11,col:'#3b8cff'},
+ noriyori:{n:'源範頼',y:'みなもとの のりより',k:'頼朝の弟・義経の兄',t:'義朝の六男。大軍をひきいる、おもての大将をつとめた。義経とは、母がちがう。',ch:12,col:'#3b8cff'},
+ takatuna:{n:'佐々木高綱',y:'ささき たかつな',k:'近江生まれの武士',t:'頼朝からもらった名馬、生食に乗って、宇治川を一番にわたったと伝えられる。',ch:12,col:'#3b8cff'},
+ kagesue:{n:'梶原景季',y:'かじわら かげすえ',k:'景時の長男',t:'名馬、磨墨に乗って、高綱と先陣を争った。このとき23歳。父の景時は、石橋山で頼朝を見のがした武士。',ch:12,col:'#3b8cff'},
+ sigetada:{n:'畠山重忠',y:'はたけやま しげただ',k:'武蔵の武士',t:'力持ちで、まじめな武士として知られる。川で流された仲間を、岸へ投げ上げて助けたという話がある。',ch:12,col:'#3b8cff'},
+ nenoi:{n:'根井行親',y:'ねのい ゆきちか',k:'義仲をささえた四人の武士の一人',t:'信濃の武士。義仲が兵をあげたときから、ともに戦った。宇治川で敗れ、命を落とした。',ch:12,col:'#ff9a5a'},
  usiwaka:{n:'牛若',y:'うしわか',k:'義朝の九番めの男の子',t:'1159年生まれ。のちの源義経。',ch:1,col:'#3b8cff'}
 };
 const CHART=[
@@ -1960,7 +2039,18 @@ const CHART=[
   {a:'tomomori',b:'sigehira',l:'兄と弟',ev:'mizusima',t:'2人とも清盛と時子の子で、いくさ上手として知られた。'},
   {a:'tomomori',b:'yada',l:'海で戦う',ev:'mizusima',t:'知盛たちは、船をつないで、義清の軍をむかえうった。'},
   {a:'yosinaka',b:'yada',l:'大将にする',ev:'mizusima',t:'義仲は、都の守りのために動けず、義清たちを西へ送った。'},
-  {a:'yosinaka',b:'gosira',m:.35,l:'対立する',ev:'hojuji',t:'つぎの天皇をだれにするかや、兵の乱暴をめぐって、2人の仲は悪くなっていった。'}]}
+  {a:'yosinaka',b:'gosira',m:.35,l:'対立する',ev:'hojuji',t:'つぎの天皇をだれにするかや、兵の乱暴をめぐって、2人の仲は悪くなっていった。'}]},
+ {h:930,as:{yoritomo:{por:'yoritomo_y',k:'鎌倉の源氏のかしら',t:'自分は鎌倉を動かず、2人の弟を大将にして、都へ軍を送った。'},usiwaka:{n:'源義経',y:'みなもとの よしつね',por:'yositune',k:'頼朝の弟・26歳',t:'宇治川をわたって都に入り、後白河法皇の御所を守った。はじめて、都で名を知られた。'},yosinaka:{k:'頼朝と義経のいとこ',t:'宇治川と瀬田で敗れ、近江の粟津で討たれた。31歳だった。'},kanehira:{t:'さいごまで義仲を守り、義仲がたおれると、あとを追った。'},tomoe:{t:'粟津の戦いの前に、義仲と別れて、東へ去ったと『平家物語』は伝えている。'},gosira:{n:'後白河法皇',y:'ごしらかわ ほうおう',por:'gohoo',k:'院政をおこなう',t:'義仲と対立し、頼朝の軍を都へむかえた。'}},nodes:{noriyori:[62,60],yoritomo:[180,60],gosira:[298,90],usiwaka:[180,240],takatuna:[62,260],kagesue:[62,440],sigetada:[298,270],nenoi:[298,480],yosinaka:[180,590],kanehira:[62,720],tomoe:[298,720]},rels:[
+  {a:'yoritomo',b:'noriyori',l:'兄と弟',ev:'futate',t:'範頼は、大軍をひきいて瀬田へ向かった。'},
+  {a:'yoritomo',b:'usiwaka',l:'兄と弟',ev:'futate',t:'義経は、頼朝の代わりの大将として、宇治へ向かった。'},
+  {a:'usiwaka',b:'gosira',m:.36,l:'御所を守る',ev:'gosyo12',t:'義経は、義仲より早く御所に着き、法皇を守った。このあと法皇は、義経を気に入っていく。'},
+  {a:'usiwaka',b:'takatuna',l:'大将と武士',ev:'senjin',t:'高綱は、義経の軍の先頭に立って、宇治川をわたった。'},
+  {a:'usiwaka',b:'sigetada',m:.55,l:'大将と武士',ev:'senjin',t:'重忠は、馬をならべてわたろうと、義経にすすめたと伝えられる。'},
+  {a:'takatuna',b:'kagesue',l:'先陣争い',ev:'senjin',t:'2人は、名馬に乗って一番のりを争った。高綱が、うまい一言で先に出た。'},
+  {a:'usiwaka',b:'yosinaka',l:'いとこと戦う',ev:'awazu',t:'義経にとって、大将としてのはじめての相手は、平氏ではなく、同じ源氏のいとこだった。'},
+  {a:'yosinaka',b:'nenoi',m:.36,l:'つかえる',ev:'senjin',t:'行親は、わずかな兵で宇治を守った。'},
+  {a:'yosinaka',b:'kanehira',l:'さいごまで',ev:'awazu',t:'兼平は、義仲が落ちついて最期をむかえられるように、たったひとりで敵を食い止めた。'},
+  {a:'yosinaka',b:'tomoe',l:'別れ',ev:'tomoe12',t:'義仲は、巴に、生きのびるように言った。'}]}
 ];
 const EVENTS=[
  {id:'miyako',ch:0,y:'平安時代',n:'平安京',img:'kyo',t:'碁盤の目のように道が通る都。北のはしに、天皇の住まいと役所があった。西側は家が少なく、田畑が多かった。'},
@@ -2055,7 +2145,13 @@ const EVENTS=[
  {id:'nyukyo',ch:11,y:'1183年 7月28日',n:'義仲、都に入る',img:'machi:base',t:'義仲と行家が都に入り、法皇から平氏を討つよう命じられた。法皇は、安徳天皇の弟を、新しい天皇（後鳥羽天皇）にした。天皇が2人いることになった。'},
  {id:'yasima',ch:11,y:'1183年 10月ごろ',n:'屋島に落ちつく',img:'yasima',t:'屋島は、いまの香川県高松市にある。この時代は、海をへだてた島だった。平氏はここに仮の御所を置き、瀬戸内海をおさえた。'},
  {id:'mizusima',ch:11,b:1,y:'1183年 閏10月1日',n:'水島の戦い',img:'mizusima:nis',t:'いまの岡山県倉敷市の海で、平氏が勝った。船をつないだ話は『平家物語』に、日食の話は『源平盛衰記』に書かれている。いまの計算でも、この日に日食があったことがわかっている。'},
- {id:'hojuji',ch:11,b:1,y:'1183年 11月',n:'義仲、法皇の御所を攻める',img:'machi:hei2',t:'義仲は、後白河法皇の御所の法住寺殿を攻め、法皇をとじこめた。これで、義仲の味方は、さらにへってしまった。'}
+ {id:'hojuji',ch:11,b:1,y:'1183年 11月',n:'義仲、法皇の御所を攻める',img:'machi:hei2',t:'義仲は、後白河法皇の御所の法住寺殿を攻め、法皇をとじこめた。これで、義仲の味方は、さらにへってしまった。'},
+ {id:'meiba',ch:12,y:'1183年の終わり',n:'名馬、生食と磨墨',img:'uji2:uma',t:'「生食」は、生き物を食ってしまうほど気のあらい馬、「磨墨」は、墨をすったように黒い馬、という名前だといわれる。『平家物語』の話。'},
+ {id:'futate',ch:12,y:'1184年 1月',n:'二手に分かれて都へ',img:'map:ujigawa',t:'『平家物語』は、範頼の軍を3万5千騎、義経の軍を2万5千騎と書くが、じっさいは、ずっと少なかったと考えられている。'},
+ {id:'senjin',ch:12,b:1,y:'1184年 1月20日',n:'宇治川の戦い',img:'uji2:wataru',t:'武士にとって、一番に敵の中へ入る「先陣」は、大きなてがらだった。先陣争いの話は『平家物語』で名高く、宇治川の中の島に、記念の石碑が立っている。'},
+ {id:'gosyo12',ch:12,y:'1184年 1月20日',n:'義経、都に入る',img:'awazu:gosyo',t:'義経が法皇の御所にかけつけたので、義仲は、法皇をつれて行くことができなかった。'},
+ {id:'tomoe12',ch:12,y:'1184年 1月20日',n:'巴との別れ',img:'awazu:wakare',t:'巴の話は『平家物語』などの物語に書かれているが、本当にいた人かどうかは、確かな記録がない。木曽や北陸には、そのあとの巴の話が、いくつも伝えられている。'},
+ {id:'awazu',ch:12,b:1,y:'1184年 1月20日',n:'義仲の最期',img:'awazu:kara',t:'場所は、いまの滋賀県大津市。近くの義仲寺には、義仲の墓がある。江戸時代の俳人の松尾芭蕉は、義仲が好きで、そのとなりにほうむられた。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||chCleared(ch+1))));
@@ -2353,6 +2449,27 @@ WORKS.nakama=async function(){
   {k:'mei',n:'「わたしは源氏の大将だ。だまって従え」と命令する'},{k:'ok',n:'ひとりずつ部屋によび、「あなただけがたよりだ」と話す'},{k:'kane',n:'「勝ったら、宝物を山ほどやる」と約束する'}],
   {mei:'いまの頼朝は、流されてきた身。命令しても、「あなたに、何の力があるのです」と笑われてしまった。',kane:'流人の頼朝に宝物がないことは、だれでも知っている。「どこにあるのですか」と、首をかしげられた。'});
  await wkOk(D,'おまかせを！','「まだだれにも話していないが、あなただけがたよりなのだ。」そう言われた武士たちは、みな感げきした。じつは頼朝は、全員に同じことを言っていた、と『吾妻鏡』は伝えている。');
+ W.classList.remove('on');
+};
+/* 宇治川：どうわたるか */
+WORKS.kawa=async function(){
+ const W=$('#wk');W.classList.add('on');const D='<div class="wkday">宇治川の岸</div>';
+ await wkAsk(D,'どうわたる？','雪どけ水で、流れはとても速い。向こう岸からは、敵がねらっている。のろのろしていると、義仲が、法皇をつれて都を出てしまうかもしれない。',[
+  {k:'mati',n:'水がへるまで、何日か待つ'},{k:'ok',n:'馬を横にならべ、いっせいにわたる'},{k:'hasi',n:'橋げたの上を、ひとりずつわたる'}],
+  {mati:'雪どけの水は、すぐにはへらない。待っているあいだに、義仲は、法皇をつれて北の国へにげてしまう。',hasi:'ひとりずつでは、矢のまとになる。4年前、頼政が大軍を食い止めたのと、同じことになってしまう。'});
+ await wkOk(D,'馬のいかだだ！','強い馬を上流に、弱い馬を下流にならべる。上流の馬が水を受け止めるので、下流の馬は流されにくい。4年前にも、この川を馬でわたった武士たちがいた。');
+ W.classList.remove('on');
+};
+/* 宇治川の先陣争い：高綱になって、景季を追いぬく */
+WORKS.senjin=async function(){
+ const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">先陣争い　${t}</div>`;
+ await wkAsk(D('川岸'),'前を行く景季に、何と言う？','あなたは、生食に乗る高綱。先を走るのは、磨墨の景季だ。このままでは、先陣を取られてしまう。',[
+  {k:'mate',n:'「待て！　先に行くな！」'},{k:'yuzu',n:'「たのむ、先陣をゆずってくれ」'},{k:'ok',n:'「馬の腹帯が、ゆるんで見えますぞ」'}],
+  {mate:'「待てと言われて、待つ者がいるか！」景季は、ますます速く走っていく。',yuzu:'「じょうだんではない！」武士にとって、先陣は一生のほこり。ゆずるはずがない。'});
+ await wkOk(D('川岸'),'えっ、帯が？','腹帯は、くらを馬にとめる帯。ゆるめば、川の中で落馬してしまう。景季が馬を止めて、しめ直しているあいだに、高綱は、ざぶんと川へとびこんだ！');
+ show('uji2','wataru');
+ for(const [i,tx] of ['水の下に、つなが張られている！　印が緑の所に来たら、刀で切ろう。','景季が、すぐうしろにせまる！　さいごのつなを切れ！'].entries()){let ok=false;while(!ok){ok=await wkGauge(D('川の中　'+(i+1)+'本目'),tx,2.4+i*.4,'切れ！',['プツン！','すべった…']);await wait(ok?500:300);}}
+ await wkOk(D('向こう岸'),'一番のりだ！','日本一といわれた馬の生食は、速い流れを一文字にわたりきった。あとから着いた景季は、「だまされた！」とくやしがったという。');
  W.classList.remove('on');
 };
 /* 忠度がもどってきたわけ */
@@ -2671,6 +2788,25 @@ function decorMZ(g){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(MAP[y][x]==='K'){
  for(let i=0;i<5;i++)g.add(place(funeNi([['gr',-.2],['gr',.45]],{hat:'w'}),-3.4+i*1.7,.03,-H/2-1.7-(i%2)*.7,Math.PI,.9));for(let i=0;i<5;i++)g.add(place(funeNi([['hr',-.2],['hr',.45]],{hat:'r'}),-3.4+i*1.7,.03,H/2+1.3+(i%2)*.4,0,.9));}
 function sceneMZ(o){const g=o.g,up=o.update,L=[];g.traverse(q=>{if(q.isHemisphereLight||q.isDirectionalLight)L.push([q,q.intensity]);});const f0=new THREE.Color('#dceee0'),f1=new THREE.Color('#2a2c4a');o.dark=k=>{L.forEach(([l,i])=>l.intensity=i*(1-.58*k));if(scene.fog)scene.fog.color.copy(f0).lerp(f1,k);};
  o.update=t=>{up(t);for(const u of U)if(u.obj&&!u.gone&&u.ship){const q=u.obj.userData.st,a=linked(u)?.25:1,p=u.x*1.7+u.y;q.position.y=.02+Math.sin(t*1.9+p)*.03*a;q.rotation.z=Math.sin(t*1.5+p)*.07*a;}};}
+/* ---------- 第12章 宇治川：速い川をわたる。左（上流）に味方がいないと、右へ流される ---------- */
+const MAPU2=['FPPzzPPF','PPPPPPPP','PXPPPPXP','nnnnnnnn','rrrrrrrr','rrrrrrrr','rrrrrrrr','nnnnnnnn','PPPPPPPP','PPPPPPPP'];
+function mkUnitsU2(){
+ const R=o=>bu(Object.assign({side:'r',ban:'w'},o)),E=o=>bu(Object.assign({side:'e',ban:'w',mode:'wait'},o));
+ const a=[R({id:'hero',ld:1,name:'源義経',sk:'yn',cav:1,col:'grey',deco:1,x:3,y:8,mhp:30,atk:10,def:4,mov:5,pila:2,sling:true}),R({id:'tk',name:'佐々木高綱',sk:'stk',cav:1,col:'bay',deco:1,x:3,y:6,mhp:28,atk:9,def:4,mov:6}),R({id:'ks',name:'梶原景季',sk:'kge',cav:1,col:'black',deco:1,x:4,y:7,mhp:28,atk:9,def:4,mov:6}),
+  R({id:'ht',name:'畠山重忠',sk:'htk',cav:1,col:'chest',deco:1,x:2,y:7,mhp:32,atk:10,def:5,mov:5}),R({id:'bk',name:'武蔵坊弁慶',sk:'bk',big:1,ban:null,x:5,y:8,mhp:34,atk:11,def:5,mov:4}),R({id:'st',name:'佐藤継信',sk:'st1',big:1,x:5,y:7,mhp:24,atk:8,def:4,mov:4,pila:4,sling:true}),R({id:'sd',name:'佐藤忠信',sk:'st2',big:1,x:4,y:8,mhp:26,atk:9,def:4,mov:4}),
+  E({id:'ne',name:'根井行親',sk:'nei',big:1,ld:1,ridge:true,x:3,y:1,mhp:26,atk:8,def:4,mov:4,mode:'hold'}),E({id:'tt',name:'楯親忠',sk:'tta',big:1,ridge:true,x:5,y:1,mhp:22,atk:8,def:4,mov:4,mode:'hold'}),
+  E({id:'b1',name:'義仲の弓',sk:'eb',x:1,y:3,mhp:14,atk:5,def:2,mov:0,mode:'snipe',rng:3,bow:2,bowT:'矢を射た！'}),E({id:'b2',name:'義仲の弓',sk:'eb',x:6,y:3,mhp:14,atk:5,def:2,mov:0,mode:'snipe',rng:3,bow:2,bowT:'矢を射た！'}),
+  E({id:'e1',name:'義仲の兵',sk:'er',x:2,y:3,mhp:16,atk:7,def:3,mov:3,mode:'hold'}),E({id:'e2',name:'義仲の兵',sk:'er',x:4,y:3,mhp:16,atk:7,def:3,mov:3}),E({id:'e3',name:'義仲の兵',sk:'er',x:5,y:3,mhp:16,atk:7,def:3,mov:3}),E({id:'e4',name:'義仲の兵',sk:'er',x:3,y:2,mhp:16,atk:7,def:3,mov:3})];
+ a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;});return a;
+}
+/* 川の流れ：左どなりに味方がいない部隊は、右へ1マス流されて、体力が2へる */
+async function flowU2(){const S_=U.filter(u=>!u.gone&&u.side==='r'&&MAP[u.y][u.x]==='r').sort((a,b)=>b.x-a.x);const at=new Set(U.filter(u=>!u.gone&&u.side==='r').map(u=>key(u.x,u.y)));const mv=S_.filter(u=>!at.has(key(u.x-1,u.y)));if(!mv.length)return;const js=[];for(const u of mv){const nx=u.x+1,free=nx<W&&MAP[u.y][nx]==='r'&&!unitAt(nx,u.y);const d=Math.min(2,u.hp-1);pop(u,free?'流された！':'流れにたえた','s');if(free){const s=u.obj.position.clone();u.x=nx;const e=wp(nx,u.y);js.push(tween(.5,k=>u.obj.position.lerpVectors(s,e,ease(k))));}if(d>0)js.push(wait(300).then(()=>hit(u,d)));}await Promise.all(js);if(!F.flowT){F.flowT=1;await talk(T12F);}}
+async function turnU2(){const t=F.turn;S.busy=true;await flowU2();
+ if(t===4){await talk(T12A);const E=o=>Object.assign({side:'e',ban:'w',pila:0,mode:'atk',shield:false},o);spawnU(E({id:'v1',name:'義仲の騎馬',sk:'ek',cav:1,col:'bay',x:1,y:0,mhp:16,atk:7,def:3,mov:5}),[[2,0],[0,1]]);spawnU(E({id:'v2',name:'義仲の騎馬',sk:'ek',cav:1,col:'dun',x:6,y:0,mhp:16,atk:7,def:3,mov:5}),[[5,0],[7,1]]);}
+ S.busy=false;render();drawHL();}
+function decorU2(g){const zr=wp(0,5).z;const w=water(80,3.0,'#5a8ea4');w.position.set(0,-.05,zr);g.add(w);for(const y of [3,7])for(const s of [-1,1])g.add(mesh(box(20,.03,1),M('#d8d8cc'),s*(W/2+10.1),0,wp(0,y).z,false));
+ for(let i=0;i<24;i++)g.add(place(rock(rr(.3,.6),i%3?'#8a8a84':'#eef2f4'),(i%2?1:-1)*rr(W/2+.3,W/2+7),0,wp(0,i%4<2?3:7).z+rr(-.4,.4)));for(let i=0;i<30;i++)g.add(place(i%3?sakura(rr(1.5,2.3),'#dfe6ea'):pine(rr(1.5,2.3)),(i%2?1:-1)*rr(W/2+.9,W/2+9),0,i%2===0?rr(-H/2-2,wp(0,2).z):rr(wp(0,8).z,H/2+2)));for(let i=0;i<9;i++)g.add(place(hata('w'),-3.8+i*.95,0,-H/2-.8,Math.PI,1.3));for(let i=0;i<9;i++)g.add(place(rider('gk',HC[i%5],{flag:i%2?'w':null}),-4+i*1.05,0,H/2+1.1,0,1.1));for(const [x,z,r,h] of [[-12,-26,8,5],[1,-29,9,6],[14,-27,7,4.6]])g.add(place(mountain(r,h,true,'#8aa0a4'),x,0,z));}
+function sceneU2(o){const g=o.g,up=o.update,wv=[];for(let i=0;i<46;i++){const m=mesh(new THREE.PlaneGeometry(rr(.3,.8),.045).rotateX(-Math.PI/2),BM('#f4fafc',{transparent:true,opacity:.7}),rr(-5,5),.03,wp(0,5).z+rr(-1.45,1.45),false);m.userData.noPick=1;g.add(m);wv.push([m,m.position.x,rr(1,1.8)]);}o.update=t=>{up(t);wv.forEach(([m,x,v])=>m.position.x=((x+t*v+5)%10)-5);};}
 function spawnU(o,alt=[]){for(const [x,y] of [[o.x,o.y],...alt]){if(U.some(u=>!u.gone&&u.x===x&&u.y===y))continue;Object.assign(o,{x,y,hp:o.mhp,done:false,gone:false});if(o.side==='r')o.shield=false;U.push(o);mkUnitEl(o);pop(o,o.side==='r'?'かけつけた！':'打って出た！','s');return true;}return false;}
 const RIVT=c=>c==='R'||c==='w';
 async function kiteAct(e){
@@ -3135,7 +3271,11 @@ const CH=[
  {short:'第11章',sub:'第11章',name:'平氏の都落ち',year:'1183年 7月〜12月',pre:CH11,battle:'mizusima',post:POST11,
   did:'義仲にせまられた平氏は、都をすてて西へ向かった。屋島で力を取りもどし、水島の海で、船をつなぐ戦い方で源氏をやぶった。',
   learn:'都に入った義仲は、食べ物も、人びとの信頼も得られなかった。戦いに勝つことと、国を治めることは、別の力がいる。そのあいだに平氏は海で、頼朝は関東で、力をたくわえていた。',
-  next:'つぎの章：宇治川（準備中）'}
+  next:'つぎの章：宇治川'},
+ {short:'第12章',sub:'第12章',name:'宇治川',year:'1184年 1月',pre:CH12,battle:'ujigawa',post:POST12,
+  did:'大将となった義経は、雪どけの宇治川をわたり、法皇の御所を守った。都を追われた義仲は、近江の粟津で命を落とした。',
+  learn:'義仲も頼朝も義経も、同じ源氏の一族だった。武士たちが戦ったのは、平氏と源氏のあいだだけではない。だれが武士のかしらになるのかをめぐって、源氏どうしも争っていたのである。',
+  next:'つぎの章：一ノ谷（上）（準備中）'}
 ];
 const BATTLES={
  hogen:{id:'hogen',pside:'天皇方',name:'保元の乱',era:'1156年7月',par:7,map:MAPHG,pre:B1,units:mkUnitsHG,decor:decorHG,scene:sceneHG,onTurn:turnHG,night:true,dawn:true,nightK:.12,
@@ -3182,7 +3322,12 @@ const BATTLES={
   tn:{O:'海',K:'小さな島'},top:{O:['#4690b8','#3c84ac'],K:['#c8b888','#c2b282']},
   note:'この章は、平氏が主役の、海の戦い。敵の大将は、矢田義清と海野幸広（オレンジの輪）。2人とも退けると勝ち。となりに味方の船がいると「つないだ船」になり、守りが2ふえる。はじめは船をならべて敵を待とう。3ターン目に日食が起きると、敵は2ターンのあいだ、うろたえて弱くなる。そのときが、攻めるチャンスだ。',
   goal:['矢田義清と海野幸広を退ける','平知盛（金の輪）が退く'],
-  fail:{unrest:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigehira',t:'船を、失いすぎました……。これでは、都へもどることなど、できませぬ。'}],hist:'都を落ちた平氏にとって、船と、海になれた兵は、何より大切な力だった。'},senate:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigehira',t:'潮の流れが変わりました！ 源氏の助けの船も、見えてまいります！'}],msg:'戦いが長引くうちに、源氏の新しい船が着いてしまった。',hist:'水島の戦いは、海になれた平氏が、いちどに勝負をつけた戦いだった。'}}}
+  fail:{unrest:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigehira',t:'船を、失いすぎました……。これでは、都へもどることなど、できませぬ。'}],hist:'都を落ちた平氏にとって、船と、海になれた兵は、何より大切な力だった。'},senate:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigehira',t:'潮の流れが変わりました！ 源氏の助けの船も、見えてまいります！'}],msg:'戦いが長引くうちに、源氏の新しい船が着いてしまった。',hist:'水島の戦いは、海になれた平氏が、いちどに勝負をつけた戦いだった。'}}},
+ ujigawa:{id:'ujigawa',pside:'義経の軍',name:'宇治川の戦い',era:'1184年1月',par:7,map:MAPU2,pre:B12,units:mkUnitsU2,decor:decorU2,scene:sceneU2,onTurn:turnU2,capt:'z',captN:2,captPop:'都への道に着いた',captT:CAPT12,routT:ROUT12,gcol:'#a2a88e',eauraT:'大将のはげまし',duel:[['hero','ne',DUEL12],['bk','ne',DUEL12],['ht','ne',DUEL12]],
+  tn:{P:'岸の道',n:'川原',r:'速い川',z:'都への道',X:'さく',F:'林'},top:{P:['#a4a684','#9ea07e'],n:['#b8b8aa','#b2b2a4'],r:['#4f8aa6','#4984a0'],z:['#e8c878','#e2c272'],X:['#a4a684','#9ea07e'],F:['#8a9a76','#a2ae8e']},
+  note:'勝ち方は2つ。いちばん上の「都への道」（黄色いマス）に、2部隊が着く。または、根井行親と楯親忠（オレンジの輪）を2人とも退ける。川の流れは、左から右。ターンが変わるとき、川の中にいて、左どなりに味方がいない部隊は、右へ流されて体力がへる。横にならんでわたれば、左はしの1部隊だけですむ。',
+  goal:['「都への道」に2部隊が着く／根井行親と楯親忠を退ける','源義経（金の輪）が退く'],
+  fail:{unrest:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigetada',t:'川で、多くの仲間を失いました……。これでは、都で戦えませぬ。'}],hist:'冬の川をわたるのは、命がけだった。流されておぼれる者も、少なくなかったと伝えられる。'},senate:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'sigetada',t:'知らせです！ 義仲が、法皇さまをつれて、都を出たとのこと！'}],msg:'川で手間どっているあいだに、義仲が法皇をつれて、北の国へにげてしまった。',hist:'義経は、宇治川をわたると、法皇の御所へまっすぐに急いだ。法皇のいる側が、「朝廷の軍」になるからである。'}}}
 };
 const FAIL={
  unrest:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'kamada',t:'大勢の仲間がたおれました……。東国から来た武士たちは、もう国へ帰りたいと申しております。'}],
@@ -3195,7 +3340,7 @@ const FAIL={
   tip:'目安のターン数を意識して、すばやく勝とう。'}
 };
 const LOSEH='<b>この時代</b>武士の軍は、大将とのつながりでまとまっていた。大将がたおれたり、にげたりすると、軍はすぐにばらばらになった。';
-const LOSETIP={mizusima:'1〜2ターン目は、船を横にならべたまま、敵を待とう。はなれた船は、守りが弱い。3ターン目の日食で敵が弱ったら、教経を先頭に、いっきに攻めるとよい。',kurikara:'1〜2ターン目は、まん中の道をあけて、左右で待とう。牛がかけぬけたあと、きずついた敵を2部隊以上でたおす。義仲は体力をのこし、維盛たちには兼光とはさんで近づくとよい。',hatida:'信義は前に出すぎず、道の出口で待とう。せまい道から出てくる敵を、2部隊でかこめば、少ない傷でたおせる。3ターン目に、うしろから味方が来る。',isibasi:'頼朝は、戦わずに毎ターン左上へ進もう。佐奈田義忠と加藤景廉でふもとの敵を止め、土肥実平と郎党で、先回りした伊東の兵をかこむとよい。',uji:'橋の出口に2部隊を置いて、わたってくる敵を1部隊ずつ止めよう。3ターン目からは左、5ターン目からは右の岸に騎馬が来る。門の所に、2部隊のこしておくとよい。',roku:'門の前へ行く前に、川岸の敵をへらしておこう。義朝は、体力をのこして門の前へ。義平と鎌田で追っ手を止めると、にげやすい。',sanjo:'門の楯の兵は、2部隊でかこんでくずそう。牛車があらわれたら、前後を味方ではさんで進もう。右の大路からの敵は、騎馬で先に止めるとよい。',hogen:'為朝の矢は3マス先までとどく。門の正面に長くとどまらず、楯の兵を2部隊でかこんでくずそう。3ターン目に火のゆるしが出たら、左の屋敷に1部隊を向かわせるのも手だ。'};
+const LOSETIP={ujigawa:'川の中では、横にならんで進もう。岸の弓の兵は、となりに近づけば射られない。強い重忠や弁慶を先に上がらせ、義経はそのあとからわたるとよい。',mizusima:'1〜2ターン目は、船を横にならべたまま、敵を待とう。はなれた船は、守りが弱い。3ターン目の日食で敵が弱ったら、教経を先頭に、いっきに攻めるとよい。',kurikara:'1〜2ターン目は、まん中の道をあけて、左右で待とう。牛がかけぬけたあと、きずついた敵を2部隊以上でたおす。義仲は体力をのこし、維盛たちには兼光とはさんで近づくとよい。',hatida:'信義は前に出すぎず、道の出口で待とう。せまい道から出てくる敵を、2部隊でかこめば、少ない傷でたおせる。3ターン目に、うしろから味方が来る。',isibasi:'頼朝は、戦わずに毎ターン左上へ進もう。佐奈田義忠と加藤景廉でふもとの敵を止め、土肥実平と郎党で、先回りした伊東の兵をかこむとよい。',uji:'橋の出口に2部隊を置いて、わたってくる敵を1部隊ずつ止めよう。3ターン目からは左、5ターン目からは右の岸に騎馬が来る。門の所に、2部隊のこしておくとよい。',roku:'門の前へ行く前に、川岸の敵をへらしておこう。義朝は、体力をのこして門の前へ。義平と鎌田で追っ手を止めると、にげやすい。',sanjo:'門の楯の兵は、2部隊でかこんでくずそう。牛車があらわれたら、前後を味方ではさんで進もう。右の大路からの敵は、騎馬で先に止めるとよい。',hogen:'為朝の矢は3マス先までとどく。門の正面に長くとどまらず、楯の兵を2部隊でかこんでくずそう。3ターン目に火のゆるしが出たら、左の屋敷に1部隊を向かわせるのも手だ。'};
 function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">${BD.winH?'目標':'勝利'}</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、負けになる。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・待機</span></div>`,[[bt,'ok']]);}
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('genpei_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});

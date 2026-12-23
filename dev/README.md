@@ -78,6 +78,10 @@ python3 -m http.server 8765     # このフォルダで起動
 - 海の戦い（第11章）：部隊に `ship:1` をつけると船に乗る。海のマスは `O`、島は `K`。`link:true` で、となりに味方の船があると「つないだ船」（守+2）。水面は `water` を y=-.09 に置く（0だとマスがかくれる）。船のゆれは `sceneMZ`。
 - 日食（第11章）：`eclipseFx()` と `turnMZ`。敵の `mode`・`atk` を2ターンだけ変えて、元にもどす。`cur.dark(0〜1)` で戦場を暗くする。
 - 第11章の新しい場面：`miyako`（hi/wakare/mon/uta）、`yasima`（第15章でも使える）、`mizusima`（oki/nis/kati）、`machi:hei2`＝義仲の軍。部品：`funeNi([[人,z,向き,大きさ]],{hat,yak})` 人の乗った船。
+- 川の流れ（第12章 `flowU2`）：川のマス `r` にいて、左どなりに味方がいない部隊は、ターンの変わり目に右へ1マス流され、体力が2へる。
+- `captN:2`・`captPop`：`capt` のマスに2部隊が着くと勝ち（1部隊めが着くと `captPop` の文が出る）。
+- 作業の中で場面を変えるときは `show('場面','変化')`（第12章 `senjin`）。
+- 第12章の新しい場面：`uji2`（base/uma/wataru）、`awazu`（gosyo＝御所の門の義経/wakare/kori/kara）。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
