@@ -49,3 +49,7 @@ python3 -m http.server 8765     # このフォルダで起動
 - `burn`：`F.perm` になると、`Y`（屋敷）のとなりから「火をつける」。`onBurn` のあと `burnT` ターンで `F.fall`＝勝ち。
 - `duel:[[id,id,会話]]`：その2人がはじめて戦うときの会話。
 - `capt`・`stakes`・`night`・`holdT`・`lurk` など、東征記のしくみもそのまま使える（brief2 の `dev/README.md`）。
+- **守って進む戦い**（第2章「三条殿の夜討ち」）：`vipAt` 出口のマス文字、`onVip` 味方が `z` に入ったときに1回よばれる（牛車などを `spawnU` で出す）、`vipLose` 守る相手がやられたときの文、`vipHist` そのときの「この時代」、`fallT` 着いたときの会話。守る部隊は `vip:1, noatk:1, cart:1`。`needCapt:true` にして、敵の全滅だけでは勝たないようにする。
+- `fail:{unrest:{hist},senate:{msg,hist}}`：評価が低いときの文を章ごとに変える（書かなければ第1章の文）。
+- `CHART[章].as`：その章だけ、人物のよび名・よみ・立ち絵を変える（後白河天皇→後白河上皇）。`CHART` は章番号の順にならべる。
+- 牛車は `gissha()`。`userData.wh` の車輪を回す。

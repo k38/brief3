@@ -3,14 +3,16 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
 CI=sys.argv[1] if len(sys.argv)>1 else '1';MODE=sys.argv[2] if len(sys.argv)>2 else 'attack';T=f'/tmp/b{CI}{MODE[0]}'
-PICK="()=>{const {U}=window.__gal();const r=U.filter(u=>u.side==='r'&&!u.gone&&!u.done).sort((a,b)=>(a.ld?1:0)-(b.ld?1:0)||a.y-b.y)[0];return r?[r.x,r.y]:null}"
+PICK="()=>{const {U}=window.__gal();const r=U.filter(u=>u.side==='r'&&!u.gone&&!u.done).sort((a,b)=>(a.vip?1:0)-(b.vip?1:0)||(a.ld?1:0)-(b.ld?1:0)||a.y-b.y)[0];return r?[r.x,r.y]:null}"
 DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.sel;const es=U.filter(e=>!e.gone&&e.side==='e');let best=null;
  const rd=es.filter(e=>e.ridge);const weak=u.hp<=u.mhp*(u.ld?.5:.35);let hs=null;MAP.forEach((r,y)=>{const x=r.indexOf('Y');if(x>=0)hs=[x,y];});
+ const BF=(ok)=>{const d={},q=[];MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(ok(c)){d[x+','+y]=0;q.push([x,y]);}}));while(q.length){const [x,y]=q.shift();for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!MAP[Y]||!MAP[Y][X]||MAP[Y][X]==='Q'||k in d)continue;d[k]=d[x+','+y]+1;q.push([X,Y]);}}return d;};
+ const V=MAP.some(r=>r.includes('u')),vip=U.find(o=>o.vip&&!o.gone);if(V&&(!F.cart||u.vip)){const d=BF(c=>c===(F.cart?'u':'z'));const pick=u.vip?1:.45;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=Math.min(9,...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));const s=(d[k]??50)*pick+(u.vip?0:D*.8);if(!best||s<best.s)best={s,x,y};}return [best.x,best.y];}
  const near=U.filter(o=>o.side==='r'&&!o.gone&&!o.ld).sort((a,b)=>hs?Math.abs(a.x-hs[0])+Math.abs(a.y-hs[1])-Math.abs(b.x-hs[0])-Math.abs(b.y-hs[1]):0).slice(0,2);
  for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=l=>l.length?Math.min(...l.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y))):9;let s=D(es)*1.0+(u.ld?.0:.3)*D(rd);if(u.pila>0&&u.hp<u.mhp*.8)s=Math.abs(D(es)-2)*2;
   if(D(es)===1)s-=es.filter(e=>Math.abs(e.x-x)+Math.abs(e.y-y)===1).some(e=>e.ridge||U.some(o=>o.side==='r'&&!o.gone&&o!==u&&Math.abs(o.x-e.x)+Math.abs(o.y-e.y)===1))?1.5:.4;
   if(fire&&hs&&F.turn>=2&&!F.burn&&near.includes(u))s=Math.abs(x-hs[0])+Math.abs(y-hs[1]);
-  if(weak)s=-D(es);if(MAP[y][x]==='r')s+=.4;if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
+  if(vip)s+=.35*(Math.abs(vip.x-x)+Math.abs(vip.y-y));if(F.cart&&F.fr!==undefined&&y<=F.fr+1&&V)s+=6;if(weak)s=-D(es);if(MAP[y][x]==='r')s+=.4;if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':390,'height':760},reduced_motion='reduce')
