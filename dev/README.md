@@ -66,6 +66,8 @@ python3 -m http.server 8765     # このフォルダで起動
 - 守りぬく戦い（第7章）：`holdT:7`＋`holdTalk`（7ターン守ると終わり）。`bLose`・`bHist` は `B` のマスに敵が入ったときの文。`onTurn` で援軍を出す（`F.turn` はもう進んでいる）。まっすぐ進む敵は `mode:'goal', goal:[x,y]`。橋げたのマス `k` は、騎馬は通れず、`mon:1` の部隊はふつうに進める。
 - 守る戦いは、何もせずターン終了だけでも負けるかを確かめる（ターン終了だけを押す bot で試す）。
 - 第7章の新しい場面：`uji`（base/hasi）、`byodo`（base/kara）、`izu:fumi`、`kurama:mii`、`shinden:moti`。
+- はじめから大将をにがす戦い（第8章）：大将に `vip:1`、`vipAt:'u'`、`onVip:async()=>{}`。`thinF:true` で林のマスの木を小さくする（部隊がかくれない）。
+- 第8章の新しい場面：`izu:hojo`・`izu:yoru`、`isibasi`（jin/hora）、`bousou`（fune/gun/kama＝白い旗の大軍。源氏の行軍に使える）。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
