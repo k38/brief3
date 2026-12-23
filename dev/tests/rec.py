@@ -7,7 +7,7 @@ async def main():
     pg=await b.new_page(viewport={'width':390,'height':760})
     pg.on('pageerror',lambda e:print('ERR',e,flush=True))
     await pg.goto('http://localhost:8765/test.html');await pg.wait_for_timeout(800)
-    await pg.evaluate("()=>localStorage.setItem('genpei_v1',JSON.stringify({clear:{hogen:true,sanjo:true,roku:true},best:{},seen:{ev:{},pp:{},intro:1}}))")
+    await pg.evaluate("()=>localStorage.setItem('genpei_v1',JSON.stringify({clear:{hogen:true,sanjo:true,roku:true},best:{},seen:{ev:{},pp:{},intro:1,story4:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500)
     S=lambda f:pg.screenshot(path=f'/tmp/r_{f}.png');J=lambda q:pg.evaluate("q=>document.querySelector(q).dispatchEvent(new MouseEvent('click',{bubbles:true}))",q)
     await pg.click('#bR');await pg.wait_for_timeout(800);await S('rel1')
