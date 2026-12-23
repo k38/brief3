@@ -167,17 +167,19 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 .rcount,.rempty{margin:4px 0 6px;font-size:12px;opacity:.7;text-align:center}.rempty{margin-top:16px}
 .chart{width:100%;height:auto;display:block}.chart .nd,.chart .lb{cursor:pointer}
 .chart .nn{font:700 12px 'Zen Maru Gothic',sans-serif;fill:#f6eedd;paint-order:stroke;stroke:#14100c;stroke-width:3px}
+.chart .ny{font:700 9.6px 'Zen Maru Gothic',sans-serif;fill:#ffe7a0;paint-order:stroke;stroke:#14100c;stroke-width:3px}
+.rsc rt{font-size:10px;font-weight:700;color:#ffe7a0;letter-spacing:0}.rsc .yo{display:block;font:700 13px 'Zen Maru Gothic',sans-serif;color:#ffe7a0}
 .chart .lb rect{fill:#2a2018;stroke:#d9a441;stroke-width:1.2}.chart .lb text{font:700 11px 'Zen Maru Gothic',sans-serif;fill:#ffe7a0}
 .rbody h3{margin:14px 0 6px;font:800 16px 'Shippori Mincho B1',serif;color:#d9a441}
 .evr{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:6px;min-height:58px;text-align:left;background:#ffffff0a;border:1px solid #d9a44144;color:var(--ink);font-weight:500}
 .evr img{width:76px;height:48px;flex:none;object-fit:cover;border-radius:6px;background:#2a3020}.evr span{flex:1}.evr small{display:block;font-size:12px;opacity:.7}.evr b{font-size:15px}.evr i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:8px;background:#7a1d18;color:#ffd0c6}
 .rsh{position:absolute;inset:0;display:none;align-items:flex-end;background:#0009;z-index:2}.rsh.on{display:flex}
 .rsc{width:100%;max-height:80%;overflow:auto;padding:16px 16px 14px;background:#1f1812;border-top:2px solid var(--gold);border-radius:14px 14px 0 0;animation:rin .25s ease}
-.rsc p{margin:8px 0 4px;font-size:15px;line-height:1.7}.rsc small{display:block;font-size:12px;color:#d9a441}.rsc b{font:800 20px 'Shippori Mincho B1',serif}
+.rsc p{margin:8px 0 4px;font-size:15px;line-height:2.05}.rsc small{display:block;font-size:12px;color:#d9a441}.rsc b{font:800 20px 'Shippori Mincho B1',serif}
 .rsx{width:100%;margin-top:12px;min-height:40px;background:#2a231c}
 .rper{display:flex;gap:12px;align-items:flex-start}.rpimg{width:96px;height:116px;flex:none;border-radius:10px;overflow:hidden;background:#3a3028}.rpimg svg{width:100%;height:100%}
-.rpair{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}.rpair>div{width:84px}.rpi{width:72px;height:72px;margin:0 auto;border-radius:50%;overflow:hidden;background:#3a3028}.rpi svg{width:100%;height:120%;margin-top:-6%}
-.rpair span{padding:3px 10px;border-radius:12px;border:1px solid var(--gold);background:#2a2018;color:#ffe7a0;font-weight:700;font-size:14px}
+.rpair{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center}.rpair>div{width:124px;flex:none}.rpair small{white-space:nowrap;font-size:11.5px;line-height:1.45}.rpi{width:72px;height:72px;margin:0 auto;border-radius:50%;overflow:hidden;background:#3a3028}.rpi svg{width:100%;height:120%;margin-top:-6%}
+.rpair span{padding:3px 8px;border-radius:12px;border:1px solid var(--gold);background:#2a2018;color:#ffe7a0;font-weight:700;font-size:14px}
 .rimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}.chips button{min-height:34px;padding:0 12px;font-size:13px;background:#0006;color:#e8dcc0;border-color:#d9a44155}.chips button.on{background:#3a2a1a;color:#ffe7a0;border-color:var(--gold)}
 .evnav{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}.evnav span{font-size:13px;opacity:.8}.evnav button{min-height:40px;width:52px;padding:0;font-size:24px;line-height:1;background:#2a231c}
@@ -909,23 +911,28 @@ const POST1=[
  {bg:'kyo:yuki',t:'その年の冬、都はふたたび、戦場になる。'}
 ];
 /* ================= 記録（人物・出来事） ================= */
+/* ふりがな：記録の人物・関係・出来事の説明で、はじめて出た所だけにふる。むずかしい言葉や新しい人物は、ここに足す（漢字:よみ） */
+const YOMI=Object.fromEntries('貴族:きぞく 上皇:じょうこう 法皇:ほうおう 天皇:てんのう 院政:いんせい 院:いん 僧兵:そうへい 僧:そう 源氏:げんじ 平氏:へいし 武士:ぶし 武将:ぶしょう 義朝:よしとも 義経:よしつね 為義:ためよし 為朝:ためとも 清盛:きよもり 忠正:ただまさ 忠通:ただみち 頼長:よりなが 信西:しんぜい 藤原通憲:ふじわらのみちのり 源義朝:みなもとのよしとも 源義経:みなもとのよしつね 源義康:みなもとのよしやす 牛若:うしわか 後白河天皇:ごしらかわてんのう 後白河:ごしらかわ 崇徳上皇:すとくじょうこう 鳥羽法皇:とばほうおう 白河上皇:しらかわじょうこう 白河北殿:しらかわきたどの 慈円:じえん 愚管抄:ぐかんしょう 武者:むしゃ 藤原氏:ふじわらし 天皇方:てんのうがた 上皇方:じょうこうがた 保元の乱:ほうげんのらん 平安京:へいあんきょう 平安:へいあん 鎮西八郎:ちんぜいはちろう 延暦寺:えんりゃくじ 興福寺:こうふくじ 神輿:みこし 神木:しんぼく 朝廷:ちょうてい 武装:ぶそう 要求:ようきゅう 屋敷:やしき 祖父:そふ 子孫:しそん 名字:みょうじ 東国:とうごく 西国:さいごく 伊勢:いせ 三重県:みえけん 根拠地:こんきょち 関東:かんとう 関白:かんぱく 左大臣:さだいじん 出家:しゅっけ 処刑:しょけい 死刑:しけい 讃岐:さぬき 香川県:かがわけん 伊豆大島:いずおおしま 百人一首:ひゃくにんいっしゅ 和歌:わか 夜討ち:ようち 都:みやこ 戦:いくさ 館:やかた 堀:ほり 塀:へい 碁盤:ごばん 田畑:たはた 役所:やくしょ 鴨川:かもがわ 大路:おおじ 騎:き 対立:たいりつ 年号:ねんごう 長男:ちょうなん 一族:いちぞく'.split(' ').map(a=>a.split(':')));
+const YRE=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).map(k=>k==='戦'?'戦(?=を|が|は)':k==='院'||k==='僧'||k==='都'||k==='館'||k==='堀'||k==='塀'?k+'(?![一-龠])':k).join('|'),'g');
+/* 1枚のシートの中で、同じ言葉は1回だけ */
+const furi=(t,seen={})=>t.replace(YRE,w=>{if(seen[w])return w;seen[w]=1;return `<ruby>${w}<rt>${YOMI[w]}</rt></ruby>`;});
 const PEOPLE={
- kizoku:{n:'貴族',k:'都で政治をおこなう人びと',t:'池のある大きな屋敷でくらし、和歌や音楽を楽しんだ。長いあいだ、国の政治を動かしてきた。',ch:0,col:'#9a7ad0'},
- jokou:{n:'上皇',k:'位をゆずった天皇',t:'天皇の位をゆずったあとも、天皇の父や祖父として政治を動かした。上皇の住まいを「院」とよんだので、この政治を「院政」という。出家した上皇は「法皇」とよばれる。',ch:0,col:'#f2c94c'},
- sohei:{n:'僧兵',k:'寺につかえる武装した僧',t:'延暦寺や興福寺などの大きな寺がかかえていた。神輿や神木をかついで朝廷におしかけ、要求を通そうとした。',ch:0,col:'#c8c2b4'},
- genji:{n:'源氏',k:'武士の一族',t:'天皇の子孫が「源」という名字をもらったのが始まり。東国（いまの関東など）の武士と、つながりを強めていった。旗の色は白。',ch:0,grp:1},
- heisi:{n:'平氏',k:'武士の一族',t:'天皇の子孫が「平」という名字をもらったのが始まり。伊勢（いまの三重県）を根拠地にし、西国の武士とつながりを強めていった。旗の色は赤。',ch:0,grp:1},
- yositomo:{n:'源義朝',k:'源氏の武将・義経の父',t:'若いころを関東ですごし、東国の武士をしたがえた。保元の乱では、父や弟と分かれて天皇方につき、夜討ちをとなえた。',ch:0,col:'#3b8cff'},
- gosira:{n:'後白河天皇',k:'天皇・崇徳上皇の弟',t:'鳥羽法皇の息子。保元の乱で兄の崇徳上皇をやぶった。このあと長いあいだ、武士たちの争いの中心にいつづける。',ch:1,col:'#f2c94c'},
- sutoku:{n:'崇徳上皇',k:'位をおりた天皇・後白河天皇の兄',t:'父の鳥羽法皇にうとまれ、若くして位をゆずらされた。保元の乱にやぶれ、讃岐（香川県）へ流された。和歌の名人でもあり、百人一首にも歌がのこる。',ch:1,col:'#ff7a3c'},
- tadamiti:{n:'藤原忠通',k:'関白・頼長の兄',t:'関白をつとめた藤原氏の兄。父や弟の頼長と対立し、天皇方についた。',ch:1,col:'#9a7ad0'},
- yorinaga:{n:'藤原頼長',k:'左大臣・忠通の弟',t:'学問にすぐれ、きびしい性格で知られた。上皇方の中心になったが、夜討ちの案をしりぞけ、戦いにやぶれて命を落とした。',ch:1,col:'#ff7a3c'},
- sinzei:{n:'信西',k:'学者・後白河天皇を助けた僧',t:'もとの名は藤原通憲。学問にすぐれ、後白河天皇のもとで政治を動かした。',ch:1,col:'#9a7ad0'},
- tameyosi:{n:'源為義',k:'義朝の父',t:'源氏のかしら。為朝たち息子をつれて上皇方についた。やぶれたあと出家して義朝をたよったが、処刑された。',ch:1,col:'#ff7a3c'},
- tametomo:{n:'源為朝',k:'義朝の弟',t:'九州であばれたことから「鎮西八郎」とよばれた。たいへんな大男で、強い弓の使い手だったと伝えられる。伊豆大島へ流された。',ch:1,col:'#ff7a3c'},
- kiyomori:{n:'平清盛',k:'平氏のかしら',t:'保元の乱では、もっとも多い300騎をひきいて天皇方で戦った。このあと、武士としてだれもとどかなかった高い位へのぼっていく。',ch:1,col:'#ff5a4a'},
- tadamasa:{n:'平忠正',k:'清盛のおじ',t:'清盛と分かれて上皇方についた。やぶれたあと、おいの清盛の手で処刑された。',ch:1,col:'#ff7a3c'},
- usiwaka:{n:'牛若',k:'義朝の九番めの男の子',t:'1159年生まれ。のちの源義経。',ch:1,col:'#3b8cff'}
+ kizoku:{n:'貴族',y:'きぞく',k:'都で政治をおこなう人びと',t:'池のある大きな屋敷でくらし、和歌や音楽を楽しんだ。長いあいだ、国の政治を動かしてきた。',ch:0,col:'#9a7ad0'},
+ jokou:{n:'上皇',y:'じょうこう',k:'位をゆずった天皇',t:'天皇の位をゆずったあとも、天皇の父や祖父として政治を動かした。上皇の住まいを「院」とよんだので、この政治を「院政」という。出家した上皇は「法皇」とよばれる。',ch:0,col:'#f2c94c'},
+ sohei:{n:'僧兵',y:'そうへい',k:'寺につかえる武装した僧',t:'延暦寺や興福寺などの大きな寺がかかえていた。神輿や神木をかついで朝廷におしかけ、要求を通そうとした。',ch:0,col:'#c8c2b4'},
+ genji:{n:'源氏',y:'げんじ',k:'武士の一族',t:'天皇の子孫が「源（みなもと）」という名字をもらったのが始まり。東国（いまの関東など）の武士と、つながりを強めていった。旗の色は白。',ch:0,grp:1},
+ heisi:{n:'平氏',y:'へいし',k:'武士の一族',t:'天皇の子孫が「平（たいら）」という名字をもらったのが始まり。伊勢（いまの三重県）を根拠地にし、西国の武士とつながりを強めていった。旗の色は赤。',ch:0,grp:1},
+ yositomo:{n:'源義朝',y:'みなもとの よしとも',k:'源氏の武将・義経の父',t:'若いころを関東ですごし、東国の武士をしたがえた。保元の乱では、父や弟と分かれて天皇方につき、夜討ちをとなえた。',ch:0,col:'#3b8cff'},
+ gosira:{n:'後白河天皇',y:'ごしらかわ てんのう',k:'天皇・崇徳上皇の弟',t:'鳥羽法皇の息子。保元の乱で兄の崇徳上皇をやぶった。このあと長いあいだ、武士たちの争いの中心にいつづける。',ch:1,col:'#f2c94c'},
+ sutoku:{n:'崇徳上皇',y:'すとく じょうこう',k:'位をおりた天皇・後白河天皇の兄',t:'父の鳥羽法皇にうとまれ、若くして位をゆずらされた。保元の乱にやぶれ、讃岐（香川県）へ流された。和歌の名人でもあり、百人一首にも歌がのこる。',ch:1,col:'#ff7a3c'},
+ tadamiti:{n:'藤原忠通',y:'ふじわらの ただみち',k:'関白・頼長の兄',t:'関白をつとめた藤原氏の兄。父や弟の頼長と対立し、天皇方についた。',ch:1,col:'#9a7ad0'},
+ yorinaga:{n:'藤原頼長',y:'ふじわらの よりなが',k:'左大臣・忠通の弟',t:'学問にすぐれ、きびしい性格で知られた。上皇方の中心になったが、夜討ちの案をしりぞけ、戦いにやぶれて命を落とした。',ch:1,col:'#ff7a3c'},
+ sinzei:{n:'信西',y:'しんぜい',k:'学者・後白河天皇を助けた僧',t:'もとの名は藤原通憲。学問にすぐれ、後白河天皇のもとで政治を動かした。',ch:1,col:'#9a7ad0'},
+ tameyosi:{n:'源為義',y:'みなもとの ためよし',k:'義朝の父',t:'源氏のかしら。為朝たち息子をつれて上皇方についた。やぶれたあと出家して義朝をたよったが、処刑された。',ch:1,col:'#ff7a3c'},
+ tametomo:{n:'源為朝',y:'みなもとの ためとも',k:'義朝の弟',t:'九州であばれたことから「鎮西八郎」とよばれた。たいへんな大男で、強い弓の使い手だったと伝えられる。伊豆大島へ流された。',ch:1,col:'#ff7a3c'},
+ kiyomori:{n:'平清盛',y:'たいらの きよもり',k:'平氏のかしら',t:'保元の乱では、もっとも多い300騎をひきいて天皇方で戦った。このあと、武士としてだれもとどかなかった高い位へのぼっていく。',ch:1,col:'#ff5a4a'},
+ tadamasa:{n:'平忠正',y:'たいらの ただまさ',k:'清盛のおじ',t:'清盛と分かれて上皇方についた。やぶれたあと、おいの清盛の手で処刑された。',ch:1,col:'#ff7a3c'},
+ usiwaka:{n:'牛若',y:'うしわか',k:'義朝の九番めの男の子',t:'1159年生まれ。のちの源義経。',ch:1,col:'#3b8cff'}
 };
 const CHART=[
  {h:620,nodes:{jokou:[70,70],kizoku:[290,70],sohei:[300,250],genji:[80,300],heisi:[250,410],yositomo:[90,520]},rels:[
@@ -940,7 +947,7 @@ const CHART=[
   {a:'tadamiti',b:'yorinaga',l:'兄と弟',ev:'toba',t:'藤原氏のかしらの座をめぐって争い、兄は天皇方、弟は上皇方についた。'},
   {a:'tadamiti',b:'gosira',l:'味方する',ev:'toba',t:'関白の忠通は、後白河天皇の側についた。'},
   {a:'yorinaga',b:'sutoku',l:'味方する',ev:'toba',t:'左大臣の頼長は、崇徳上皇と手を結んだ。'},
-  {a:'sinzei',b:'yositomo',l:'戦をまかせる',ev:'gunngi',t:'信西は、義朝の夜討ちの案をすぐに取り入れた。',ev2:'shokei',t2:'信西は義朝の夜討ちの案を取り入れた。けれども、父を助けてほしいという義朝の願いは、みとめなかった。'},
+  {a:'sinzei',b:'yositomo',l:'戦いをまかせる',ev:'gunngi',t:'信西は、義朝の夜討ちの案をすぐに取り入れた。',ev2:'shokei',t2:'信西は義朝の夜討ちの案を取り入れた。けれども、父を助けてほしいという義朝の願いは、みとめなかった。'},
   {a:'yorinaga',b:'tametomo',l:'案をしりぞける',m:.36,ev:'gunngi',t:'為朝も夜討ちをうったえたが、頼長は「いなかの小さなけんかですることだ」としりぞけた。'},
   {a:'tameyosi',b:'yositomo',l:'父と子',ev:'wakare',t:'父の為義は上皇方へ、長男の義朝は天皇方へ分かれた。',ev2:'shokei',t2:'義朝は父の命を助けようとしたが、みとめられず、自分の手で処刑しなければならなかった。'},
   {a:'tametomo',b:'yositomo',l:'弟と兄',ev:'wakare',t:'兄は天皇方、弟は上皇方。白河北殿の門の前で向かい合った。'},
@@ -987,7 +994,7 @@ function renderRec(){
    s+=`<g class="nd" data-p="${k}"><defs><clipPath id="cp-${k}">${p.grp?`<rect x="${x-27}" y="${y-27}" width="54" height="54" rx="10"/>`:`<circle cx="${x}" cy="${y}" r="27"/>`}</clipPath></defs>`+
     (p.grp?`<rect x="${x-30}" y="${y-30}" width="60" height="60" rx="12" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="30" fill="${c}"/>`)+
     `<g clip-path="url(#cp-${k})"><rect x="${x-30}" y="${y-30}" width="60" height="60" fill="#3a3028"/><svg x="${x-30}" y="${y-30}" width="60" height="60" viewBox="${p.grp?'10 18 120 120':'24 26 92 92'}" preserveAspectRatio="xMidYMid slice">${inner(k)}</svg></g>`+
-    `<text x="${x}" y="${y+45}" text-anchor="middle" class="nn">${p.n}</text></g>`;}
+    `<text x="${x}" y="${y+42}" text-anchor="middle" class="ny">${p.y||''}</text><text x="${x}" y="${y+56}" text-anchor="middle" class="nn">${p.n}</text></g>`;}
   const pk=r=>[r.a,r.b].sort().join('|'),pc={},pi={};recRels.forEach(r=>{pc[pk(r)]=(pc[pk(r)]||0)+1;});
   recRels.forEach((r,i)=>{const k2=pk(r),j=pi[k2]=(pi[k2]||0)+1,[ax,ay]=pos(r.a),[bx,by]=pos(r.b),m=r.m||(pc[k2]>1?(([r.a,r.b].sort()[0]===r.a)===(j===1)?.3:.7):.5),mx=ax+(bx-ax)*m,my=ay+(by-ay)*m,w=r.l.length*11+16;
    s+=`<g class="lb" data-r="${i}"><rect x="${mx-w/2}" y="${my-11}" width="${w}" height="22" rx="11"/><text x="${mx}" y="${my+4}" text-anchor="middle">${r.l}</text></g>`;});
@@ -1002,8 +1009,9 @@ function renderRec(){
   const next=()=>{const im=imgs.shift();if(!im||!$('#rec').classList.contains('on'))return;im.src=snap(im.dataset.snap);setTimeout(next,40);};setTimeout(next,60);
  }
 }
+let FS={};
 function recSheet(h,kind){const sh=$('#rsh');sh.dataset.kind=kind||'';sh.innerHTML=`<div class="rsc">${h}<button class="rsx">とじる</button></div>`;sh.classList.add('on');}
-function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${E.n}</b><p>${E.t}</p></div>`;}
+function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${furi(E.n,FS={})}</b><p>${furi(E.t,FS)}</p></div>`;}
 function evNav(pos){return `<button class="evp" aria-label="前の出来事"${pos?'':' disabled'}>‹</button><span>${pos+1} / ${evList.length}</span><button class="evn" aria-label="つぎの出来事"${pos<evList.length-1?'':' disabled'}>›</button>`;}
 function showEv(pos,dir){
  if(pos<0||pos>=evList.length)return;evPos=pos;const sh=$('#rsh');
@@ -1019,8 +1027,8 @@ $('#rbody').addEventListener('click',e=>{
  const p=e.target.closest('[data-p]'),r=e.target.closest('[data-r]'),ev=e.target.closest('[data-e]'),cc=e.target.closest('[data-c]');
  if(cc){recCh=+cc.dataset.c;renderRec();return;}
  if(r){const R2=recRels[+r.dataset.r],a=PEOPLE[R2.a],b=PEOPLE[R2.b];const t=R2.ev2&&evOk(R2.ev2)?R2.t2:R2.t;
-  recSheet(`<div class="rpair"><div><div class="rpi">${POR[R2.a]}</div><small>${a.n}</small></div><span>${R2.l}</span><div><div class="rpi">${POR[R2.b]}</div><small>${b.n}</small></div></div><p>${t}</p>`);}
- else if(p){const k=p.dataset.p,q=PEOPLE[k];recSheet(`<div class="rper"><div class="rpimg">${POR[k]}</div><div><small>${q.k}</small><b>${q.n}</b><p>${q.t}</p></div></div>`);}
+  recSheet(`<div class="rpair"><div><div class="rpi">${POR[R2.a]}</div><small>${a.y||''}<br>${a.n}</small></div><span>${R2.l}</span><div><div class="rpi">${POR[R2.b]}</div><small>${b.y||''}<br>${b.n}</small></div></div><p>${furi(t)}</p>`);}
+ else if(p){const k=p.dataset.p,q=PEOPLE[k];recSheet(`<div class="rper"><div class="rpimg">${POR[k]}</div><div><span class="yo">${q.y||''}</span><b>${q.n}</b><small>${furi(q.k,FS={})}</small><p>${furi(q.t,FS)}</p></div></div>`);}
  else if(ev){evList=EVENTS.map((x,i)=>i).filter(i=>evOk(EVENTS[i].id));showEv(evList.indexOf(+ev.dataset.e));}
 });
 document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();});
