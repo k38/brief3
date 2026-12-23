@@ -61,6 +61,8 @@ python3 -m http.server 8765     # このフォルダで起動
 - 新しい場面：`yukimura`（aoh/mura/toku）、`noma`（base/kara）、`izu`、`yukimiti:hagure`・`yukimiti:tokiwa`、`shinden:yor`・`shinden:tki`。
 - 第5章の新しい場面：`itsuku`（厳島）、`owada`（umi/base）、`machi`（base/kaburo/hei＝平氏の軍。都の昼の大路として使える）、`shinden:daj/nyu/kis/sis`。部品：`soubune()` 宋の船、`toriiB()` 海の鳥居。
 - `CHART[章].as` には、よび名のほか `por`・`k`・`t` も書ける（清盛が僧のすがたになるなど）。
+- 一騎打ち（第6章）：作業 `benkei` が場面 `gojo` の `api`（reset/pose/hit/fin）を動かす。「構えを見てえらぶ → `wkGauge` で間合い」。ほかの一騎打ちにも同じ形が使える。`api` の動きだけ見るときは `test.html` で `window.__scenes.gojo.api.fin()`。
+- 第6章の新しい場面：`kurama`（yama/yoru）、`gojo`（base/fue/tatakai/kou）、`hiraizumi`（base/uma。第19章でも使える）、`shinden:hide`、`kumano:tabi`、`machi:syonin`。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
