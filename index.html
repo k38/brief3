@@ -359,10 +359,12 @@ const YK={
  et:{od:'#8a7a3a',dk:'#5f5426',hk:'#5a4a5a'},                                             /* 上皇方の騎馬 */
  yh:{od:'#4a8a4a',dk:'#2f5f33',hk:'#c87a3a',kw:1,hc:'#2c2724'},                         /* 源義平：もえぎの縅 */
  yr:{od:'#8a5ab0',dk:'#5f3a80',hk:'#e8dcc0',hc:'#2c2724'},                               /* 源頼朝（13歳）：紫の縅 */
+ sg:{od:'#d8783a',dk:'#a04c1e',tp:'#f6eedd',hk:'#3a4a7a',kw:1,hc:'#2c2724'},                 /* 平重盛：はじの縅 */
+ ym:{od:'#4a6a6a',dk:'#2f4848',hk:'#d8c8a0',hc:'#2c2724',hr:'#6a645c'},                  /* 源頼政 */
  sm:{od:'#6a7a8a',dk:'#465462',hk:'#8a7a5a'},                                             /* 上皇を守る武士 */
  wk:{od:'#3a5fa8',dk:'#27437c',hk:'#a8362a',ebo:1}                                        /* けいこの若武者 */
 };
-const RT={sr:{od:'#6a7a8a',dk:'#465462',hk:'#9a8a6a',hm:'#c8d0d8'},sb:{od:'#6a7a8a',dk:'#465462',hk:'#9a8a6a',hm:'#c8d0d8',w:'bow'},gr:{od:'#3a5fa8',dk:'#27437c',hk:'#8a9ab0'},hr:{od:'#c04a3a',dk:'#8a2c24',hk:'#b0a08a'},er:{od:'#8a7a3a',dk:'#5f5426',hk:'#6a5a6a',hm:'#d8c070'},eb:{od:'#8a7a3a',dk:'#5f5426',hk:'#6a5a6a',hm:'#d8c070',w:'bow'},gb:{od:'#3a5fa8',dk:'#27437c',hk:'#8a9ab0',w:'bow'}};
+const RT={sr:{od:'#6a7a8a',dk:'#465462',hk:'#9a8a6a',hm:'#c8d0d8'},sb:{od:'#6a7a8a',dk:'#465462',hk:'#9a8a6a',hm:'#c8d0d8',w:'bow'},gr:{od:'#3a5fa8',dk:'#27437c',hk:'#8a9ab0'},hr:{od:'#c04a3a',dk:'#8a2c24',hk:'#b0a08a'},er:{od:'#8a7a3a',dk:'#5f5426',hk:'#6a5a6a',hm:'#d8c070'},eb:{od:'#8a7a3a',dk:'#5f5426',hk:'#6a5a6a',hm:'#d8c070',w:'bow'},ym2:{od:'#4a6a6a',dk:'#2f4848',hk:'#a89a78'},hb:{od:'#c04a3a',dk:'#8a2c24',hk:'#b0a08a',w:'bow'},gb:{od:'#3a5fa8',dk:'#27437c',hk:'#8a9ab0',w:'bow'}};
 const HT_={h1:{c:'#7a8a6a',h:'#4a5a4a'},h2:{c:'#a8845a',h:'#6a5038'},h3:{c:'#6a7a9a',h:'#48566e'},h4:{c:'#b87a6a',h:'#c8a898',wo:1},h5:{c:'#8a6a8a',h:'#a89ab0',wo:1},roto:{c:'#8a7a5a',h:'#5a4a38',hr:'#a8a49c'},yt:{c:'#a8362a',h:'#7e2820',hr:'#1c1410'},ko1:{c:'#4a7ab0',h:'#e8e0cc',wo:1},ko2:{c:'#5a9a5a',h:'#e8e0cc',wo:1},ks:{c:'#f2eee4',h:'#e0dac8',hr:'#1c1410'},ks2:{c:'#ece6d8',h:'#d8d0bc'},ie:{c:'#ece6d8',h:'#d8d0bc',hr:'#c8c4bc'}};
 const KG={k1:{c:'#241f2a'},k2:{c:'#8a2a2a'},k3:{c:'#2a5a4a'},k4:{c:'#4a3a7a'},in:{c:'#e8e2d2',c2:'#c8b8d8',li:'#8a4a9a',ebo:1,nosh:1},tenno:{c:'#c8883a',c2:'#f0eadc',nosh:0},yorinaga:{c:'#241f2a',hr:'#1c1410'},st:{c:'#5a4a7a',c2:'#f0eadc',li:'#c8b8d8',ebo:1,nosh:1},nobuyori:{c:'#a8482a',c2:'#f0eadc',li:'#f0c84a',ebo:1,nosh:1,hr:'#1c1410'},gs:{c:'#c8883a',c2:'#f0eadc',li:'#8a2a2a',ebo:1,nosh:1},tadamichi:{c:'#241f2a',hr:'#8a847a'}};
 const BZ={shinzei:{c:'#4a4440',k:'#a8823a'},tameyoshi:{c:'#5a5450',k:'#7a6a4a',hr:'#c8c4bc'},houou:{c:'#6a4a7a',k:'#c9a23a',hr:'#b8b4ac'}};
@@ -552,6 +554,7 @@ function buildMap(){
  R.genpei=grp();for(const [lo,la] of [[139.55,35.32],[139.2,36.1],[140.1,35.4],[139.8,36.5]])R.genpei.add(flagM(lo,la,'w'));for(const [lo,la] of [[136.45,34.65],[133.95,34.75],[132.35,34.45],[130.75,33.85]])R.genpei.add(flagM(lo,la,'r'));R.genpei.add(pinM(...KY));
  R.muster=grp(route([[139.55,35.32],[138.9,35.12],[138.0,34.8],[137.2,34.95],[136.6,35.25],[136.1,35.08],[135.85,35.0]],wht,.08),route([[136.5,34.72],[136.25,34.85],[135.95,34.95]],red,.07),route([[133.95,34.7],[134.7,34.8],[135.3,34.75],[135.65,34.92]],red,.08));R.muster.add(hring(...KY,'#ffd25a',1.2));
  R.kumano=grp(route([[135.75,34.98],[135.62,34.8],[135.5,34.62],[135.38,34.4],[135.2,34.2],[135.18,33.98],[135.27,33.8],[135.4,33.72]],red,.07));R.kumano.add(pinM(...KY));{const q=hring(135.77,33.84,'#ffffff',.9);R.kumano.add(q);}
+ R.ochi=grp(route([[135.77,35.02],[135.82,35.14],[135.9,35.17],[136.02,35.05],[136.25,35.18],[136.55,35.36]],wht,.06));R.ochi.add(hring(...KY,'#ff5a3c',.7));
  R.nige=grp(route([[135.76,34.98],[135.8,34.92],[135.88,34.88],[135.93,34.84]],wht,.05));R.nige.add(hring(...KY,'#ffd25a',.6));
  R.modoru=grp(route([[135.38,33.74],[135.27,33.82],[135.18,33.98],[135.2,34.2],[135.38,34.4],[135.5,34.62],[135.62,34.8],[135.74,34.95]],red,.09));R.modoru.add(hring(...KY,'#ffd25a',1));
  R.exile=grp(route([[135.74,34.95],[135.45,34.66],[134.95,34.6],[134.45,34.5],[134.05,34.38]],ym,.08),route([[135.85,35.0],[136.6,35.2],[137.3,34.85],[138.4,34.8],[139.0,34.95],[139.36,34.78]],wht,.08));
@@ -561,8 +564,8 @@ function buildMap(){
   L('関東',139.5,36.25,'big',.4,'kanto'),L('都（平安京）',135.76,35.3,'hl',.4,'kanto'),L('富士山',138.73,35.42,'',1.25,'kanto|japan'),L('太平洋',139.2,34.0,'sea',.1,'kanto|genpei'),
   L('源氏',140.1,36.75,'big',.7,'genpei'),L('東国の武士',139.5,34.95,'',.2,'genpei'),L('平氏',133.0,35.35,'big',.5,'genpei'),L('瀬戸内海',133.2,33.95,'sea',.2,'genpei'),L('伊勢',136.75,34.35,'pv',.3,'genpei'),
   L('東国から',138.4,35.0,'',.45,'muster'),L('伊勢から',136.75,34.5,'pv',.3,'muster'),L('西国から',134.2,34.95,'pv',.3,'muster'),
-  L('都',135.76,35.2,'hl',.35,'exile|kumano|modoru|nige'),L('熊野',135.95,33.7,'big',.3,'kumano'),L('知らせがとどいた所',135.5,33.5,'pv',.2,'modoru'),L('奈良',135.95,34.62,'',.2,'kumano|modoru|nige'),L('信西がかくれた山',136.1,34.8,'pv',.2,'nige'),L('讃岐（崇徳上皇）',134.0,34.05,'hl',.3,'exile'),L('伊豆大島（為朝）',139.1,34.5,'hl',.2,'exile'),L('瀬戸内海',134.0,34.62,'sea',.1,'exile')];
- const CAM={base:cm(136.8,35.6,26,15),japan:cm(136.7,35.6,46,22),kanto:cm(139.2,35.2,15,10),genpei:cm(133.6,34.0,26,13),muster:cm(136.9,33.9,37,18),exile:cm(136.6,33.6,43,19),kumano:cm(135.75,34.3,12.5,7),modoru:cm(135.75,34.3,12.5,7),nige:cm(135.85,34.75,5.5,3.2)};
+  L('都',135.76,35.2,'hl',.35,'exile|kumano|modoru|nige|ochi'),L('東国へ',136.75,35.42,'big',.3,'ochi'),L('熊野',135.95,33.7,'big',.3,'kumano'),L('知らせがとどいた所',135.5,33.5,'pv',.2,'modoru'),L('奈良',135.95,34.62,'',.2,'kumano|modoru|nige'),L('信西がかくれた山',136.1,34.8,'pv',.2,'nige'),L('讃岐（崇徳上皇）',134.0,34.05,'hl',.3,'exile'),L('伊豆大島（為朝）',139.1,34.5,'hl',.2,'exile'),L('瀬戸内海',134.0,34.62,'sea',.1,'exile')];
+ const CAM={base:cm(136.8,35.6,26,15),japan:cm(136.7,35.6,46,22),kanto:cm(139.2,35.2,15,10),genpei:cm(133.6,34.0,26,13),muster:cm(136.9,33.9,37,18),exile:cm(136.6,33.6,43,19),kumano:cm(135.75,34.3,12.5,7),modoru:cm(135.75,34.3,12.5,7),nige:cm(135.85,34.75,5.5,3.2),ochi:cm(136.2,35.05,8,4.6)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -688,15 +691,16 @@ function scShinden(){seed=321;const g=new THREE.Group();const sD=sky('#78b4e4','
  n(chi,'tameyoshi:sit',-.35,.0,.95,-Math.PI/2-.45,1.5);n(chi,'yt',.55,0,1.0,Math.PI/2-.35,1.4);const zab=mesh(box(.6,.03,.5),M('#c8b98a'),-.35,.0,.95,false);chi.add(zab);
  /* 内裏：信頼と義平（奥に義朝） */ const yos=new THREE.Group(),nob=new THREE.Group();nt.add(yos);inO.add(nob);n(yos,'nobuyori:sit',-.42,.3,-.55,Math.PI+.55,1.4);n(yos,'k3:sit',-1.0,.3,-.85,Math.PI,1.3);n(yos,'yh',.62,0,.95,1.5,1.45);n(yos,'gt',1.5,0,.7,1.0,1.4);for(const [x,z] of [[2.0,1.7],[2.5,1.2],[2.9,1.8]])n(yos,'gr',x,0,z,.6,1.3);for(const x of [2.75,3.3]){const f=hata('w');place(f,x,0,1.3,.6,1.25);yos.add(f);}
  /* 役職を配る信頼。右の手前に頼朝 */ n(nob,'nobuyori:sit',0,.36,-2.3,Math.PI,1.45);for(const s of [-1,1])n(nob,s<0?'k1:sit':'k3:sit',s*.8,.3,-1.6,s*Math.PI/2+s*.3,1.2);n(nob,'k4:sit',-.8,.3,-.95,-Math.PI/2-.3,1.2);n(nob,'yt',.62,.3,-1.0,Math.PI/2-.2,1.2);n(nob,'ko1',.62,.3,-.5,Math.PI/2-.2,.98);
+ /* 天皇（奥）と惟方 */ const mik=new THREE.Group();inO.add(mik);n(mik,'tenno:sit',-.3,.36,-2.2,Math.PI+.45,1.4);n(mik,'k3:sit',.52,.3,-1.35,Math.PI*.5-.45,1.3);
  /* 常盤と子どもたち、義朝（縁側） */
  const tok=new THREE.Group();g.add(tok);n(tok,'jo2',-.3,.0,.95,Math.PI+.5,1.4);{const b=new THREE.Group();sp(b,.075,'#f2d8c0',0,.1,0);bx(b,.17,.12,.26,'#e8c0c8',0,.03,.14);sp(b,.05,'#17110f',0,.13,.01,1.1,.8,1);place(b,-.16,.24,1.19,.9,1.1);tok.add(b);}n(tok,'yt',.62,0,.9,Math.PI*.5+.5,1.4);const ko=[n(tok,'ko1',-.66,0,1.5,Math.PI-.7,.98),n(tok,'ko2',.2,0,1.2,Math.PI*.5+.6,.82)];for(const [x,z] of [[-2.4,1.4],[2.5,1.3]])tok.add(place(sakura(1.9,'#d8682e'),x,0,z));
  /* 六波羅：赤い旗と平氏の武士 */
  const rok=new THREE.Group();g.add(rok);const ry=rider('ky','chest',{deco:1});place(ry,0,0,1.15,Math.PI-.15,1.5);rok.add(ry);const rs=[];for(const [k,x,z] of [['hr',-.85,1.2],['hr',.9,1.15],['hr',-1.25,.6],['hr',1.3,.55],['hr',-.6,.45],['hr',.65,.4],['ie',-.45,1.75]]){const s=n(rok,k,x,0,z,Math.PI+(x>0?.15:-.15),k==='ie'?1.25:1.35);s.userData.b=x*7+z;rs.push(s);}for(const x of [-1.5,-.75,.75,1.5])rok.add(place(hata('r'),x,0,.15,Math.PI,1.6));
- const cams={tob:[0,.68,-1.6,.5,.85,4.0],mit:[.02,.66,-1.5,.4,.75,3.9],sin:[0,.72,-1.75,-.7,.8,4.6],yos:[.5,.68,.2,-3.5,1.35,5.2],nob:[0,.72,-1.75,.7,.75,4.5],tok:[0,.5,1.1,.4,1.05,4.9],roku:[0,.8,.9,-.8,.9,5.4],base:[-.1,.75,.6,1.3,3.1,9.4],in:[0,.72,-1.75,.7,.75,4.5],ten:[.3,.68,.2,-3.5,1.35,5.2],jou:[.32,.76,.2,-3.5,1.4,5.4],chichi:[.12,.55,.9,.6,1.0,4.4],kara:[.2,.8,.2,-1.6,2.0,7.6]};
+ const cams={tob:[0,.68,-1.6,.5,.85,4.0],mik:[.02,.68,-1.6,.5,.8,4.0],mit:[.02,.66,-1.5,.4,.75,3.9],sin:[0,.72,-1.75,-.7,.8,4.6],yos:[.5,.68,.2,-3.5,1.35,5.2],nob:[0,.72,-1.75,.7,.75,4.5],tok:[0,.5,1.1,.4,1.05,4.9],roku:[0,.8,.9,-.8,.9,5.4],base:[-.1,.75,.6,1.3,3.1,9.4],in:[0,.72,-1.75,.7,.75,4.5],ten:[.3,.68,.2,-3.5,1.35,5.2],jou:[.32,.76,.2,-3.5,1.4,5.4],chichi:[.12,.55,.9,.6,1.0,4.4],kara:[.2,.8,.2,-1.6,2.0,7.6]};
  let mode='base';
- return scRet({g,fog:['#eae8d8',16,60],cams,on(v){mode=v||'base';const IN=['in','tob','mit','sin','nob'].includes(mode),MI=mode==='mit',N=mode==='ten'||mode==='yos'||mode==='jou'||mode==='kara'||MI,E=mode==='chichi',D=!N&&!E;vis(tok,mode==='tok');vis(rok,mode==='roku');vis(yos,mode==='yos');vis(nob,mode==='nob');vis(sD,D);vis(sN,N);vis(sE,E);vis(st,N);vis(mo,N);vis(dayO,mode==='base');vis(inO,IN);vis(inP,mode==='in');vis(tobP,mode==='tob');vis(mitP,MI);vis(sinP,mode==='sin');vis(main,!IN);vis(nt,N&&!MI);vis(ten,mode==='ten');vis(jou,mode==='jou');vis(chi,E);vis(peO,mode==='base');vis(inL,IN);inL.intensity=MI?.75:.9;inL.color.set(MI?'#ffa860':'#ffe6c0');vis(gl,mode!=='kara');fr.forEach((f,i)=>vis(f,mode!=='kara'||i===3));
+ return scRet({g,fog:['#eae8d8',16,60],cams,on(v){mode=v||'base';const IN=['in','tob','mit','sin','nob','mik'].includes(mode),MI=mode==='mit'||mode==='mik',N=mode==='ten'||mode==='yos'||mode==='jou'||mode==='kara'||MI,E=mode==='chichi',D=!N&&!E;vis(tok,mode==='tok');vis(rok,mode==='roku');vis(yos,mode==='yos');vis(nob,mode==='nob');vis(sD,D);vis(sN,N);vis(sE,E);vis(st,N);vis(mo,N);vis(dayO,mode==='base');vis(inO,IN);vis(inP,mode==='in');vis(tobP,mode==='tob');vis(mitP,mode==='mit');vis(mik,mode==='mik');vis(sinP,mode==='sin');vis(main,!IN);vis(nt,N&&!MI);vis(ten,mode==='ten');vis(jou,mode==='jou');vis(chi,E);vis(peO,mode==='base');vis(inL,IN);inL.intensity=MI?.75:.9;inL.color.set(MI?'#ffa860':'#ffe6c0');vis(gl,mode!=='kara');fr.forEach((f,i)=>vis(f,mode!=='kara'||i===3));
    sun.color.set(N?'#8a9aff':E?'#ff9a62':'#fff0d2');sun.intensity=N?.5:E?.75:.85;hemi.intensity=N?.34:E?.5:.62;hemi.color.set(N?'#8a9ad8':E?'#e8c0b0':'#f4f8ff');const f=N?'#141c3a':E?'#c88a6a':'#eae8d8';this.fog=[f,16,60];if(scene.fog&&cur===this)scene.fog.color.set(f);},
-  update(t){if(mode==='base'||mode==='in')pe(t);boat.position.x=1.4+Math.sin(t*.22)*.7;boat.position.y=.05+Math.sin(t*1.2)*.015;fr.forEach((f,i)=>f.scale.y=f.scale.x*(1.1+.25*Math.sin(t*11+i*2)));gl.intensity=.85+.12*Math.sin(t*9)+.07*Math.sin(t*23);if(mode==='tok')ko.forEach((k,i)=>k.position.y=Math.abs(Math.sin(t*(3+i)+i))*.05);if(mode==='roku'){gallop(ry.userData.h,t*3,.12);step(rs,t,2.4,.02);}if(mode==='mit')inL.intensity=.72+.08*Math.sin(t*8);}});}
+  update(t){if(mode==='base'||mode==='in')pe(t);boat.position.x=1.4+Math.sin(t*.22)*.7;boat.position.y=.05+Math.sin(t*1.2)*.015;fr.forEach((f,i)=>f.scale.y=f.scale.x*(1.1+.25*Math.sin(t*11+i*2)));gl.intensity=.85+.12*Math.sin(t*9)+.07*Math.sin(t*23);if(mode==='tok')ko.forEach((k,i)=>k.position.y=Math.abs(Math.sin(t*(3+i)+i))*.05);if(mode==='roku'){gallop(ry.userData.h,t*3,.12);step(rs,t,2.4,.02);}if(mode==='mit'||mode==='mik')inL.intensity=.72+.08*Math.sin(t*8);}});}
 /* 武士の館と馬場。けいこの馬は +z（手前）へ走り、的は馬の左（+x） */
 function scYakata(){seed=341;const g=new THREE.Group();g.add(sky('#6aaee4','#f2f0de','#8aa060'));
  lights(g,{hs:'#f0f8ff',hg:'#5a6a3a',hi:.64,sc:'#fff2d6',si:.88,sp:[-6,10,5],sr:10});flatGround(g,'#86a856');g.add(ground('#86a856',100,.3,44));
@@ -771,6 +775,40 @@ function scSanjo(){seed=401;const g=new THREE.Group();const sN=sky('#070a1a','#2
  return scRet({g,fog:['#1a1c30',12,52],cams,on(v){mode=v||'base';const B=mode==='base'||mode==='kuruma';vis(sF,B);vis(sN,!B);vis(F_,B);vis(cr,mode==='kuruma');vis(mo,mode==='mon');vis(ka[0].parent,!B);vis(ka[1].parent,!B);vis(gl,mode==='mon');vis(gm,mode==='mon');mn.userData.open(mode==='mon'?0:1);hs.forEach(b=>{b.children[1].material=M(B?'#2a2220':HIW,{side:THREE.DoubleSide});});hemi.color.set(B?'#c89a88':'#8a9ad8');const f=B?'#4a2a24':'#1a1c30';this.fog=[f,12,52];if(scene.fog&&cur===this)scene.fog.color.set(f);},
   update(t){ka.forEach((f,i)=>f.scale.y=.62*(1.1+.25*Math.sin(t*11+i*2)));gl.intensity=1.1+.15*Math.sin(t*9);if(F_.visible){fs.forEach((f,i)=>f.scale.y=S0[i]*(1.08+.22*Math.sin(t*8+i*1.7)));smokeTick(F_,t);spk(t);gl2.intensity=2+.4*Math.sin(t*7);gc.userData.wh.forEach(w=>w.rotation.x=-t*.9);gc.position.y=Math.abs(Math.sin(t*3))*.012;mr.forEach(o=>{if(o.userData.h)gallop(o.userData.h,t*4+o.userData.b,.3);else o.position.y=Math.abs(Math.sin(t*4.4+o.userData.b))*.035;});}
    if(mode==='yoru'){yr.forEach(o=>{o.position.z=o.userData.z0+((t*.34)%1.2);if(o.userData.h)gallop(o.userData.h,t*4+o.userData.b,.42);else o.position.y=Math.abs(Math.sin(t*4.6+o.userData.b))*.035;});tc.forEach(([q,z],i)=>{q.position.z=z+((t*.34)%1.2);q.userData.f.scale.y=.24*(1.1+.3*Math.sin(t*12+i*2));});gl3.intensity=1.4+.2*Math.sin(t*10);}}});}
+/* 内裏。kensa=夜の門で牛車をあらためる武士 tai=赤い旗の平氏がおしよせる oi=桜と橘のまわりを追う義平 */
+function scDairi(){seed=421;const g=new THREE.Group();const sN=sky('#070a1a','#2a2c50','#0a0c16'),sD=sky('#8fa8bc','#e6e4dc','#8a8a7a');g.add(sN,sD);const st=stars();g.add(st);const sun=lights(g,{hs:'#dfe8f4',hg:'#4a4a42',hi:.6,sc:'#fff0d8',si:.75,sp:[-5,10,6],sr:8});const hemi=g.children.find(o=>o.isHemisphereLight);flatGround(g,'#b4ab94');
+ const wal=new THREE.Group();g.add(wal);const mn=monB(1.7);place(mn,0,0,-2,0,1.45);wal.add(mn);mn.userData.open(1);for(const x of [-3.9,3.9])wal.add(place(tsuiji(5,.9),x,0,-2));for(const [x,z,s] of [[0,-6,1.35],[-5.6,-5.6,1.05],[5.6,-5.8,1.05]])wal.add(place(shindenB(),x,0,z,0,s));for(let i=0;i<8;i++)wal.add(place(pine(rr(2,2.7)),(i%2?1:-1)*rr(2.8,8),0,rr(-4.6,-3)));
+ const mk=(p,L)=>(o,x,z,ry,s)=>{place(o,x,0,z,ry,s);o.userData.b=rnd()*6;p.add(o);L.push(o);return o;};
+ /* 夜の門：牛車は右へ。松明を持つ武士がすだれに近づく */
+ const K=new THREE.Group();g.add(K);const kl=[],ak=mk(K,kl);const gc=gissha();place(gc,-.35,0,.15,-Math.PI/2+.3,1.25);K.add(gc);const tc=[];const tor=(x,y,z)=>{const t=torch();place(t,x,y,z,0,1.4);K.add(t);tc.push(t.userData.f);};
+ ak(soldier('gr'),.75,.85,Math.PI/2+.45,1.42);tor(.5,.74,1.05);ak(soldier('gr'),1.75,.55,Math.PI/2+.3,1.4);ak(soldier('gr'),1.5,-.75,Math.PI/2+.5,1.4);tor(1.5,.74,.75);ak(soldier('k3'),-.95,1.1,-Math.PI/2-.35,1.4);ak(soldier('jo3'),-1.0,-.45,-Math.PI/2-.2,1.3);const ka=[];for(const x of [-1.75,1.75]){const k=kagari(1.3);place(k,x,0,-1.1);K.add(k);ka.push(k.userData.f);}const gl=glowL(K,.2,1.6,1.6,1.25,8);
+ /* 平氏の軍（昼） */
+ const T=new THREE.Group();g.add(T);const tl=[],at=mk(T,tl);at(rider('sg','chest',{deco:1}),0,1.2,Math.PI-.12,1.5);for(let i=0;i<8;i++)at(rider('hk',HC[i%5],{flag:i%2?'r':null}),(i%2?.62:-.62)+rr(-.06,.06),.35-Math.floor(i/2)*.95,Math.PI,1.4);for(let i=0;i<8;i++)at(soldier('hr'),(i%2?1:-1)*rr(1.25,1.7),1.3-i*.4,Math.PI,1.35);for(const x of [-1.6,-1,1,1.6])T.add(place(hata('r'),x,0,-1.1,Math.PI,1.7));
+ /* 庭の追いかけあい */
+ const O=new THREE.Group();g.add(O);O.add(place(shindenB(6,2.6),0,0,-6.2,0,1.5));for(const s of [-1,1])O.add(place(rokaB(3),s*5.6,0,-6));O.add(place(sakura(2.0,'#a89484'),1.15,0,-1.5));{const q=zoki(1.9);place(q,-1.15,0,-1.5);O.add(q);for(let i=0;i<14;i++){const a=rnd()*6.28,h=rr(.9,1.6);O.add(mesh(geo('mikan',()=>new THREE.SphereGeometry(.045,7,5)),M('#f09a2a'),-1.15+Math.cos(a)*.42,h,-1.5+Math.sin(a)*.42,false));}}
+ for(const x of [-1.15,1.15])for(let i=0;i<4;i++)O.add(mesh(box(.7,.025,.025),M('#8a5a3a'),x+(i>1?(i%2?.35:-.35):0),.24,-1.5+(i>1?0:(i?.35:-.35)),false,i>1?Math.PI/2:0));
+ const ol=[];const ao=(o,a)=>{o.scale.setScalar(1.42);o.userData.a=a;O.add(o);ol.push(o);};ao(rider('sg','chest',{deco:1}),.75);ao(rider('hk','grey',{flag:'r'}),1.35);ao(rider('hk','dun'),1.8);ao(rider('yh','black',{deco:1}),0);ao(rider('gk','bay',{flag:'w'}),-.55);ao(rider('gk','grey'),-1.05);
+ const cams={base:[0,.75,.4,-.9,1.0,5.6],kensa:[.05,.72,.4,.7,.95,5.7],tai:[0,.85,.3,-.9,1.1,5.6],oi:[0,.8,-.6,-.5,2.7,7.6]};let mode='tai';
+ return scRet({g,fog:['#d8d8d0',12,52],cams,on(v){mode=v==='base'||!v?'tai':v;const N=mode==='kensa';vis(sN,N);vis(st,N);vis(sD,!N);vis(K,N);vis(T,mode==='tai');vis(O,mode==='oi');vis(wal,mode!=='oi');sun.intensity=N?.45:.75;sun.color.set(N?'#9aa8ff':'#fff0d8');hemi.intensity=N?.42:.62;hemi.color.set(N?'#8a9ad8':'#dfe8f4');const f=N?'#1a1c30':'#d8d8d0';this.fog=[f,12,52];if(scene.fog&&cur===this)scene.fog.color.set(f);},
+  update(t){if(mode==='kensa'){ka.forEach((f,i)=>f.scale.y=.62*(1.1+.25*Math.sin(t*11+i*2)));tc.forEach((f,i)=>f.scale.y=.24*(1.1+.3*Math.sin(t*12+i*2)));gl.intensity=1.2+.15*Math.sin(t*9);}
+   if(mode==='tai')tl.forEach(o=>{if(o.userData.h)gallop(o.userData.h,t*4+o.userData.b,.35);else o.position.y=Math.abs(Math.sin(t*4.4+o.userData.b))*.035;});
+   if(mode==='oi')ol.forEach(o=>{const a=o.userData.a+t*.55,rx=2.35,rz=1.25;o.position.set(Math.cos(a)*rx,0,-.55-Math.sin(a)*rz*1.2);const dx=-Math.sin(a)*rx,dz=-Math.cos(a)*rz*1.2;o.rotation.y=Math.atan2(-dx,-dz);gallop(o.userData.h,t*12+o.userData.a*3,1);});}});}
+/* 六波羅。tsuku=夜、天皇の牛車が着く kawa=鴨川をはさんで向かう義朝の軍 */
+function scRoku(){seed=431;const g=new THREE.Group();const sN=sky('#070a1a','#2a2c50','#0a0c16'),sD=sky('#8fa8bc','#e6e4dc','#8a8a7a');g.add(sN,sD);const st=stars();g.add(st);const sun=lights(g,{hs:'#dfe8f4',hg:'#4a4a42',hi:.6,sc:'#fff0d8',si:.75,sp:[-5,10,6],sr:8});const hemi=g.children.find(o=>o.isHemisphereLight);flatGround(g,'#aaa48c');
+ const wal=(p,z,n)=>{const m=monB(1.6);place(m,0,0,z,0,1.45);m.userData.open(1);p.add(m);for(const s of [-1,1])for(let i=0;i<n;i++)p.add(place(tsuiji(3,.9),s*(2.9+i*3),0,z));for(const [x,q,s] of [[0,-3.8,1.3],[-5.4,-3.6,1],[5.4,-3.8,1]])p.add(place(shindenB(),x,0,z+q,0,s));for(let i=0;i<8;i++)p.add(place(hata('r'),(i%2?1:-1)*(1.5+Math.floor(i/2)*.9),0,z+.35,0,1.75));};
+ const N=new THREE.Group();g.add(N);wal(N,-2,2);const gc=gissha();place(gc,1.0,0,-.1,Math.PI/2-.35,1.2);N.add(gc);const nl=[];const an=(k,x,z,ry,s=1.38)=>{const o=soldier(k);place(o,x,0,z,ry,s);o.userData.b=rnd()*6;N.add(o);nl.push(o);};an('ky',-.8,.85,-Math.PI/2-.3,1.5);an('jo2',.05,1.0,Math.PI/2+.3,1.35);an('k3',.8,1.2,Math.PI/2+.3);for(const [x,z,r] of [[-1.45,.2,-2],[-1.6,-.75,-2.2],[2.1,-.9,1.9],[-.7,-.9,-2.6]])an('hr',x,z,r);const ka=[];for(const x of [-1.75,1.75]){const k=kagari(1.3);place(k,x,0,-1.35);N.add(k);ka.push(k.userData.f);}const gl=glowL(N,-.3,1.7,1.7,1.35,9);
+ /* 川：右へ進む義朝の軍、向こう岸に六波羅 */
+ const D=new THREE.Group();g.add(D);wal(D,-8.5,4);const w=water(70,2.6,'#5a8aa8');w.position.set(0,.02,-3.4);D.add(w);D.add(mesh(box(70,.03,7),M('#cfc6ac'),0,.0,-3.4,false));for(let i=0;i<34;i++)D.add(place(rock(rr(.3,.7),'#8a8a80'),rr(-9,9),0,(i%2?-1.75:-5.05)+rr(-.4,.4)));for(let i=0;i<8;i++)D.add(place(soldier('hr'),-3.4+i*.98,0,-6.6,Math.PI,1.3));for(let i=0;i<7;i++)D.add(place(tate(),-3+i*.98,0,-6.2,Math.PI,1.5));
+ const dl=[];const ad=(o,x,z,s)=>{place(o,x,0,z,-Math.PI/2-.35,s);o.userData.b=rnd()*6;D.add(o);dl.push(o);};ad(rider('gt','black',{deco:1}),.55,.75,1.5);ad(rider('yh','bay',{deco:1}),1.45,-.25,1.42);ad(rider('yr','chest',{deco:1}),-.6,1.0,1.25);ad(rider('km','bay',{flag:'w'}),-.25,-.35,1.42);ad(rider('gk','grey',{flag:'w'}),-1.5,.2,1.4);ad(rider('gk','dun'),-1.9,-.8,1.4);
+ const cams={base:[0,.8,0,-.8,1.0,5.9],tsuku:[0,.78,0,-.8,1.0,5.9],kawa:[0,.95,-.3,-.7,1.35,6.4]};let mode='kawa';
+ return scRet({g,fog:['#d8d8d0',12,52],cams,on(v){mode=v==='tsuku'?'tsuku':'kawa';if(v==='base')mode='tsuku';const n=mode==='tsuku';vis(sN,n);vis(st,n);vis(sD,!n);vis(N,n);vis(D,!n);sun.intensity=n?.45:.75;sun.color.set(n?'#9aa8ff':'#fff0d8');hemi.intensity=n?.42:.62;hemi.color.set(n?'#8a9ad8':'#dfe8f4');const f=n?'#1a1c30':'#d8d8d0';this.fog=[f,12,52];if(scene.fog&&cur===this)scene.fog.color.set(f);},
+  update(t){if(mode==='tsuku'){ka.forEach((f,i)=>f.scale.y=.62*(1.1+.25*Math.sin(t*11+i*2)));gl.intensity=1.3+.15*Math.sin(t*9);}else dl.forEach(o=>gallop(o.userData.h,t*4+o.userData.b,.35));}});}
+/* 雪の山道を落ちのびる義朝たち。手前へ進む（第4章でも使う） */
+function scYukimiti(){seed=441;const g=new THREE.Group();g.add(sky('#3a4668','#a8b0c4','#7a8498'));lights(g,{hs:'#cfdcf4',hg:'#5a6478',hi:.62,sc:'#c8d4ff',si:.5,sp:[-5,10,6],sr:8});flatGround(g,'#dfe6f0');g.add(ground('#d4deea',90,.6,40));g.add(mesh(box(2.4,.03,40),M('#c2c8d2'),0,.01,-10,false));
+ const sg=()=>baked('yukisugi',()=>{const q=new THREE.Group();cy(q,.05,.08,1.4,'#4a3a34',0,.7,0,0,0,0,6);for(let i=0;i<4;i++){q.add(mesh(cone(.36-i*.06,.62,7),M('#2f4a48'),0,1.05+i*.36,0));q.add(mesh(cone(.29-i*.05,.46,7),M('#eef4fa'),0,1.16+i*.36,0));}return q;});for(let i=0;i<54;i++){const s=i%2?1:-1;const m=sg();place(m,s*rr(2.0,10),0,rr(-26,1),rnd()*6,rr(1.7,2.8));g.add(m);}for(let i=0;i<24;i++)hillAt(g,(i%2?1:-1)*rr(1.35,1.7),4-i*.9,rr(.3,.55),rr(.1,.22),'#f4f8fc');mtnRow(g,8,-46,-36,-34,34,'#b8c4d6',true);
+ const L=[];const ad=(o,x,z,s)=>{place(o,x,0,z,Math.PI,s);o.userData.b=rnd()*6;g.add(o);L.push(o);};ad(rider('gt','black',{deco:1}),-.15,1.1,1.5);ad(rider('yr','chest',{deco:1}),.6,.45,1.25);ad(rider('km','bay'),-.7,-.35,1.4);ad(rider('yh','bay',{deco:1}),.3,-1.0,1.42);for(let i=0;i<3;i++)ad(rider('gk',HC[i]),i%2?-.5:.45,-2.1-i*.95,1.38);
+ const sn=petals(g,170,'#ffffff',6);const cams={base:[0,.75,0,-1.0,1.0,5.6]};
+ return scRet({g,fog:['#a8b0c4',7,38],cams,on(){},update(t){sn(t);L.forEach(o=>gallop(o.userData.h,t*3+o.userData.b,.28));}});}
 /* 熊野へ向かう山道。base=白い旅すがたの清盛たち kake=馬で引き返す */
 function scKumano(){seed=411;const g=new THREE.Group();g.add(sky('#8ab4d0','#e4e8dc','#5a6a4a'));lights(g,{hs:'#eaf2f4',hg:'#3a4a30',hi:.62,sc:'#fff0d8',si:.75,sp:[-5,10,6],sr:9});flatGround(g,'#6f8450');g.add(ground('#5f7a46',90,.5,40));g.add(mesh(box(2.6,.03,40),M('#b8a880'),0,.0,-10,false));for(let i=0;i<30;i++)g.add(place(rock(rr(.3,.6),'#8a8a80'),(i%2?1:-1)*rr(1.25,1.7),0,4-i*.8));
  const sg=()=>baked('sugi',()=>{const q=new THREE.Group();cy(q,.05,.08,1.4,'#6a4630',0,.7,0,0,0,0,6);for(let i=0;i<4;i++)q.add(mesh(cone(.36-i*.06,.62,7),M(i%2?'#2f5a3a':'#386844'),0,1.05+i*.36,0));return q;});for(let i=0;i<54;i++){const s=i%2?1:-1;const m=sg();place(m,s*rr(2.1,10),0,rr(-26,1),rnd()*6,rr(1.8,3));g.add(m);}mtnRow(g,8,-46,-36,-34,34,'#6f8f86');
@@ -792,7 +830,7 @@ function scJin(){seed=381;const g=new THREE.Group();g.add(sky('#070b1c','#1e2650
  const cams={base:[0,.65,-.3,1.2,1.4,5.2]};return scRet({g,fog:['#141a30',10,36],cams,update(t){k.userData.f.scale.y=.62*(1.1+.28*Math.sin(t*11));gl.intensity=1.8+.25*Math.sin(t*9);}});}
 function scVoid(){const g=new THREE.Group();g.add(sky('#000000','#000000','#000000'));return {g,fog:['#000000',5,20],cam:[0,0,0,0,1,5]};}
 /* 場面の名前と、作る関数 */
-const SCN={map:buildMap,hill:scTitle,kyo:scKyo,shinden:scShinden,yakata:scYakata,goso:scGoso,shira:scShira,sanjo:scSanjo,kumano:scKumano,fune:scFune,jin:scJin,void:scVoid};
+const SCN={map:buildMap,hill:scTitle,kyo:scKyo,shinden:scShinden,yakata:scYakata,goso:scGoso,shira:scShira,sanjo:scSanjo,kumano:scKumano,dairi:scDairi,roku:scRoku,yukimiti:scYukimiti,fune:scFune,jin:scJin,void:scVoid};
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
@@ -893,10 +931,13 @@ const POR={
  yoritomo:svgP(yoro('#8a5ab0','#5f3a80')+kao('#f4d4b4',23,28)+mayu(2,2.4)+me(76,1.15)+hana(80)+kuti(-1,94)+kabu('#2c2724',0,'#8a5ab0')),
  kiyomori_t:svgP(jin('#f2eee4','#d8d0bc','#0004')+kao('#e6b891',26,30)+mayu(2,3.2)+me(75)+hana()+kuti(-2)+hige(INK,1)+ebosi),
  iesada:svgP(jin('#ece6d8','#c8b89a','#0004')+kao('#d8a47c')+mayu(1,3,'#c8c4bc')+me(75,.8)+hana()+hige('#c8c4bc',2)+ebosi),
+ korekata:svgP(jin('#2a5a4a','#f2ece0')+kao('#ecc8a4',25,31)+mayu(1,2.8)+me(75,.85)+hana()+kuti(0)+hige(INK,1)+kanm),
+ sigemori:svgP(yoro('#d8783a','#a04c1e','#f6eedd')+kao('#f0cba4',23,28)+mayu(2,2.8)+me(75,1.05)+hana()+kuti(2)+kabu('#2c2724',1,'#d8783a')),
+ yorimasa:svgP(yoro('#4a6a6a','#2f4848')+kao('#d8ae86',25,30)+mayu(1,3,'#8a847a')+me(75,.8)+hana()+kuti(-1)+hige('#8a847a',2)+kabu('#2c2724',0,'#4a6a6a')),
  usiwaka:svgP(`<path d="M22 170 C26 128 48 118 70 118 C92 118 114 128 118 170Z" fill="#e8c0c8"/><path d="M40 126 Q70 154 100 126 L108 170 H32Z" fill="#c8506a" opacity=".5"/><circle cx="70" cy="78" r="33" fill="#f6d8bc"/><path d="M52 52 q18 -14 36 0 q-18 -6 -36 0Z" fill="#2a1c14"/><path d="M52 80 q6 5 12 0 M76 80 q6 5 12 0" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="92" rx="6" ry="4" fill="#f0a090" opacity=".6"/><ellipse cx="90" cy="92" rx="6" ry="4" fill="#f0a090" opacity=".6"/><path d="M66 95 q4 4 8 0" stroke="#a8504a" stroke-width="2.2" fill="none"/>`),
  genji:mon_(RIND('#f2ece0'),'#24406e','#f2ece0'),heisi:mon_(CHOU('#f2ece0'),'#a8231d','#f0c84a')
 };
-const NAMES={yositune:'源義経',yositomo:'源義朝',yositomo_w:'若武者',yositomo_e:'源義朝',roto:'年老いた家来',kizoku:'貴族',jokou:'上皇',sohei:'僧兵',gosira:'後白河天皇',sutoku:'崇徳上皇',tadamiti:'藤原忠通',yorinaga:'藤原頼長',sinzei:'信西',tameyosi:'源為義',tameyosi_n:'源為義',tametomo:'源為朝',kiyomori:'平清盛',tadamasa:'平忠正',kamada:'鎌田正清',usiwaka:'牛若',toba:'鳥羽法皇',konoe:'近衛天皇',nijo:'二条天皇',gosirai:'後白河上皇',nobuyori:'藤原信頼',tokiwa:'常盤',yosihira:'源義平',yoritomo:'源頼朝',kiyomori_t:'平清盛',iesada:'平家貞'};
+const NAMES={yositune:'源義経',yositomo:'源義朝',yositomo_w:'若武者',yositomo_e:'源義朝',roto:'年老いた家来',kizoku:'貴族',jokou:'上皇',sohei:'僧兵',gosira:'後白河天皇',sutoku:'崇徳上皇',tadamiti:'藤原忠通',yorinaga:'藤原頼長',sinzei:'信西',tameyosi:'源為義',tameyosi_n:'源為義',tametomo:'源為朝',kiyomori:'平清盛',tadamasa:'平忠正',kamada:'鎌田正清',usiwaka:'牛若',toba:'鳥羽法皇',konoe:'近衛天皇',nijo:'二条天皇',gosirai:'後白河上皇',nobuyori:'藤原信頼',tokiwa:'常盤',yosihira:'源義平',yoritomo:'源頼朝',kiyomori_t:'平清盛',iesada:'平家貞',korekata:'藤原惟方',sigemori:'平重盛',yorimasa:'源頼政'};
 /* ================= 台本 ================= */
 const PRO=[
  {bg:'map:japan',tag:['今から900年ほど前','日本'],t:'海にかこまれた、山の多い島国。そのまん中あたりに、天皇のくらす都があった。'},
@@ -998,6 +1039,54 @@ const POST2=[
  {bg:'shinden:roku',sp:'kiyomori',t:'信頼どのには、「おっしゃるとおりにいたします」と手紙を出しておけ。……油断させるのだ。'},
  {bg:'shinden:kara',tag:['1159年 12月','内裏'],bgm:'senate',t:'清盛がしたがったと聞いて、信頼はすっかり安心した。内裏を守る義朝だけが、しずかすぎる六波羅の方を、じっと見ていた。'}
 ];
+const CH3=[
+ {bg:'shinden:nob',tag:['1159年 12月','内裏'],t:'内裏に入って、半月あまり。信頼は、まるで自分が天皇になったかのように、ふるまっていたという。'},
+ {bg:'shinden:nob',pp:['korekata'],trio:['korekata'],t:'はじめに力をかした貴族たちの心も、少しずつはなれていった。二条天皇のそばに仕える藤原惟方も、その一人。信頼のおじにあたる人である。'},
+ {bg:'shinden:mik',tag:['1159年 12月25日','内裏の一室'],bgm:'senate',sp:'korekata',t:'このままでは、清盛どのと戦になります。どうか、清盛どのの六波羅へ、お移りください。'},
+ {bg:'shinden:mik',bgm:'senate',sp:'nijo',t:'だが、門はどこも、義朝の武士がかためている。どうやって外へ出るのだ。'},
+ {work:'nukedasi'},
+ {bg:'dairi:kensa',tag:['1159年 12月25日 夜','内裏の門'],ev:'gyoko',t:'夜ふけ。1台の牛車が、内裏の門にさしかかった。門を守る武士が、車を止めた。'},
+ {bg:'dairi:kensa',sp:'korekata',t:'女房たちが、出かけるところだ。あやしい者ではない。'},
+ {bg:'dairi:kensa',t:'武士は、松明を近づけ、すだれの中をのぞきこんだ。中にいたのは、美しい衣を着た女房。武士は、うなずいて道をあけた。'},
+ {bg:'roku:tsuku',tag:['その夜','六波羅'],t:'車は、赤い旗のならぶ六波羅へ着いた。中からおりてきたのは、17歳の二条天皇だった。'},
+ {bg:'roku:tsuku',sp:'kiyomori',t:'よくぞ、ごぶじで。これより、われらが朝廷の軍だ！'},
+ {bg:'roku:tsuku',ev:'ninnaji',t:'後白河上皇も、同じ夜にひそかに内裏をぬけ出し、仁和寺という寺へうつった。知らせを聞いた貴族たちは、つぎつぎと六波羅へ集まった。'},
+ {bg:'shinden:yos',tag:['1159年 12月26日 夜明け前','内裏'],sp:'yosihira',t:'父上！ 天皇も上皇も、どこにもおられません！'},
+ {bg:'shinden:yos',sp:'yositomo',t:'何だと……。これでは、朝廷にそむく者は、われらの方ではないか。'},
+ {bg:'shinden:yos',t:'たった一晩で、立場がひっくり返った。よびかけに答えるはずだった武士たちも、すがたを見せない。それでも義朝は、よろいのひもをしめ直した。'},
+ {bg:'dairi:tai',tag:['1159年 12月26日','内裏の門の前'],pp:['sigemori'],t:'朝。赤い旗をなびかせて、平氏の軍がおしよせてきた。先頭に立つのは、清盛の長男、平重盛。22歳である。'},
+ {bg:'dairi:tai',sp:'sigemori',t:'年号は平治、ここは平安京、われらは平氏。「平」の字が三つそろった。この戦、かならず勝つ！'},
+ {bg:'dairi:oi',tag:['1159年 12月26日','内裏の庭'],ev:'sakura',t:'むかえうったのは、義平。わずかな騎馬で切りこみ、庭の桜と橘の木のまわりで、重盛を追いかけ回したと伝えられる。'},
+ {bg:'dairi:oi',sp:'yosihira',t:'大将の重盛だけをねらえ！ 組みついて、馬から落とすのだ！'},
+ {bg:'kyo:hito',tag:['1159年 12月26日','平安京'],t:'平氏の軍は、負けたふりをして引いた。義朝たちが追って外へ出ると、べつの平氏の軍が、空になった内裏へ入り、門をとざしてしまった。'},
+ {bg:'roku:kawa',tag:['1159年 12月26日','鴨川の岸'],t:'帰る場所は、もうない。義朝にのこされた道は、鴨川をわたり、清盛のいる六波羅をせめることだけだった。'}
+];
+const B3=[
+ {sp:'yositomo',t:'ねらうは、清盛ただ一人！ 川をわたって、門の前まで進め！'},
+ {sp:'sigemori',t:'ここを通すな！ うしろには、天皇がおられるのだ！'}
+];
+const DUEL3=[{sp:'yosihira',t:'また会ったな、重盛！ こんどは、にがさぬぞ！'},{sp:'sigemori',t:'のぞむところだ。来い、義平！'}];
+const VIP3=[
+ {sp:'yositomo',t:'清盛、出てこい！ 義朝が、ここまで来たぞ！'},
+ {sp:'kiyomori',t:'門を開け！ 一気におし返せ！'},
+ {pp:['yorimasa'],ev:'yorimasa',t:'門が開き、新しい兵がどっと出てきた。そのとき、川岸で様子を見ていた源頼政の軍が、動いた。天皇のいる、平氏の側について。'},
+ {sp:'kamada',t:'殿！ ここで命をすててはなりません。東国へのがれ、もう一度、兵を集めましょう！'},
+ {sp:'yosihira',t:'敵は、わたしが引き受けます。父上、早く！'},
+ {t:'ここからは、にげのびる戦い。義朝（金の輪）を、左下の「北への道」まで進めよう。'}
+];
+const EXIT3=[{sp:'yositomo',t:'……みな、ついてまいれ。生きて、東国へ帰るのだ！'},{t:'義朝たちは、追っ手をふり切り、都の北へとかけ去った。'}];
+const POST3=[
+ {bg:'shinden:roku',tag:['1159年 12月26日','六波羅'],ev:'rokuhara_t',t:'戦いは、平氏の勝ちに終わった。せまい都の中で、多くの兵をすばやく動かせた平氏に、東国からの助けを待つ義朝は、かなわなかった。'},
+ {bg:'shinden:in',tag:['1159年 12月','仁和寺'],ev:'nobuyori_s',bgm:'senate',t:'信頼は、仁和寺の後白河上皇のもとへ行き、助けをもとめた。だが、ゆるされなかった。とらえられ、まもなく命をうばわれた。27歳だった。'},
+ {bg:'shinden:roku',tag:['1159年 12月','六波羅'],t:'都に、平氏と肩をならべる武士は、もういない。清盛の一族は、ほうびとして、いくつもの国をおさめる役目をもらった。'},
+ {bg:'shinden:roku',sp:'kiyomori',t:'源氏の者を、さがし出せ。義朝も、その子らもだ。'},
+ {bg:'kyo:yuki',tag:['1159年 12月','平安京'],trio:['tokiwa','usiwaka'],t:'その知らせは、都のかたすみの、常盤の家にもとどいた。常盤は、3人の子をだきよせた。'},
+ {bg:'map:ochi',tag:['1159年 12月','東国へ向かう道'],t:'義朝がめざすのは、味方の多い東国。都の北の山をこえ、琵琶湖のほとりへ出て、東へ向かう。'},
+ {bg:'yukimiti',tag:['1159年 12月','都の北の山道'],ev:'yamamiti',t:'山道では、比叡山の僧兵たちが待ちかまえていた。義朝たちは、戦いながら、なんとか通りぬけた。'},
+ {bg:'yukimiti',sp:'yoritomo',t:'父上……。東国は、まだ遠いのですか。'},
+ {bg:'yukimiti',sp:'yositomo',t:'ねむるな、頼朝。わたしの背中を、見うしなうでないぞ。'},
+ {bg:'yukimiti',t:'雪は、しだいに深くなっていった。'}
+];
 const B1=[
  {sp:'kiyomori',t:'見たか、いまの矢を！ よろいをつらぬいて、うしろの者にまでとどいたぞ……。'},
  {sp:'yositomo',t:'門の正面に、かたまるな。左右に分かれて近づくのだ！'}
@@ -1027,7 +1116,7 @@ const POST1=[
 ];
 /* ================= 記録（人物・出来事） ================= */
 /* ふりがな：記録の人物・関係・出来事の説明で、はじめて出た所だけにふる。むずかしい言葉や新しい人物は、ここに足す（漢字:よみ） */
-const YOMI=Object.fromEntries('貴族:きぞく 上皇:じょうこう 法皇:ほうおう 天皇:てんのう 院政:いんせい 院:いん 僧兵:そうへい 僧:そう 源氏:げんじ 平氏:へいし 武士:ぶし 武将:ぶしょう 義朝:よしとも 義経:よしつね 為義:ためよし 為朝:ためとも 清盛:きよもり 忠正:ただまさ 忠通:ただみち 頼長:よりなが 信西:しんぜい 藤原通憲:ふじわらのみちのり 源義朝:みなもとのよしとも 源義経:みなもとのよしつね 源義康:みなもとのよしやす 牛若:うしわか 後白河天皇:ごしらかわてんのう 後白河:ごしらかわ 崇徳上皇:すとくじょうこう 鳥羽法皇:とばほうおう 白河上皇:しらかわじょうこう 白河北殿:しらかわきたどの 慈円:じえん 愚管抄:ぐかんしょう 武者:むしゃ 藤原氏:ふじわらし 天皇方:てんのうがた 上皇方:じょうこうがた 保元の乱:ほうげんのらん 平安京:へいあんきょう 平安:へいあん 鎮西八郎:ちんぜいはちろう 延暦寺:えんりゃくじ 興福寺:こうふくじ 神輿:みこし 神木:しんぼく 朝廷:ちょうてい 武装:ぶそう 要求:ようきゅう 屋敷:やしき 祖父:そふ 子孫:しそん 名字:みょうじ 東国:とうごく 西国:さいごく 伊勢:いせ 三重県:みえけん 根拠地:こんきょち 関東:かんとう 近衛天皇:このえてんのう 近衛:このえ 二条天皇:にじょうてんのう 後白河上皇:ごしらかわじょうこう 後白河天皇方:ごしらかわてんのうがた 白河法皇:しらかわほうおう 信頼:のぶより 常盤:ときわ 今若:いまわか 乙若:おとわか 義平:よしひら 頼朝:よりとも 源頼朝:みなもとのよりとも 家貞:いえさだ 悪源太:あくげんた 三条殿:さんじょうどの 六波羅:ろくはら 熊野:くまの 紀伊:きい 和歌山県:わかやまけん 内裏:だいり 御所:ごしょ 牛車:ぎっしゃ 荘園:しょうえん 乳母:めのと 平治物語:へいじものがたり 平治物語絵巻:へいじものがたりえまき 平治の乱:へいじのらん 奈良:なら 崇徳:すとく 最期:さいご 鎌倉:かまくら 関白:かんぱく 左大臣:さだいじん 出家:しゅっけ 処刑:しょけい 死刑:しけい 讃岐:さぬき 香川県:かがわけん 伊豆大島:いずおおしま 百人一首:ひゃくにんいっしゅ 和歌:わか 夜討ち:ようち 都:みやこ 戦:いくさ 館:やかた 堀:ほり 塀:へい 碁盤:ごばん 田畑:たはた 役所:やくしょ 鴨川:かもがわ 大路:おおじ 騎:き 対立:たいりつ 年号:ねんごう 長男:ちょうなん 一族:いちぞく'.split(' ').map(a=>a.split(':')));
+const YOMI=Object.fromEntries('貴族:きぞく 上皇:じょうこう 法皇:ほうおう 天皇:てんのう 院政:いんせい 院:いん 僧兵:そうへい 僧:そう 源氏:げんじ 平氏:へいし 武士:ぶし 武将:ぶしょう 義朝:よしとも 義経:よしつね 為義:ためよし 為朝:ためとも 清盛:きよもり 忠正:ただまさ 忠通:ただみち 頼長:よりなが 信西:しんぜい 藤原通憲:ふじわらのみちのり 源義朝:みなもとのよしとも 源義経:みなもとのよしつね 源義康:みなもとのよしやす 牛若:うしわか 後白河天皇:ごしらかわてんのう 後白河:ごしらかわ 崇徳上皇:すとくじょうこう 鳥羽法皇:とばほうおう 白河上皇:しらかわじょうこう 白河北殿:しらかわきたどの 慈円:じえん 愚管抄:ぐかんしょう 武者:むしゃ 藤原氏:ふじわらし 天皇方:てんのうがた 上皇方:じょうこうがた 保元の乱:ほうげんのらん 平安京:へいあんきょう 平安:へいあん 鎮西八郎:ちんぜいはちろう 延暦寺:えんりゃくじ 興福寺:こうふくじ 神輿:みこし 神木:しんぼく 朝廷:ちょうてい 武装:ぶそう 要求:ようきゅう 屋敷:やしき 祖父:そふ 子孫:しそん 名字:みょうじ 東国:とうごく 西国:さいごく 伊勢:いせ 三重県:みえけん 根拠地:こんきょち 関東:かんとう 惟方:これかた 重盛:しげもり 頼政:よりまさ 仁和寺:にんなじ 女房:にょうぼう 行幸:ぎょうこう 六波羅行幸巻:ろくはらぎょうこうのまき 国宝:こくほう 橘:たちばな 桜:さくら 比叡山:ひえいざん 琵琶湖:びわこ 和歌:わか 名人:めいじん 立場:たちば 連絡:れんらく 京都御所:きょうとごしょ 鴨川:かもがわ 東国:とうごく 近衛天皇:このえてんのう 近衛:このえ 二条天皇:にじょうてんのう 後白河上皇:ごしらかわじょうこう 後白河天皇方:ごしらかわてんのうがた 白河法皇:しらかわほうおう 信頼:のぶより 常盤:ときわ 今若:いまわか 乙若:おとわか 義平:よしひら 頼朝:よりとも 源頼朝:みなもとのよりとも 家貞:いえさだ 悪源太:あくげんた 三条殿:さんじょうどの 六波羅:ろくはら 熊野:くまの 紀伊:きい 和歌山県:わかやまけん 内裏:だいり 御所:ごしょ 牛車:ぎっしゃ 荘園:しょうえん 乳母:めのと 平治物語:へいじものがたり 平治物語絵巻:へいじものがたりえまき 平治の乱:へいじのらん 奈良:なら 崇徳:すとく 最期:さいご 鎌倉:かまくら 関白:かんぱく 左大臣:さだいじん 出家:しゅっけ 処刑:しょけい 死刑:しけい 讃岐:さぬき 香川県:かがわけん 伊豆大島:いずおおしま 百人一首:ひゃくにんいっしゅ 和歌:わか 夜討ち:ようち 都:みやこ 戦:いくさ 館:やかた 堀:ほり 塀:へい 碁盤:ごばん 田畑:たはた 役所:やくしょ 鴨川:かもがわ 大路:おおじ 騎:き 対立:たいりつ 年号:ねんごう 長男:ちょうなん 一族:いちぞく'.split(' ').map(a=>a.split(':')));
 const YRE=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).map(k=>k==='戦'?'戦(?=を|が|は)':k==='院'||k==='僧'||k==='都'||k==='館'||k==='堀'||k==='塀'?k+'(?![一-龠])':k).join('|'),'g');
 /* 1枚のシートの中で、同じ言葉は1回だけ */
 const furi=(t,seen={})=>t.replace(YRE,w=>{if(seen[w])return w;seen[w]=1;return `<ruby>${w}<rt>${YOMI[w]}</rt></ruby>`;});
@@ -1055,6 +1144,9 @@ const PEOPLE={
  yosihira:{n:'源義平',y:'みなもとの よしひら',k:'義朝の長男',t:'東国で育ち、15歳でおじの軍をやぶったことから「悪源太」とよばれた。この「悪」は、悪いという意味ではなく、強いという意味。',ch:2,col:'#3b8cff'},
  yoritomo:{n:'源頼朝',y:'みなもとの よりとも',k:'義朝の三男',t:'平治の乱のとき13歳。のちに鎌倉で武士の政治を始める。',ch:2,col:'#3b8cff'},
  iesada:{n:'平家貞',y:'たいらの いえさだ',k:'清盛の古くからの家来',t:'熊野への旅に、よろいと弓矢をひそかに持ってきていたと『平治物語』は伝えている。',ch:2,col:'#ff5a4a'},
+ korekata:{n:'藤原惟方',y:'ふじわらの これかた',k:'二条天皇に仕える貴族・信頼のおじ',t:'はじめは信頼に力をかしたが、のちに清盛とひそかに手を組み、天皇を内裏からにがした。',ch:3,col:'#a07ad0'},
+ sigemori:{n:'平重盛',y:'たいらの しげもり',k:'清盛の長男',t:'平治の乱のとき22歳。平氏の軍をひきいて、義朝・義平と戦った。落ち着いた人がらで、父をささえていく。',ch:3,col:'#ff5a4a'},
+ yorimasa:{n:'源頼政',y:'みなもとの よりまさ',k:'義朝とはべつの家の源氏',t:'和歌の名人としても知られる武士。平治の乱では、天皇のいる側についた。20年あまりあと、ふたたび物語に登場する。',ch:3,col:'#3b8cff'},
  usiwaka:{n:'牛若',y:'うしわか',k:'義朝の九番めの男の子',t:'1159年生まれ。のちの源義経。',ch:1,col:'#3b8cff'}
 };
 const CHART=[
@@ -1091,7 +1183,20 @@ const CHART=[
   {a:'yositomo',b:'yoritomo',l:'父と子',ev:'jimoku',t:'三男の頼朝は、13歳で父とともに戦った。'},
   {a:'yositomo',b:'yosihira',l:'父と長男',m:.72,ev:'yosihira',t:'長男の義平は、都へもどる清盛を待ちぶせようと言ったが、信頼にしりぞけられたと伝えられる。'},
   {a:'yositomo',b:'tokiwa',l:'夫と妻',ev:'tokiwa',t:'義朝と常盤のあいだには、今若、乙若、牛若の3人の男の子がいた。'},
-  {a:'tokiwa',b:'usiwaka',l:'母と子',ev:'tokiwa',t:'牛若は、1159年に生まれたばかりの赤ちゃんだった。'}]}
+  {a:'tokiwa',b:'usiwaka',l:'母と子',ev:'tokiwa',t:'牛若は、1159年に生まれたばかりの赤ちゃんだった。'}]},
+ {h:900,as:{gosira:{n:'後白河上皇',y:'ごしらかわ じょうこう',por:'gosirai'}},nodes:{gosira:[70,60],nijo:[290,60],nobuyori:[70,230],korekata:[290,230],yositomo:[70,430],kiyomori:[290,430],yosihira:[70,610],sigemori:[290,610],yoritomo:[70,790],yorimasa:[290,790]},rels:[
+  {a:'gosira',b:'nijo',l:'父と子',ev:'gyoko',t:'2人とも、信頼に内裏へとじこめられていた。同じ夜に、べつべつの場所へのがれた。'},
+  {a:'gosira',b:'nobuyori',l:'見すてる',ev:'nobuyori_s',t:'かつてのお気に入りだった信頼が助けをもとめてきたが、上皇の力でも、ゆるされなかった。'},
+  {a:'nijo',b:'korekata',l:'にがす',ev:'gyoko',t:'惟方は、天皇を女房のすがたで牛車に乗せ、六波羅へにがした。'},
+  {a:'nobuyori',b:'korekata',l:'おじとおい',ev:'gyoko',t:'惟方は信頼のおじ。はじめは味方だったが、信頼のもとをはなれた。'},
+  {a:'korekata',b:'kiyomori',l:'手を組む',ev:'gyoko',t:'惟方は清盛とひそかに連絡をとり、天皇を六波羅へ移した。'},
+  {a:'nobuyori',b:'yositomo',l:'味方',ev:'gyoko',t:'手を組んで三条殿をおそった2人。',ev2:'nobuyori_s',t2:'手を組んだ2人だったが、天皇と上皇にのがれられ、ともにやぶれた。信頼は都でとらえられ、義朝は東国をめざした。'},
+  {a:'yositomo',b:'kiyomori',l:'六波羅で戦う',ev:'rokuhara_t',t:'保元の乱では味方どうしだった2人。平治の乱では、清盛が勝った。'},
+  {a:'yositomo',b:'yosihira',l:'父と長男',ev:'sakura',t:'義平は、父の軍の先頭に立って戦った。'},
+  {a:'kiyomori',b:'sigemori',l:'父と長男',ev:'sakura',t:'重盛は、父にかわって軍の先頭に立った。'},
+  {a:'yosihira',b:'sigemori',l:'追いかける',ev:'sakura',t:'義平は、桜と橘の木のまわりで重盛を追いかけ回したと『平治物語』は伝えている。'},
+  {a:'yosihira',b:'yoritomo',l:'兄と弟',ev:'yamamiti',t:'19歳の義平と、13歳の頼朝。父とともに東国をめざした。'},
+  {a:'yosihira',b:'yorimasa',l:'同じ源氏',m:.6,ev:'yorimasa',t:'頼政も源氏だが、天皇のいる側についた。同じ源氏でも、家によって立場はちがった。'}]}
 ];
 const EVENTS=[
  {id:'miyako',ch:0,y:'平安時代',n:'平安京',img:'kyo',t:'碁盤の目のように道が通る都。北のはしに、天皇の住まいと役所があった。西側は家が少なく、田畑が多かった。'},
@@ -1120,7 +1225,14 @@ const EVENTS=[
  {id:'jimoku',ch:2,y:'1159年 12月',n:'信頼の天下',img:'shinden:nob',t:'信頼は政治の中心に立ち、味方に高い役職をあたえた。13歳の頼朝も、朝廷の役人になった。'},
  {id:'yosihira',ch:2,y:'1159年 12月',n:'義平の案',img:'shinden:yos',t:'義平は、清盛が都にもどる前に待ちぶせようと言ったが、信頼はことわったと『平治物語』は伝えている。'},
  {id:'iesada',ch:2,y:'1159年 12月',n:'長い箱の中のよろい',img:'kumano',t:'知らせを聞いた清盛のために、家来の家貞が、かくしておいたよろいと弓矢を出したと『平治物語』は伝えている。'},
- {id:'rokuhara',ch:2,y:'1159年 12月17日',n:'清盛、六波羅にもどる',img:'shinden:roku',t:'清盛は、戦わずに六波羅の屋敷へもどった。そして信頼に、したがうふりをして油断させた。'}
+ {id:'rokuhara',ch:2,y:'1159年 12月17日',n:'清盛、六波羅にもどる',img:'shinden:roku',t:'清盛は、戦わずに六波羅の屋敷へもどった。そして信頼に、したがうふりをして油断させた。'},
+ {id:'gyoko',ch:3,y:'1159年 12月25日',n:'天皇、六波羅へ',img:'dairi:kensa',t:'二条天皇は、女房のすがたで牛車に乗り、内裏をぬけ出した。そのようすをえがいた『平治物語絵巻』の六波羅行幸巻は、国宝になっている。行幸とは、天皇が出かけること。'},
+ {id:'ninnaji',ch:3,y:'1159年 12月25日',n:'上皇、仁和寺へ',img:'roku:tsuku',t:'後白河上皇も内裏をぬけ出し、仁和寺へのがれた。信頼と義朝は、天皇と上皇の両方をうしなった。'},
+ {id:'sakura',ch:3,y:'1159年 12月26日',n:'桜と橘の追いかけ合い',img:'dairi:oi',t:'天皇のご殿の前には、桜と橘の木が植えられていた。そのまわりで義平が重盛を追いかけたと『平治物語』は伝えている。いまの京都御所にも、桜と橘がある。'},
+ {id:'yorimasa',ch:3,b:1,y:'1159年 12月26日',n:'頼政、平氏の側へ',img:'roku:kawa',t:'源頼政は、天皇のいる平氏の側について戦った。'},
+ {id:'rokuhara_t',ch:3,b:1,y:'1159年 12月26日',n:'六波羅の戦い',img:'roku:kawa',t:'義朝は、わずかな兵で六波羅へせめよせたが、やぶれて東国をめざした。都で大きな力を持つ武士は、平氏だけになった。'},
+ {id:'nobuyori_s',ch:3,y:'1159年 12月',n:'信頼の最期',img:'shinden:in',t:'信頼は後白河上皇をたよったが、ゆるされず、命をうばわれた。'},
+ {id:'yamamiti',ch:3,y:'1159年 12月',n:'北の山道',img:'yukimiti',t:'義朝たちは、都の北の山道を通って東国をめざした。とちゅうで比叡山の僧兵におそわれたと『平治物語』は伝えている。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||chCleared(ch+1))));
@@ -1277,6 +1389,21 @@ WORKS.kumano=async function(){
  wkFx('もどるぞ！',true);wkSet(`${D()}<p class="ok">「都へ引き返す。敵が守りを固める前に、六波羅へ入るのだ！」はじめは九州へのがれることも考えた、と伝えられている。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
  W.classList.remove('on');
 };
+/* 天皇を内裏から出す：方法を選ぶ */
+WORKS.nukedasi=async function(){
+ const W=$('#wk');W.classList.add('on');const D='<div class="wkday">内裏の一室</div>';
+ const BG='<rect width="100" height="70" fill="#1c2244"/><rect y="54" width="100" height="16" fill="#6a6250"/>';
+ const SV=i=>`<svg viewBox="0 0 100 70">${BG}${i}</svg>`,WALL='<rect y="26" width="100" height="30" fill="#e6dcc4"/><rect y="20" width="100" height="8" fill="#4a4a50"/>';
+ const CAR='<path d="M30 24 Q48 12 66 24 V46 H30Z" fill="#7a8a3a"/><path d="M26 25 Q48 9 70 25" stroke="#1c1410" stroke-width="4" fill="none"/><circle cx="48" cy="48" r="12" fill="none" stroke="#1c1410" stroke-width="3"/><path d="M48 36 v24 M36 48 h24" stroke="#c9a23a" stroke-width="2"/><path d="M66 46 H86" stroke="#1c1410" stroke-width="3"/>';
+ const ask=async(ttl,tx,O,NG)=>{for(;;){wkSet(`${D}<b class="t">${ttl}</b><p>${tx}</p><div class="opts">${O.map(o=>`<button class="opt" data-v="${o.k}">${o.svg||''}${o.n}</button>`).join('')}</div>`);const v=await wkWait('.opt');if(v==='ok')return;wkFx('だめだ…',false);wkSet(`${D}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}};
+ await ask('どうやって外へ出る？','門には義朝の武士。戦いになれば、天皇の身があぶない。あなたが惟方なら、どうする？',[
+  {k:'uma',n:'馬に乗って、門を一気にかけぬける',svg:SV('<path d="M8 56 V16 M92 56 V16 M2 18 H98" stroke="#7a5434" stroke-width="6"/>'+UMA2D(48,60,1.05,'#8a5230'))},
+  {k:'hei',n:'塀をのりこえて、歩いて行く',svg:SV(WALL+'<path d="M56 60 L66 16 M66 62 L76 18 M59 48 h10 M62 36 h10 M65 25 h10" stroke="#a87848" stroke-width="3"/>')},
+  {k:'ok',n:'女房のすがたになり、牛車に乗る',svg:SV(CAR)}],
+  {uma:'門の武士は、弓と馬の名人ぞろい。すぐに追いつかれて、つれもどされてしまう。',hei:'天皇が、夜の都を歩いて六波羅まで行くのはむずかしい。見回りの武士に見つかってしまう。'});
+ wkFx('それだ！',true);wkSet(`${D}<p class="ok">女房は、宮中で働く女性のこと。牛車で出かけても、ふしぎではない。天皇は、長い髪のかつらをつけ、女房の衣を重ねた。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
+ W.classList.remove('on');
+};
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];let W=8,H=11,MAP=[],BD=null;
 /* ---------- 第1章 保元の乱（白河北殿） ---------- */
 const MAPHG=['IIIzzIII','IIIIIIII','IIIIIIII','QQgQQQgQ','YPPPPPPP','PPPPPPPP','nnnnnnnn','rrrrrrrr','PPPPPPPP','PPPPPPPP'];
@@ -1376,6 +1503,42 @@ function sceneSJ(o){const g=o.g,up=o.update,big=[];let sm=null,spk=null,fl=null;
   for(let x=0;x<W;x++){const c=MAP[k]&&MAP[k][x];if(k>0&&(c==='I'||c==='z'||c==='g')){const p=wp(x,k);add(p.x+rr(-.25,.25),.18,p.z+rr(-.3,.1),rr(.42,.62),x*70);}else if(k>0&&c==='Q'&&x%2)add(wp(x,k).x,.6,wp(x,k).z,.5,x*70);}};
  o.update=t=>{up(t);(g.userData.pf||[]).forEach((f,i)=>f.scale.y=.62*(1.1+.25*Math.sin(t*11+i*2)));big.forEach(([f,s],i)=>{if(f.scale.x>s*.98)f.scale.y=s*(1.08+.2*Math.sin(t*8+i*1.7));});if(sm){smokeTick(sm,t);spk(t);fl.intensity=1.05+.2*Math.sin(t*8);}};
 }
+/* ---------- 第3章 平治の乱（下）：六波羅の戦い。義朝が門の前へ → 平氏の新手と頼政 → 義朝を北への道へにがす ---------- */
+const MAPRK=['IIIIIIII','IIIIIIII','QQQGGQQQ','PPPzzPPP','nnnnnnnn','rrrrrrrr','nnnnnnnn','uPPPPPPP','uPPPPPPP','PPPPPPPP'];
+function mkUnitsRK(){
+ const R=o=>bu(Object.assign({side:'r',ban:'w'},o)),E=o=>bu(Object.assign({side:'e',ban:'r'},o));
+ const a=[R({id:'hero',ld:1,name:'源義朝',sk:'gt',cav:1,col:'black',deco:1,x:3,y:8,mhp:28,atk:9,def:5,mov:5,pila:3,sling:true}),
+  R({id:'yh',name:'源義平',sk:'yh',cav:1,col:'bay',deco:1,x:4,y:7,mhp:26,atk:10,def:5,mov:5,pila:2,sling:true}),
+  R({id:'km',name:'鎌田正清',sk:'km',cav:1,col:'bay',x:2,y:7,mhp:22,atk:8,def:4,mov:5,pila:3,sling:true}),
+  R({id:'yr',name:'源頼朝',sk:'yr',cav:1,col:'chest',deco:1,x:3,y:9,mhp:16,atk:6,def:3,mov:5,pila:3,sling:true}),
+  R({id:'g1',name:'源氏の郎党',sk:'gr',x:3,y:7,mhp:20,atk:8,def:4,mov:3}),R({id:'g2',name:'源氏の郎党',sk:'gr',x:5,y:7,mhp:20,atk:8,def:4,mov:3}),R({id:'g3',name:'源氏の郎党',sk:'gr',x:1,y:8,mhp:20,atk:8,def:4,mov:3}),
+  E({id:'sg',name:'平重盛',sk:'sg',cav:1,col:'chest',deco:1,ld:1,x:4,y:3,mhp:24,atk:8,def:4,mov:5,mode:'wait'}),
+  E({id:'h1',name:'平氏の郎党',sk:'hr',x:2,y:4,mhp:16,atk:7,def:3,mov:3,shield:true,mode:'wait'}),E({id:'h2',name:'平氏の郎党',sk:'hr',x:3,y:4,mhp:16,atk:7,def:3,mov:3,shield:true,mode:'wait'}),E({id:'h3',name:'平氏の郎党',sk:'hr',x:5,y:4,mhp:16,atk:7,def:3,mov:3,shield:true,mode:'wait'}),
+  E({id:'c1',name:'平氏の騎馬',sk:'hk',cav:1,col:'dun',x:0,y:3,mhp:16,atk:7,def:3,mov:4,mode:'wait'}),E({id:'c2',name:'平氏の騎馬',sk:'hk',cav:1,col:'grey',x:7,y:4,mhp:16,atk:7,def:3,mov:4,mode:'wait'}),
+  E({id:'b1',name:'塀の中の弓',sk:'hb',x:1,y:1,mhp:12,atk:5,def:2,mov:0,mode:'snipe',rng:3,bow:3,bowT:'矢を射た！'}),E({id:'b2',name:'塀の中の弓',sk:'hb',x:6,y:1,mhp:12,atk:5,def:2,mov:0,mode:'snipe',rng:3,bow:3,bowT:'矢を射た！'})];
+ a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;});return a;
+}
+async function onVip3(){
+ S.busy=true;const sc=SC['battle_'+BD.id];if(sc&&sc.openGate)sc.openGate();await talk(VIP3);
+ const h=U.find(u=>u.id==='hero');h.vip=1;F.band=[0,0,7,8,'#ffd25a'];
+ const E=o=>Object.assign({side:'e',ban:'r',pila:0,mode:'atk',shield:false},o);
+ spawnU(E({id:'ky',name:'平清盛',sk:'ky',cav:1,col:'chest',deco:1,ld:1,x:3,y:3,mhp:28,atk:9,def:5,mov:4}),[[4,3],[2,3],[5,3],[1,3],[6,3]]);
+ spawnU(E({id:'n1',name:'平氏の新手',sk:'hk',cav:1,col:'bay',x:4,y:3,mhp:16,atk:7,def:3,mov:4}),[[5,3],[2,3],[6,3],[1,3]]);spawnU(E({id:'n2',name:'平氏の新手',sk:'hr',x:2,y:3,mhp:16,atk:7,def:3,mov:3}),[[5,3],[6,3],[1,3],[7,3]]);
+ spawnU(E({id:'ym',name:'源頼政',sk:'ym',ban:'w',cav:1,col:'grey',deco:1,x:7,y:7,mhp:20,atk:7,def:4,mov:4}),[[7,8],[7,6],[6,7]]);spawnU(E({id:'y2',name:'頼政の郎党',sk:'ym2',ban:'w',x:7,y:8,mhp:15,atk:6,def:3,mov:3}),[[7,9],[6,8],[7,6]]);
+ U.forEach(e=>{if(e.side==='e'&&!e.gone&&e.mode==='wait')e.mode='atk';});S.busy=false;render();drawHL();
+}
+function decorRK(g){
+ const np=o=>o.traverse(q=>q.userData.noPick=1),z2=wp(0,2).z;
+ for(let x=0;x<W;x++)if(MAP[2][x]==='Q')g.add(place(tsuiji(1,.6),wp(x,2).x,0,z2));const m=monB(1.75);place(m,0,0,z2,0,1.02);np(m);m.userData.open(0);g.add(m);g.userData.gate=m;
+ for(const s of [-1,1]){for(let i=0;i<3;i++)g.add(place(tsuiji(2.4,.7),s*(W/2+1.2+i*2.4),0,z2));g.add(place(tsuiji(3,.6),s*(W/2+.2),0,z2-1.6,Math.PI/2));}
+ g.add(place(shindenB(4.4,2.2,{op:3}),0,0,-H/2-1.9,0,1.15));for(const s of [-1,1]){g.add(place(shindenB(3,1.8),s*5.6,0,-H/2-.6));}for(let i=0;i<10;i++)g.add(place(pine(rr(1.8,2.4)),(i%2?1:-1)*rr(W/2+.9,W/2+5),0,-H/2+rr(-.4,1.6)));
+ for(let i=0;i<9;i++){const x=-3.6+i*.9;const h=place(hata('r'),x,0,z2-.42,0,1.25);np(h);g.add(h);}
+ const wt=water(60,1.0,'#5a8aa8');wt.position.set(0,-.02,wp(0,5).z);g.add(wt);for(const s of [-1,1])for(const y of [4,6])g.add(mesh(box(20,.03,1),M('#cfc8b4'),s*(W/2+10.1),0,wp(0,y).z,false));for(let i=0;i<18;i++)g.add(place(rock(rr(.3,.6),'#8a8a80'),(i%2?1:-1)*rr(W/2+.3,W/2+6),0,wp(0,i%4<2?4:6).z+rr(-.3,.3)));
+ /* 板をはずされた五条の橋 */ const bz=wp(0,5).z,bx0=W/2+1.5;for(const dx of [-.45,.45])g.add(mesh(box(.09,.09,3.2),M('#7a5434'),bx0+dx,.42,bz));for(const z of [-1.4,-.5,.5,1.4])for(const dx of [-.45,.45])g.add(mesh(box(.1,.45,.1),M('#6a4630'),bx0+dx,.2,bz+z));for(const z of [-1.5,-1.3,-1.1,1.15,1.35,1.55])g.add(mesh(box(1.1,.04,.17),M('#a88258'),bx0,.49,bz+z));
+ for(let i=0;i<24;i++){const s=i%2?1:-1;g.add(place(machiya(i%3),s*rr(W/2+1.3,W/2+8),0,rr(wp(0,9).z-.4,H/2+4),rnd()<.5?0:Math.PI/2,1.2));}for(let i=0;i<8;i++)g.add(place(machiya(i%3),-4.6+i*1.3,0,H/2+1.6,0,1.15));g.add(mesh(box(9,.03,2),M('#c2b48e'),-W/2-4.5,0,wp(0,7).z+.5,false));
+ for(const [x,z,r,h] of [[-12,-26,8,5],[1,-29,9,6],[14,-27,7,4.6]])g.add(place(mountain(r,h,true,'#8a98a4'),x,0,z));
+}
+function sceneRK(o){const g=o.g,up=o.update,sn=petals(g,90,'#ffffff',6);g.children[g.children.length-1].traverse(q=>q.userData.noPick=1);o.openGate=()=>tween(1,k=>g.userData.gate.userData.open(k));o.update=t=>{up(t);sn(t);};}
 function spawnU(o,alt=[]){for(const [x,y] of [[o.x,o.y],...alt]){if(U.some(u=>!u.gone&&u.x===x&&u.y===y))continue;Object.assign(o,{x,y,hp:o.mhp,done:false,gone:false});if(o.side==='r')o.shield=false;U.push(o);mkUnitEl(o);pop(o,o.side==='r'?'かけつけた！':'打って出た！','s');return true;}return false;}
 const RIVT=c=>c==='R'||c==='w';
 async function kiteAct(e){
@@ -1542,7 +1705,7 @@ function art(u){
  return s;
 }
 function info(u){
- const tags=[];if(u.shield)tags.push('楯のかげ 守+2');if(u.pila)tags.push('矢×'+u.pila);if(u.mode==='snipe')tags.push('毎ターン、'+(u.rng||3)+'マス先まで矢を射る（'+(u.bow||6)+'）','となりに敵がいると射られない');if(u.ridge)tags.push('退けたい相手');if(u.ld)tags.push('となりの味方 攻+2');if(u.mode==='wait')tags.push('その場で待ちかまえている');if(u.mode==='hold')tags.push('近づくと攻めてくる');if(u.cav)tags.push('騎馬');if(u.vip)tags.push('戦えない。守って出口まで進めよう');
+ const tags=[];if(u.shield)tags.push('楯のかげ 守+2');if(u.pila)tags.push('矢×'+u.pila);if(u.mode==='snipe')tags.push('毎ターン、'+(u.rng||3)+'マス先まで矢を射る（'+(u.bow||6)+'）','となりに敵がいると射られない');if(u.ridge)tags.push('退けたい相手');if(u.ld)tags.push('となりの味方 攻+2');if(u.mode==='wait')tags.push('その場で待ちかまえている');if(u.mode==='hold')tags.push('近づくと攻めてくる');if(u.cav)tags.push('騎馬');if(u.vip)tags.push(u.noatk?'戦えない。守って出口まで進めよう':'出口まで進めよう');
  return `<div class="ui"><svg viewBox="0 0 60 60" class="ico">${art(u)}</svg><div class="uc"><div class="un">${u.name}${u.done&&u.side==='r'?'<small>行動ずみ</small>':''}</div><div class="bar ${u.side}"><i style="width:${u.hp/u.mhp*100}%"></i></div><div class="st"><span>戦意 ${u.hp}/${u.mhp}</span><span>攻 ${u.atk}</span><span>守 ${u.def}</span><span>移 ${u.mov}</span></div><div class="tg">${tags.map(x=>`<i>${x}</i>`).join('')}<i class="tr">${tr(u.x,u.y).n}</i></div></div></div>`;
 }
 function fc(a,d,t){
@@ -1769,11 +1932,11 @@ async function checkEnd(){
  if(F.over)return true;
  {const ld=U.find(u=>u.side==='r'&&(u.ld||u.id==='hero')&&u.gone);if(ld){await lose(ld.name+'が退いた');return true;}}
  if(BD.vipAt){const v=U.find(u=>u.vip);if(v&&v.gone){await lose(BD.vipLose);return true;}if(v&&MAP[v.y][v.x]===BD.vipAt)F.fall=true;
-  if(!F.cart&&U.some(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]==='z')){F.cart=F.turn;await BD.onVip();}}
+  if(!F.cart&&U.some(u=>u.side==='r'&&!u.gone&&(!BD.vipWho||u.id===BD.vipWho)&&MAP[u.y][u.x]==='z')){F.cart=F.turn;await BD.onVip();}}
  if(U.some(u=>u.side==='e'&&!u.gone&&MAP[u.y][u.x]==='B')){await lose(BD.bLose||'荷物置き場に、敵が入った');return true;}
  if(BD.capt&&BD.captN&&!F.rout){const cs=U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt);if(cs.length>(F.capN||0)&&cs.length<BD.captN)pop(cs[cs.length-1],(BD.captPop||'てっぺんに着いた')+' '+cs.length+'/'+BD.captN,'s');F.capN=cs.length;}
  if(BD.capt&&!F.rout&&U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt).length>=(BD.captN||1)&&(BD.needCapt||U.some(u=>u.side==='e'&&!u.gone))){F.rout=true;S.busy=true;await talk(BD.captT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
- if(F.fall&&!F.rout){F.rout=true;S.busy=true;await talk(BD.fallT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
+ if(F.fall&&!F.rout){F.rout=true;S.busy=true;await talk(BD.fallT||ROUT);if(!BD.flee)await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(F.breach&&!F.over){await lose(BD.breachT||'城壁がくずされた');return true;}
  if(F.stuck&&!F.rout){F.rout=true;S.busy=true;await talk(BD.stuckT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone&&!u.stuck).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.kill&&!F.rout&&BD.kill.every(id=>{const u=U.find(o=>o.id===id);return !u||u.gone;})){F.rout=true;S.busy=true;await talk(BD.killT||ROUT);if(BD.onKill)await BD.onKill();await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
@@ -1786,7 +1949,7 @@ async function checkEnd(){
 }
 async function lose(w){
  F.over=true;S.phase='x';reset();render();bgmForce('defeat');
- const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist">${w===BD.vipLose?BD.vipHist:LOSEH}</div><p class="sm">${LOSETIP[BD.id]||''}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
+ const v=await card(`<h2>敗北</h2><p>${w}……</p><div class="hist">${w===BD.vipLose&&BD.vipHist||LOSEH}</div><p class="sm">${LOSETIP[BD.id]||''}</p>`,[['もう一度','re'],['タイトルへ','ti']]);
  if(v==='re')startBattle(BD.id,true);else toTitle();
 }
 const PSIDE='味方';
@@ -1800,7 +1963,11 @@ const CH=[
  {short:'第2章',sub:'第2章',name:'平治の乱（上）',year:'1158年〜1159年',pre:CH2,battle:'sanjo',post:POST2,
   did:'信頼と組んだ義朝は、清盛のるすをねらって三条殿をおそい、上皇を内裏へ移した。清盛は、すぐに都へ引き返した。',
   learn:'保元の乱で勝った人びとの中で、新しい争いが起きた。天皇や上皇を味方にした方が「朝廷の軍」になる。だから、だれもが天皇と上皇を手に入れようとした。',
-  next:'つぎの章：平治の乱（下）（準備中）'}
+  next:'つぎの章：平治の乱（下）'},
+ {short:'第3章',sub:'第3章',name:'平治の乱（下）',year:'1159年 12月',pre:CH3,battle:'roku',post:POST3,
+  did:'天皇と上皇にのがれられた義朝は、清盛のいる六波羅をせめた。門の前までせまったがやぶれ、息子たちと東国をめざした。',
+  learn:'勝ち負けを分けたのは、武士の強さだけではなかった。天皇をむかえた平氏が「朝廷の軍」になり、多くの貴族と武士が集まった。ここから、平氏の世が始まる。',
+  next:'つぎの章：雪の道（準備中）'}
 ];
 const BATTLES={
  hogen:{id:'hogen',pside:'天皇方',name:'保元の乱',era:'1156年7月',par:7,map:MAPHG,pre:B1,units:mkUnitsHG,decor:decorHG,scene:sceneHG,onTurn:turnHG,night:true,dawn:true,nightK:.12,
@@ -1814,7 +1981,13 @@ const BATTLES={
   tn:{P:'大路',z:'上皇のいる所',I:'御所の庭',g:'門',u:'内裏への道'},top:{P:['#b8a878','#b3a373'],I:['#d6ccb0','#d1c7ab'],z:['#e8c878','#e2c272'],g:['#a8906a','#a38b65']},
   note:'まず、おくの「上皇のいる所」（黄色いマス）に、だれか1部隊が入る。すると上皇の牛車があらわれるので、守りながら左下の「内裏への道」まで進める。火は1ターンに1列ずつ、おくから手前へ広がる。火の列にいる部隊は、体力がへる。',
   goal:['上皇の牛車を「内裏への道」まで進める','源義朝（金の輪）が退く／上皇の牛車がやられる'],
-  fail:{unrest:{hist:'平治の乱で義朝がひきいた兵は、多くなかった。東国の武士をよび集める時間がなかったからである。だから義朝は、清盛のいないすきをねらった。'},senate:{msg:'戦いが長引くあいだに、都じゅうの武士が集まってきて、引き上げるしかなくなった。',hist:'三条殿の夜討ちがうまくいったのは、都でいちばん多くの武士をかかえる清盛が、熊野への旅に出ていたからだった。'}}}
+  fail:{unrest:{hist:'平治の乱で義朝がひきいた兵は、多くなかった。東国の武士をよび集める時間がなかったからである。だから義朝は、清盛のいないすきをねらった。'},senate:{msg:'戦いが長引くあいだに、都じゅうの武士が集まってきて、引き上げるしかなくなった。',hist:'三条殿の夜討ちがうまくいったのは、都でいちばん多くの武士をかかえる清盛が、熊野への旅に出ていたからだった。'}}},
+ roku:{id:'roku',pside:'義朝の軍',name:'六波羅の戦い',era:'1159年12月',par:9,map:MAPRK,pre:B3,units:mkUnitsRK,decor:decorRK,scene:sceneRK,gcol:'#b4b49c',needCapt:true,flee:true,minR:.15,winH:'落ちのびた',
+  vipAt:'u',vipWho:'hero',onVip:onVip3,vipLose:'源義朝が退いた',fallT:EXIT3,strip:true,stripT:'楯をはねのけた！',eauraT:'大将のはげまし',duel:[['yh','sg',DUEL3]],
+  tn:{P:'道',z:'六波羅の門の前',I:'六波羅の庭',G:'門（とじている）',u:'北への道',r:'鴨川'},top:{P:['#c2b48e','#bdaf89'],I:['#d6ccb0','#d1c7ab'],z:['#e8c878','#e2c272'],n:['#cfc8b4','#cac3af']},
+  note:'まず、義朝（金の輪）が鴨川をわたり、「六波羅の門の前」（黄色いマス）まで進む。すると平氏の新しい兵が出てくるので、こんどは義朝を、左下の「北への道」までにがす。塀の中の弓は、3マス先まで矢を射てくる。川の中は守りが弱くなる。',
+  goal:['義朝が門の前に着いたあと、「北への道」までのがれる','源義朝（金の輪）が退く'],
+  fail:{unrest:{hist:'義朝の兵は、もともと少なかった。東国から大軍をよぶ時間はなく、いっしょに落ちのびた者も、わずかだったと伝えられる。'},senate:{msg:'戦いが長引くあいだに、平氏の軍がつぎつぎと集まり、にげ道をふさがれてしまった。',hist:'天皇が六波羅へ移ったことで、貴族も武士も平氏の側に集まった。戦いは、12月26日のうちに決着がついた。'}}}
 };
 const FAIL={
  unrest:{lines:[{bg:'jin',tag:['','味方の陣'],sp:'kamada',t:'大勢の仲間がたおれました……。東国から来た武士たちは、もう国へ帰りたいと申しております。'}],
@@ -1827,8 +2000,8 @@ const FAIL={
   tip:'目安のターン数を意識して、すばやく勝とう。'}
 };
 const LOSEH='<b>この時代</b>武士の軍は、大将とのつながりでまとまっていた。大将がたおれたり、にげたりすると、軍はすぐにばらばらになった。';
-const LOSETIP={sanjo:'門の楯の兵は、2部隊でかこんでくずそう。牛車があらわれたら、前後を味方ではさんで進もう。右の大路からの敵は、騎馬で先に止めるとよい。',hogen:'為朝の矢は3マス先までとどく。門の正面に長くとどまらず、楯の兵を2部隊でかこんでくずそう。3ターン目に火のゆるしが出たら、左の屋敷に1部隊を向かわせるのも手だ。'};
-function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">勝利</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、負けになる。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・待機</span></div>`,[[bt,'ok']]);}
+const LOSETIP={roku:'門の前へ行く前に、川岸の敵をへらしておこう。義朝は、体力をのこして門の前へ。義平と鎌田で追っ手を止めると、にげやすい。',sanjo:'門の楯の兵は、2部隊でかこんでくずそう。牛車があらわれたら、前後を味方ではさんで進もう。右の大路からの敵は、騎馬で先に止めるとよい。',hogen:'為朝の矢は3マス先までとどく。門の正面に長くとどまらず、楯の兵を2部隊でかこんでくずそう。3ターン目に火のゆるしが出たら、左の屋敷に1部隊を向かわせるのも手だ。'};
+function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">${BD.winH?'目標':'勝利'}</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、負けになる。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・待機</span></div>`,[[bt,'ok']]);}
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('genpei_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});
 function save(){try{localStorage.setItem('genpei_v1',JSON.stringify(SAVE));}catch(e){}}
@@ -1865,7 +2038,7 @@ function scoreHTML(c){return `<div class="sc"><div class="gr ${c.g}">${c.g}</div
 async function countUp(el,bar,v,d=.9){await tween(d,k=>{const e=ease(k);el.textContent=Math.round(v*e);bar.style.width=(v*e)+'%';});el.textContent=v;bar.style.width=v+'%';}
 function resultDialog(sc,why){return new Promise(async res=>{
  const r=$('#res'),g=$('#rgl'),go=$('#rgo'),v1=Math.round(sc.sp/40*100),v2=Math.round(sc.r*100);
- $('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
+ $('#rh').textContent=(!why&&BD.winH)||'勝利';$('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
  $('#rs1s').textContent=`${F.turn}ターン（目安 ${BD.par}）`;$('#rs2s').textContent=`退いた部隊 ${sc.lost}`;
  g.className='';g.textContent=sc.g;$('#rnote').textContent='';go.classList.remove('on');r.classList.add('on');
  let skip=false;r.onclick=()=>{skip=true;};
@@ -1878,7 +2051,7 @@ function resultDialog(sc,why){return new Promise(async res=>{
 async function win(fw){
  F.over=true;S.phase='x';reset();render();
  const ci=CH.findIndex(c=>c.battle===BD.id),c=CH[ci],sc=score();
- const why=fw?(fw==='ok'?null:fw):sc.r<.4?'unrest':sc.sp===0?'senate':sc.t<40?(sc.pr/60<sc.sp/40?'unrest':'senate'):null;
+ const why=fw?(fw==='ok'?null:fw):sc.r<(BD.minR||.4)?'unrest':sc.sp===0?'senate':sc.t<40?(sc.pr/60<sc.sp/40?'unrest':'senate'):null;
  if(why)sc.g='D';
  bgmForce(why?'defeat':'victory');
  await resultDialog(sc,why);

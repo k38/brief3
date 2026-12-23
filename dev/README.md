@@ -53,3 +53,5 @@ python3 -m http.server 8765     # このフォルダで起動
 - `fail:{unrest:{hist},senate:{msg,hist}}`：評価が低いときの文を章ごとに変える（書かなければ第1章の文）。
 - `CHART[章].as`：その章だけ、人物のよび名・よみ・立ち絵を変える（後白河天皇→後白河上皇）。`CHART` は章番号の順にならべる。
 - 牛車は `gissha()`。`userData.wh` の車輪を回す。
+- **せめてから、にげる戦い**（第3章「六波羅の戦い」）：`vipWho:'hero'` でその人だけが `z` に入ると `onVip` がよばれる。`onVip` の中で大将に `vip:1` をつけると、`vipAt` のマスまで行けば終わり。`flee:true` 終わっても敵はにげない、`winH` 結果の見出し（「落ちのびた」）、`minR` 戦意がこれより低いと失敗（ふつうは .4）。
+- 新しい場面：`dairi`（kensa/tai/oi）、`roku`（tsuku/kawa）、`yukimiti`（雪の山道。第4章でも使う）、`shinden:mik`。
