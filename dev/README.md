@@ -55,3 +55,4 @@ python3 -m http.server 8765     # このフォルダで起動
 - 牛車は `gissha()`。`userData.wh` の車輪を回す。
 - **せめてから、にげる戦い**（第3章「六波羅の戦い」）：`vipWho:'hero'` でその人だけが `z` に入ると `onVip` がよばれる。`onVip` の中で大将に `vip:1` をつけると、`vipAt` のマスまで行けば終わり。`flee:true` 終わっても敵はにげない、`winH` 結果の見出し（「落ちのびた」）、`minR` 戦意がこれより低いと失敗（ふつうは .4）。
 - 新しい場面：`dairi`（kensa/tai/oi）、`roku`（tsuku/kawa）、`yukimiti`（雪の山道。第4章でも使う）、`shinden:mik`。
+- 記録は、開いたとき、進めている章（`CURCH`）の関係図を出す。出来事もその章の見出しまで送る（`recTop`）。章の外（タイトル）からは、いちばん新しい章。

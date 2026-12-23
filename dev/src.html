@@ -84,7 +84,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .dlg.nobg{background:#0008}
 .dtag{position:absolute;top:12px;left:12px;max-width:62%;padding:4px 10px;line-height:1.3;background:#000b;border:1px solid var(--line);border-radius:6px}
 .dtag small{display:block;font-size:12px;opacity:.8}.dtag b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dskip{position:absolute;top:10px;right:10px;min-height:38px;font-size:13px;background:#000b}
+.dbtns{position:absolute;top:10px;right:10px;display:flex;gap:8px}.dskip{position:relative;white-space:nowrap;min-height:38px;font-size:13px;background:#000b}
 .dfoot{position:absolute;left:10px;right:10px;bottom:14px}
 body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(.96) brightness(.96)}#fbv{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#3a2410a0 100%)}body.fb #fbv{opacity:1}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:60}#fade.on{opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -126,7 +126,7 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 .banner.e{background:linear-gradient(90deg,transparent,#a8231de8 15%,#a8231de8 85%,transparent)}
 .banner.go{animation:sw 1.3s ease forwards}@keyframes sw{0%{transform:translateX(-110%)}25%,75%{transform:none}100%{transform:translateX(110%)}}
 </style>
-<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><button class="dskip dsnd snd" id="dsnd" aria-label="音楽">♪</button><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button>
+<div id="fade"></div><div id="wk" class="wk"></div><div id="wkfx" class="wkfx"></div><div id="dlg" class="dlg"><div class="hero" id="hero"></div><div class="dtag" id="dtag" hidden></div><div class="dbtns"><button class="dskip dsnd snd" id="dsnd" aria-label="音楽">♪</button><button class="dskip drec recb" id="drec">記録</button><button class="dskip" id="dskip">スキップ</button></div>
  <div class="dfoot"><div id="trio"></div><div class="dpor" id="dpor"></div><div class="dbox"><div class="dnm" id="dnm" hidden></div><div class="dnote" id="dnote" hidden></div><div class="dtx" id="dtx"></div><div class="dnx">▼</div></div></div></div>
 <style>
 .res{position:absolute;inset:0;z-index:42;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#0006,#000b 75%)}.res.on{display:grid}
@@ -155,7 +155,7 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
  <div class="rg"><span>評価</span><b id="rgl">A</b></div><div class="rnote" id="rnote"></div>
  <button class="rgo" id="rgo">つぎへ</button></div></div>
 <style>
-.dskip.drec{position:absolute;right:96px}.dskip.dsnd{right:166px;min-width:40px;padding:0 10px;font-size:16px}
+.dskip.dsnd{min-width:40px;padding:0 10px;font-size:16px}
 .snd.off{opacity:.6}.snd.off:not(#tsnd)::after{content:"×";font-size:13px;margin-left:1px}#battle .bsnd{position:absolute;top:60px;right:8px;pointer-events:auto;min-width:40px;min-height:36px;padding:0 8px;font-size:16px;background:#000a}
 .dtag{max-width:calc(100% - 222px)!important;transform:translateZ(0)}
 .recb{position:relative}.recb.nw::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff5a4a;box-shadow:0 0 0 2px #120f0c}
@@ -1240,13 +1240,15 @@ const ppOk=k=>!!(SAVE.seen.pp[k]||chCleared(PEOPLE[k].ch));
 const evOk=id=>{const e=EVENTS.find(e=>e.id===id);return !!(SAVE.seen.ev[id]||(e&&chCleared(e.ch)));};
 function markLine(l){const sv=SAVE.seen;let ch=false;const mk=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=true;}};mk(sv.ev,l.ev);if(PEOPLE[l.sp])mk(sv.pp,l.sp);(l.pp||[]).forEach(k=>mk(sv.pp,k));if(ch){save();REC_NEW=true;document.querySelectorAll('.recb').forEach(b=>b.classList.add('nw'));}}
 let recTab='rel',recRels=[],recCh=null,evList=[],evPos=0;
-function openRec(){REC_NEW=false;document.querySelectorAll('.recb').forEach(b=>b.classList.remove('nw'));$('#rec').classList.add('on');renderRec();}
+function openRec(){REC_NEW=false;document.querySelectorAll('.recb').forEach(b=>b.classList.remove('nw'));$('#rec').classList.add('on');recCh=CURCH;renderRec();recTop();}
+/* 出来事は、いま進めている章の見出しまで送る */
+function recTop(){const b=$('#rbody'),h=recTab!=='rel'&&CURCH!==null&&b.querySelector(`h3[data-ch="${CURCH}"]`);b.scrollTop=h?h.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-8:0;}
 function inner(k){return POR[k].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');}
 function renderRec(){
  document.querySelectorAll('#rec .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===recTab));
  const body=$('#rbody');
  if(recTab==='rel'){
-  const vis=CHART.map((c,ci)=>Object.keys(c.nodes).some(k=>PEOPLE[k].ch===ci&&ppOk(k))||!!(c.ev&&evOk(c.ev)));
+  const vis=CHART.map((c,ci)=>Object.keys(c.nodes).some(k=>PEOPLE[k].ch===ci&&ppOk(k))||!!(c.ev&&evOk(c.ev))||(ci===CURCH&&Object.keys(c.nodes).some(ppOk)));
   if(!vis.some(Boolean)){body.innerHTML='<p class="rempty">物語を進めると、人物があらわれます。</p>';return;}
   if(recCh==null||!vis[recCh])recCh=vis.lastIndexOf(true);
   const C=CHART[recCh],P=Object.keys(C.nodes).filter(ppOk);recRels=C.rels.filter(r=>ppOk(r.a)&&ppOk(r.b)&&(!r.ev||evOk(r.ev)));
@@ -1266,7 +1268,7 @@ function renderRec(){
  }else{
   let h='',any=false;
   CH.forEach((c,ci)=>{const es=EVENTS.map((e,i)=>[e,i]).filter(([e])=>e.ch===ci&&evOk(e.id));if(!es.length)return;any=true;
-   h+=`<h3>${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" data-snap="${e.img}"${SNAP[e.img]?` src="${SNAP[e.img]}"`:''}><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
+   h+=`<h3 data-ch="${ci}">${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" data-snap="${e.img}"${SNAP[e.img]?` src="${SNAP[e.img]}"`:''}><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
   body.innerHTML=any?h+'<p class="rempty">物語を進めると、出来事がふえていきます。</p>':'<p class="rempty">物語を進めると、出来事があらわれます。</p>';
   const imgs=[...body.querySelectorAll('img[data-snap]:not([src])')];
   const next=()=>{const im=imgs.shift();if(!im||!$('#rec').classList.contains('on'))return;im.src=snap(im.dataset.snap);setTimeout(next,40);};setTimeout(next,60);
@@ -1294,7 +1296,7 @@ $('#rbody').addEventListener('click',e=>{
  else if(p){const k=p.dataset.p,q=Object.assign({},PEOPLE[k],(CHART[recCh].as||{})[k]);recSheet(`<div class="rper"><div class="rpimg">${POR[q.por||k]}</div><div><span class="yo">${q.y||''}</span><b>${q.n}</b><small>${furi(q.k,FS={})}</small><p>${furi(q.t,FS)}</p></div></div>`);}
  else if(ev){evList=EVENTS.map((x,i)=>i).filter(i=>evOk(EVENTS[i].id));showEv(evList.indexOf(+ev.dataset.e));}
 });
-document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();});
+document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();recTop();});
 $('#rx').onclick=()=>$('#rec').classList.remove('on');
 
 /* ================= 会話 ================= */
