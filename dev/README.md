@@ -59,6 +59,8 @@ python3 -m http.server 8765     # このフォルダで起動
 - 作業の近道：`wkAsk(D,問い,説明,[{k,n,svg}],{k:まちがいのわけ})` で3択、`wkOk(D,大きな字,説明)` で正解の画面（第4章で使用）。作業の前の場面に、答えが見えていないか注意する。
 - 戦いのない章は `battle:null`。`did` と `learn` があれば「完」のカードが出る。
 - 新しい場面：`yukimura`（aoh/mura/toku）、`noma`（base/kara）、`izu`、`yukimiti:hagure`・`yukimiti:tokiwa`、`shinden:yor`・`shinden:tki`。
+- 第5章の新しい場面：`itsuku`（厳島）、`owada`（umi/base）、`machi`（base/kaburo/hei＝平氏の軍。都の昼の大路として使える）、`shinden:daj/nyu/kis/sis`。部品：`soubune()` 宋の船、`toriiB()` 海の鳥居。
+- `CHART[章].as` には、よび名のほか `por`・`k`・`t` も書ける（清盛が僧のすがたになるなど）。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
