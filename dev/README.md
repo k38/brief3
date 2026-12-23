@@ -82,6 +82,8 @@ python3 -m http.server 8765     # このフォルダで起動
 - `captN:2`・`captPop`：`capt` のマスに2部隊が着くと勝ち（1部隊めが着くと `captPop` の文が出る）。
 - 作業の中で場面を変えるときは `show('場面','変化')`（第12章 `senjin`）。
 - 第12章の新しい場面：`uji2`（base/uma/wataru）、`awazu`（gosyo＝御所の門の義経/wakare/kori/kara）。
+- ねむっている敵（第13章）：部隊に `mode:'sleep', m1:'起きたあとの mode'`。動かず、反撃せず、攻撃は+3。戦いの音で2マス以内が目をさます（`wakeU`）。
+- 第13章の新しい場面：`mikusa`（jin/hi/asa）、`yama`（yuki/uma/ie/ie2/gake＝がけの上）、`iti`（siro＝福原の陣/hama＝法要）。部品：`kidoB()` 木戸、`sakamogi()` 逆茂木。第14章でも使える。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
