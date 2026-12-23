@@ -68,6 +68,11 @@ python3 -m http.server 8765     # このフォルダで起動
 - 第7章の新しい場面：`uji`（base/hasi）、`byodo`（base/kara）、`izu:fumi`、`kurama:mii`、`shinden:moti`。
 - はじめから大将をにがす戦い（第8章）：大将に `vip:1`、`vipAt:'u'`、`onVip:async()=>{}`。`thinF:true` で林のマスの木を小さくする（部隊がかくれない）。
 - 第8章の新しい場面：`izu:hojo`・`izu:yoru`、`isibasi`（jin/hora）、`bousou`（fune/gun/kama＝白い旗の大軍。源氏の行軍に使える）。
+- 地図の矢印は、2本以上あると書いた順に1本ずつ出る（`grp` が `seq` を自動でつける）。`userData.at=n` をつけた輪は、n本めが着いたときに出る。矢印は山にかくれない。
+- 作業（`work`）が終わると、作業の画面のまま暗転し、前の会話は出さない（`tl.hid`）。
+- 待ちぶせの戦い（第9章）：敵を2マスはばの道にならべ、3ターン目に `onTurn` で敵のうしろへ味方を出す。
+- 第9章の新しい場面：`fujikawa`（kai/jin/tori＝水鳥/asa）、`kisegawa`（mon/waka/tai/kokuhu＝白い陣幕。頼朝の陣に使える）。
+- 場所の名前（`tag` の2つめ）は9文字くらいまで。長いと「…」で切れる。
 
 ## 章を1つ足すときの手順
 1. km さんがチャットで伝えたことを先に直す。
